@@ -1,0 +1,122 @@
+
+[
+  {
+    "id": "hair",
+    "page": ["home", "hair"],
+    "name": "Hair Care",
+    "icon": "Scissors",
+    "title": "Hair Care",
+    "description": "From nourishing treatments to stylish cuts and advanced hair therapies, our hair care services are tailored to your hair type and needs. We use quality products to help maintain healthy, shiny, beautiful hair.",
+    "items": [
+      "Haircut & Styling",
+      "Hair Spa & Conditioning",
+      "Keratin & Smoothening",
+      "Hair Coloring & Highlights",
+      "Scalp Treatments"
+    ],
+    "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1100&q=85",
+    "alt": "Professional salon interior and hair styling station"
+  },
+  {
+    "id": "makeup",
+    "page": ["home", "makeup"],
+    "name": "Makeup",
+    "icon": "Sparkles",
+    "title": "Makeup Services",
+    "description": "Enhance your natural beauty with professional makeup tailored to your style and occasion. From subtle everyday looks to glamorous celebrations, our makeup services help you feel confident.",
+    "items": [
+      "Party Makeup",
+      "Engagement Makeup",
+      "Professional Makeup",
+      "Eye Makeup",
+      "Makeup Consultation"
+    ],
+    "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1100&q=85",
+    "alt": "Beauty and makeup portrait"
+  },
+  {
+    "id": "skin",
+    "page": ["home", "facial"],
+    "name": "Skin care",
+    "icon": "Flower2",
+    "title": "Skin Care",
+    "description": "Give your skin the attention it deserves with relaxing facials and personalized skincare services. Our treatments are selected according to your preferences and skincare goals.",
+    "items": [
+      "Classic Facial",
+      "Hydrating Facial",
+      "Clean-up & Exfoliation",
+      "Face Masks",
+      "Skincare Consultation"
+    ],
+    "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1100&q=85",
+    "alt": "Relaxing professional facial treatment"
+  },
+  {
+    "id": "removal",
+    "page": ["home"],
+    "name": "Hair Removal",
+    "icon": "Waves",
+    "title": "Hair Removal",
+    "description": "Enjoy personalized hair removal services in a comfortable salon environment. Our team focuses on careful application, cleanliness, and your comfort throughout the appointment.",
+    "items": [
+      "Threading",
+      "Eyebrow Shaping",
+      "Waxing Services",
+      "Upper Lip Threading",
+      "Full Body Waxing"
+    ],
+    "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1100&q=85",
+    "alt": "Professional beauty care"
+  },
+  {
+    "id": "nails",
+    "page": ["home"],
+    "name": "Nail Care",
+    "icon": "Hand",
+    "title": "Nail Care",
+    "description": "Treat yourself to beautifully groomed nails with our nail care services. Choose a simple, polished finish or express your personality with a creative nail design.",
+    "items": [
+      "Classic Manicure",
+      "Pedicure",
+      "Nail Art",
+      "Nail Shaping",
+      "Nail Care Treatments"
+    ],
+    "image": "https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1100&q=85",
+    "alt": "Professional manicure and nail care"
+  },
+  {
+    "id": "bridal",
+    "page": ["home", "makeup"],
+    "name": "Bridal Services",
+    "icon": "Heart",
+    "title": "Bridal Services",
+    "description": "Make your special day memorable with bridal beauty services tailored to your vision. Plan your preferred makeup, hairstyle, and beauty preparations with our team.",
+    "items": [
+      "Bridal Makeup",
+      "Bridal Hairstyling",
+      "Engagement Makeup",
+      "Pre-Bridal Packages",
+      "Bridal Beauty Consultation"
+    ],
+    "image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1100&q=85",
+    "alt": "Professional beauty and bridal preparation"
+  },
+  {
+    "id": "body",
+    "page": ["home"],
+    "name": "Body Treatments",
+    "icon": "Gem",
+    "title": "Body Treatments",
+    "description": "Take time for yourself with relaxing body care experiences. Explore personalized treatments designed to complement your beauty routine and help you unwind.",
+    "items": [
+      "Body Polishing",
+      "Body Scrubs",
+      "Relaxing Treatments",
+      "Body Care Packages",
+      "Personalized Consultation"
+    ],
+    "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1100&q=85",
+    "alt": "Relaxing spa treatment room"
+  }
+]
