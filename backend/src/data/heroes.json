@@ -1,0 +1,63 @@
+
+{
+  "home": {
+    "headingLines": [
+      "Beauty Parlour",
+      "and Salon in Raipur"
+    ],
+    "description": [
+      "Finding the best beauty parlour and salon in Raipur starts with comparing services, client reviews, and expert experience. Whether you need bridal makeup, skincare, hair treatments, or a complete makeover, the right salon ensures you look and feel your best.",
+      "We help you discover top-rated beauty parlours and salons in Raipur that offer professional services, hygiene, quality products, and a luxurious experience.",
+      "Explore your options, compare available services, and find a salon that suits your style, preferences, and beauty needs. From everyday grooming to special occasions, discover the right experience for you."
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2400&q=90",
+    "rating": "4.9",
+    "reviewCount": "551",
+    "reviewerInitials": ["A", "P", "S"]
+  },
+  "hair": {
+    "headingLines": [
+      "Best Hair Salon",
+      "in Raipur"
+    ],
+    "description": [
+      "Discover professional hair salon services in Raipur, from stylish haircuts and hair colouring to nourishing hair spa treatments and complete hair transformations.",
+      "Explore hair care options designed to suit your style, preferences, and everyday needs, with attention to comfort and professional service.",
+      "Find inspiration for your next look and discover hair services for everyday grooming, special occasions, and a fresh new style."
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=2400&q=90",
+    "rating": "4.9",
+    "reviewCount": "551",
+    "reviewerInitials": ["A", "P", "S"]
+  },
+  "facial": {
+    "headingLines": [
+      "Best Facial",
+      "and Skin Care in Raipur"
+    ],
+    "description": [
+      "Explore facial and skincare services in Raipur, including cleansing facials, skin pampering treatments, and personalised beauty care.",
+      "Discover a relaxing salon experience focused on your skincare preferences, comfort, and beauty routine.",
+      "Compare available facial treatments and find a skincare service that fits your needs and helps you feel refreshed."
+    ],
+    "imageUrl": "/images/facial-hero.jpg",
+    "rating": "4.9",
+    "reviewCount": "551",
+    "reviewerInitials": ["A", "P", "S"]
+  },
+  "makeup": {
+    "headingLines": [
+      "Professional Makeup",
+      "Artist in Raipur"
+    ],
+    "description": [
+      "Discover makeup services in Raipur for bridal celebrations, parties, special events, and other memorable occasions.",
+      "Explore makeup styles and professional beauty services to find a look that matches your preferences and the occasion.",
+      "Whether you prefer a natural finish or a glamorous makeover, discover makeup options for your next special event."
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=2400&q=90",
+    "rating": "4.9",
+    "reviewCount": "551",
+    "reviewerInitials": ["A", "P", "S"]
+  }
+}

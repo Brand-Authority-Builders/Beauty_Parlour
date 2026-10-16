@@ -1,0 +1,63 @@
+
+{
+  "heading": "Rita's Beauty World Reviews",
+  "description": "Discover why Rita's Beauty World is one of the most loved beauty parlours and salons in Raipur. Real experiences, happy clients, and beautiful transformations.",
+  "googleReviews": [
+    {
+      "initials": "PS",
+      "name": "Priya S.",
+      "text": "Rita's Beauty World is my go-to salon in Raipur! The staff is highly professional, friendly, and skilled. I had a great experience with their hair spa and facial. The results were amazing! The salon is clean, well-maintained, and uses top-quality products. Highly recommend it to everyone!",
+      "rating": 5
+    },
+    {
+      "initials": "AN",
+      "name": "Ankita N.",
+      "text": "I visited Rita's Beauty World for a bridal makeup trial and I was blown away! They understood exactly what I wanted and made me look and feel so beautiful. The makeup lasted all day, and I received so many compliments. Thank you for making my special day even more memorable!",
+      "rating": 5
+    },
+    {
+      "initials": "RK",
+      "name": "Ritika K.",
+      "text": "The best beauty parlour in Raipur! From haircuts to nail art, everything is perfect here. The ambience is relaxing and the team is very welcoming. I always leave the salon feeling refreshed and satisfied. Keep up the great work, Rita's Beauty World!",
+      "rating": 5
+    },
+    {
+      "initials": "MG",
+      "name": "Meera G.",
+      "text": "I had a wonderful salon experience. The staff was welcoming, the service was excellent, and the atmosphere was relaxing. I would happily recommend this salon to anyone looking for professional beauty treatments.",
+      "rating": 5
+    },
+    {
+      "initials": "NK",
+      "name": "Neha K.",
+      "text": "Loved the attention to detail and the friendly team. My appointment was comfortable from start to finish, and I was very happy with the styling. Looking forward to visiting again!",
+      "rating": 5
+    },
+    {
+      "initials": "AS",
+      "name": "Anjali S.",
+      "text": "A lovely salon with a professional team and a great atmosphere. The staff listened to my preferences and helped me choose a look that suited me perfectly.",
+      "rating": 5
+    }
+  ],
+  "videoReviews": [
+    {
+      "initials": "RS",
+      "name": "Riya S.",
+      "text": "My bridal makeup experience was wonderful. The team listened to my preferences and made me feel confident and comfortable on my special day.",
+      "rating": 5
+    },
+    {
+      "initials": "TD",
+      "name": "Tanvi D.",
+      "text": "The hair styling was exactly what I wanted. The staff were friendly, attentive, and made the whole appointment enjoyable.",
+      "rating": 5
+    },
+    {
+      "initials": "PK",
+      "name": "Pooja K.",
+      "text": "I had a relaxing facial and loved the care and attention throughout my visit. I would definitely recommend the experience.",
+      "rating": 5
+    }
+  ]
+}

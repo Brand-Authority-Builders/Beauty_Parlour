@@ -1,18 +1,28 @@
 import { Suspense } from "react";
 
-import HairHero from "@/components/hair/HairHero";
-import HairReviewsSection from "@/components/hair/HairReviewsSection";
-import HairTeamStatsSection from "@/components/hair/HairTeamStatsSection";
-import HairHighlightSection from "@/components/hair/HairHighlightSection";
-import HairFAQSection from "@/components/hair/HairFAQSection";
+import SalonHighlightsSection from "@/components/SalonHighlightsSection";
 import ServicesLoader from "@/components/ServicesLoader";
+import FAQSection from "@/components/FAQSection";
+import WhyChooseUsSection from "@/components/WhyChooseUsSection";
+import ReviewsSection from "@/components/ReviewsSection";
+import HeroSection from "@/components/HeroSection";
+
+
+
 
 export default function HairPage() {
   return (
     <main className="bg-[#100e0b] text-white">
-      <HairHero />
+      <Suspense fallback={<div className="min-h-40" />}>
+                    <HeroSection page="hair" />
+                  </Suspense>
 
-      <HairReviewsSection />
+
+      <Suspense fallback={<div className="min-h-40" />}>
+              <ReviewsSection />
+            </Suspense>
+
+            
 
       <Suspense
         fallback={
@@ -28,11 +38,21 @@ export default function HairPage() {
         />
       </Suspense>
 
-      <HairTeamStatsSection />
 
-      <HairHighlightSection />
 
-      <HairFAQSection />
+      <Suspense fallback={<div className="min-h-40" />}>
+              <SalonHighlightsSection />
+      </Suspense>
+
+
+
+      <Suspense fallback={<div className="min-h-40" />}>
+        <WhyChooseUsSection page="hair" />
+      </Suspense>
+
+      <Suspense fallback={<div className="min-h-40" />}>
+        <FAQSection page="hair" />
+      </Suspense>
     </main>
   );
 }

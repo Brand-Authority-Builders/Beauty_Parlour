@@ -1,17 +1,26 @@
 
 import { Suspense } from "react";
 
-import FacialHero from "@/components/facial/FacialHero";
-import FacialReviews from "@/components/facial/FacialReviews";
-import FacialFAQSection from "@/components/facial/FacialFAQSection";
+import SalonHighlightsSection from "@/components/SalonHighlightsSection";
 import ServicesLoader from "@/components/ServicesLoader";
+import FAQSection from "@/components/FAQSection";
+import WhyChooseUsSection from "@/components/WhyChooseUsSection";
+import HeroSection from "@/components/HeroSection";
+
 
 export default function FacialPage() {
   return (
     <main>
-      <FacialHero />
+      
+      <Suspense fallback={<div className="min-h-40" />}>
+              <HeroSection page="facial" />
+            </Suspense>
 
-      <FacialReviews />
+
+
+      <Suspense fallback={<div className="min-h-40" />}>
+                          <SalonHighlightsSection />
+                  </Suspense>
 
       <Suspense
         fallback={
@@ -27,7 +36,13 @@ export default function FacialPage() {
         />
       </Suspense>
 
-      <FacialFAQSection />
+      <Suspense fallback={<div className="min-h-40" />}>
+        <WhyChooseUsSection page="facial" />
+      </Suspense>
+
+      <Suspense fallback={<div className="min-h-40" />}>
+        <FAQSection page="facial" />
+      </Suspense>
     </main>
   );
 }

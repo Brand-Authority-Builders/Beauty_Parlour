@@ -1,11 +1,14 @@
 import { Suspense } from "react";
 
-import MakeupHero from "@/components/makeup/MakeupHero";
-import BestMakeupArtist from "@/components/makeup/BestMakeupArtist";
-import WhyChooseUsSection from "@/components/home/WhyChooseUsSection";
-import MakeupFAQSection from "@/components/makeup/MakeupFAQSection";
 import ServicesLoader from "@/components/ServicesLoader";
-import MakeupReviewSection from "@/components/makeup/MakeupReviewSection";
+import FAQSection from "@/components/FAQSection";
+import WhyChooseUsSection from "@/components/WhyChooseUsSection";
+import SalonHighlightsSection from "@/components/SalonHighlightsSection";
+import ReviewsSection from "@/components/ReviewsSection";
+import HeroSection from "@/components/HeroSection";
+
+
+
 
 export default function MakeupPage() {
   return (
@@ -13,9 +16,14 @@ export default function MakeupPage() {
       {/* Background atmosphere */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_65%_40%,rgba(120,75,30,0.15),transparent_50%)]" />
 
-      <MakeupHero />
+      <Suspense fallback={<div className="min-h-40" />}>
+                          <HeroSection page="makeup" />
+                        </Suspense>
 
-      <MakeupReviewSection />
+      <Suspense fallback={<div className="min-h-40" />}>
+                    <ReviewsSection />
+                  </Suspense>
+                  
 
       <Suspense
         fallback={
@@ -31,11 +39,21 @@ export default function MakeupPage() {
         />
       </Suspense>
 
-      <BestMakeupArtist />
+      <Suspense fallback={<div className="min-h-40" />}>
+                    <SalonHighlightsSection />
+            </Suspense>
 
-      <WhyChooseUsSection />
 
-      <MakeupFAQSection />
+
+      <Suspense fallback={<div className="min-h-40" />}>
+        <WhyChooseUsSection page="makeup" />
+      </Suspense>
+
+
+
+      <Suspense fallback={<div className="min-h-40" />}>
+        <FAQSection page="makeup" />
+      </Suspense>
     </main>
   );
 }
