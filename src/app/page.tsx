@@ -10,6 +10,13 @@ import HeroSection from "@/components/HeroSection";
 
 
 export default function HomePage() {
+  if (typeof window === 'undefined') {
+  // 🏢 Running on the SERVER (SSR)
+  console.log("This code is running on the server.");
+} else {
+  // 🌐 Running on the CLIENT (Browser)
+  console.log("This code is running in the browser.");
+}
   return (
     <>
      
