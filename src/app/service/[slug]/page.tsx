@@ -42,12 +42,14 @@ async function getServiceBySlug(
     process.env.BACKEND_API_URL || "http://localhost:4000"
   ).replace(/\/+$/, "");
 
-  const response = await fetch(`${backendUrl}/api/services/`, {
+  const response = await fetch(`${backendUrl}/api/services`, {
     cache: "no-store",
   });
 
   if (!response.ok) {
-    throw new Error(`Failed to fetch services: ${response.status}`);
+    throw new Error(
+      `Failed to fetch services: ${response.status}`,
+    );
   }
 
   const result: ServicesResponse = await response.json();
@@ -65,7 +67,15 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
-export default async function ServicePage({ params }: PageProps) {
+function ServicePageFallback() {
+  return (
+    <main className="min-h-screen bg-[#100e0b] text-white">
+      <div className="min-h-40" />
+    </main>
+  );
+}
+
+async function ServicePageContent({ params }: PageProps) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
 
@@ -83,17 +93,23 @@ export default async function ServicePage({ params }: PageProps) {
         <ReviewsSection />
       </Suspense>
 
-      {/* Existing service content */}
       <ServiceDetailsSection service={service} />
 
       <Suspense fallback={<div className="min-h-40" />}>
         <SalonHighlightsSection />
       </Suspense>
 
-      {/* FAQs fetched for the current dynamic service */}
       <Suspense fallback={<div className="min-h-40" />}>
         <FAQSection page={slug} />
       </Suspense>
     </main>
+  );
+}
+
+export default function ServicePage({ params }: PageProps) {
+  return (
+    <Suspense fallback={<ServicePageFallback />}>
+      <ServicePageContent params={params} />
+    </Suspense>
   );
 }

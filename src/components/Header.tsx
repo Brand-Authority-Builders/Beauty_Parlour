@@ -1,7 +1,8 @@
+
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Phone, CalendarDays } from "lucide-react";
 
@@ -40,7 +41,34 @@ function getServiceHref(service: Service) {
   return `/service/${createSlug(service.name)}`;
 }
 
+/**
+ * The outer component provides a Suspense boundary for usePathname().
+ * This allows Next.js to prerender the surrounding page safely.
+ */
 export default function Header() {
+  return (
+    <Suspense
+      fallback={
+        <header className="sticky top-0 z-50 border-b border-[#f0e7e5] bg-white/95 backdrop-blur-xl">
+          <div className="mx-auto flex h-[60px] max-w-7xl items-center px-4 sm:px-5 md:h-[76px] md:px-8">
+            <Link href="/" aria-label="Rita's Beauty World home" className="shrink-0 leading-none">
+              <span className="block font-serif text-2xl font-bold tracking-tight text-[#713e49] sm:text-[28px]">
+                Rita&apos;s
+              </span>
+              <span className="mt-1 block text-[9px] font-semibold uppercase tracking-[0.28em] text-[#a16e72] sm:text-[10px]">
+                Beauty World
+              </span>
+            </Link>
+          </div>
+        </header>
+      }
+    >
+      <HeaderContent />
+    </Suspense>
+  );
+}
+
+function HeaderContent() {
   const pathname = usePathname();
 
   const [servicesOpen, setServicesOpen] = useState(false);
@@ -105,6 +133,8 @@ export default function Header() {
 
   useEffect(() => {
     closeMenus();
+    // Close dropdowns whenever the route changes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname]);
 
   function ServicesList({ mobile = false }: { mobile?: boolean }) {
@@ -200,7 +230,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[#f0e7e5] bg-white/95 backdrop-blur-xl">
-      {/* Top row: logo + (desktop nav / mobile book button) */}
+      {/* Top row: logo + desktop navigation / mobile booking button */}
       <div className="mx-auto flex h-[60px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-5 md:h-[76px] md:gap-5 md:px-8">
         {/* Brand logo */}
         <Link
@@ -296,7 +326,7 @@ export default function Header() {
           </Link>
         </div>
 
-        {/* Mobile: Book Appointment button (no phone number) */}
+        {/* Mobile booking button */}
         <Link
           href="/#appointment"
           onClick={closeMenus}
@@ -307,7 +337,7 @@ export default function Header() {
         </Link>
       </div>
 
-      {/* Mobile second row: Services dropdown, About Us, Reviews */}
+      {/* Mobile second row */}
       <nav
         aria-label="Mobile navigation"
         className="flex h-11 items-center justify-around border-t border-[#f5eeec] px-4 sm:px-5 md:hidden"
@@ -350,7 +380,7 @@ export default function Header() {
         </Link>
       </nav>
 
-      {/* Mobile Services dropdown panel */}
+      {/* Mobile Services dropdown */}
       {mobileServicesOpen && (
         <div className="absolute inset-x-0 top-full max-h-[65vh] overflow-y-auto border-b border-[#f0e7e5] bg-white shadow-[0_12px_25px_rgba(79,43,49,0.12)] md:hidden">
           <ServicesList mobile />

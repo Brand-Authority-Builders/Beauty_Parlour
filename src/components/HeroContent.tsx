@@ -23,7 +23,7 @@ export default function HeroContent({ data }: Props) {
     : data.description.slice(0, 2);
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#15120f] text-white">
+    <main className="relative min-h-[85vh] overflow-hidden bg-[#15120f] text-white">
       <div
         aria-hidden="true"
         className="absolute inset-0 bg-cover bg-center"
@@ -42,7 +42,7 @@ export default function HeroContent({ data }: Props) {
         className="absolute inset-0 bg-black/15"
       />
 
-      <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1720px] items-center px-6 py-12 sm:px-10 lg:px-[7.5%]">
+      <section className="relative z-10 mx-auto flex min-h-[85vh] w-full max-w-[1720px] items-center px-6 py-6 sm:px-10 sm:py-8 lg:px-[7.5%] lg:py-8">
         <div className="w-full max-w-[840px]">
           <div className="mb-8 flex items-center gap-4 sm:mb-10">
             <div className="flex -space-x-3">
