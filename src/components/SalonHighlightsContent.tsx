@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import {
   UsersRound,
   Heart,
@@ -11,20 +11,17 @@ import {
   Hand,
   UserRound,
   Info,
-  X,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 
-import type {
-  SalonHighlightsData,
-  SalonStatistic,
-} from "@/lib/salonHighlights";
+import type { SalonHighlightsData } from "@/lib/salonHighlights";
 
 type Props = {
   data: SalonHighlightsData;
 };
 
-const iconMap: Record<string, LucideIcon> = {
+const iconMap = {
   UsersRound,
   Heart,
   Star,
@@ -35,182 +32,245 @@ const iconMap: Record<string, LucideIcon> = {
 };
 
 export default function SalonHighlightsContent({ data }: Props) {
-  const [selectedStat, setSelectedStat] =
-    useState<SalonStatistic | null>(null);
+  const teamSliderRef = useRef<HTMLDivElement>(null);
+
+  const scrollTeam = (direction: "left" | "right") => {
+    if (!teamSliderRef.current) return;
+
+    teamSliderRef.current.scrollBy({
+      left: direction === "left" ? -300 : 300,
+      behavior: "smooth",
+    });
+  };
 
   return (
-    <section
-      className="overflow-hidden bg-[#fffafa] px-5 py-16 text-gray-950 sm:px-8 sm:py-20 lg:px-12"
-      aria-labelledby="salon-intro-heading"
-    >
-      <div className="mx-auto max-w-[1420px]">
-        {/* Introduction */}
-        <header className="relative mx-auto max-w-5xl text-center">
-          <div
-            aria-hidden="true"
-            className="mb-5 text-4xl leading-none text-[#ed3b82]"
-          >
-            ❧
-          </div>
-
-          <h2
-            id="salon-intro-heading"
-            className="font-serif text-4xl font-bold leading-[1.12] tracking-tight text-[#650f27] sm:text-5xl lg:text-6xl"
-          >
-            {data.headingFirstLine}
-            <br className="hidden sm:block" />{" "}
-            {data.headingSecondLine}
+    <section className="bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        {/* Heading and description */}
+        {/* <div className="mx-auto mb-16 max-w-5xl text-center sm:mb-20">
+          <h2 className="text-4xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl sm:leading-tight lg:text-6xl lg:leading-tight">
+            {data.headingFirstLine} {data.headingSecondLine}
           </h2>
 
-          <div className="mx-auto mt-5 h-0.5 w-12 bg-[#ed1760]" />
-
-          <p className="mt-5 text-base leading-relaxed text-gray-800 sm:text-lg">
-            {data.tagline}
-          </p>
-
-          <p className="mx-auto mt-5 max-w-4xl text-sm leading-7 text-gray-700 sm:text-base sm:leading-8">
-            {data.description}
-          </p>
-        </header>
-
-        {/* Employee cards */}
-        <div className="mt-12 grid grid-cols-2 items-start gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-4">
-          {data.team.map((member) => (
-            <article
-              key={member.name}
-              className="group relative isolate min-w-0 overflow-hidden rounded-xl border border-pink-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-            >
-              {/* Employee portrait */}
-              <div className="relative h-52 overflow-hidden bg-[#f9e5e5] sm:h-60 lg:h-[225px] xl:h-[255px]">
-                <img
-                  src={member.image}
-                  alt={`${member.name}, ${member.role}`}
-                  loading="lazy"
-                  className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                />
-
-                {/* Hover information overlay */}
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#421416]/95 via-[#421416]/85 to-[#421416]/10 p-3 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100 sm:p-4">
-                  <p className="text-base font-bold sm:text-lg">
-                    {member.name}
-                  </p>
-
-                  <p className="mt-1 text-xs text-white/90 sm:text-sm">
-                    {member.role}
-                  </p>
-
-                  <span className="my-3 h-0.5 w-8 bg-pink-400" />
-
-                  <div className="space-y-3 text-xs leading-relaxed sm:text-sm">
-                    <p className="flex items-start gap-2">
-                      <UserRound className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>{member.experience}</span>
-                    </p>
-
-                    <p className="flex items-start gap-2">
-                      <Star className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>{member.specialty}</span>
-                    </p>
-
-                    <p className="flex items-start gap-2">
-                      <Heart className="mt-0.5 h-4 w-4 shrink-0" />
-                      <span>{member.passion}</span>
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Always-visible employee name and role */}
-              <div className="px-2 py-4 text-center sm:px-3">
-                <h3 className="text-sm font-bold text-gray-950 sm:text-base">
-                  {member.name}
-                </h3>
-
-                <p className="mt-1.5 text-xs leading-5 text-gray-600 sm:text-sm">
-                  {member.role}
-                </p>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Statistics */}
-        <div className="mt-12 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-5 lg:grid-cols-4">
-          {data.statistics.map((stat) => {
-            const Icon = iconMap[stat.icon] ?? Sparkles;
-
-            return (
-              <article
-                key={stat.label}
-                className="relative flex min-h-[170px] flex-col items-center justify-center rounded-xl border border-pink-50 bg-white/70 px-3 py-6 text-center shadow-[0_3px_14px_rgba(90,25,45,0.04)] transition-all duration-200 hover:-translate-y-1 hover:shadow-md sm:min-h-[190px] sm:py-8"
-              >
-                <button
-                  type="button"
-                  onClick={() => setSelectedStat(stat)}
-                  aria-label={`More information about ${stat.label}`}
-                  className="absolute right-3 top-3 rounded-full p-1 text-gray-500 transition hover:bg-pink-50 hover:text-[#e91e63] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
-                >
-                  <Info size={17} strokeWidth={1.7} />
-                </button>
-
-                <Icon
-                  className="h-11 w-11 text-[#ed1760] sm:h-12 sm:w-12"
-                  strokeWidth={1.35}
-                  aria-hidden="true"
-                />
-
-                <p className="mt-4 font-serif text-3xl font-bold tracking-tight text-[#e91e63] sm:text-4xl">
-                  {stat.value}
-                </p>
-
-                <h3 className="mt-2 text-sm font-medium text-gray-800 sm:text-base">
-                  {stat.label}
-                </h3>
-              </article>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* Statistics information dialog */}
-      {selectedStat && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-5"
-          onClick={() => setSelectedStat(null)}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="stat-dialog-title"
-            className="relative w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedStat(null)}
-              aria-label="Close information"
-              className="absolute right-4 top-4 rounded-full p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-            >
-              <X size={20} />
-            </button>
-
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#e91e63]">
-              Salon statistics
+          {data.tagline && (
+            <p className="mt-6 text-xl font-semibold leading-relaxed text-gray-700 sm:text-2xl">
+              {data.tagline}
             </p>
+          )}
 
-            <h3
-              id="stat-dialog-title"
-              className="mt-3 pr-6 text-2xl font-bold text-[#650f27]"
+          {data.description && (
+            <p className="mx-auto mt-6 max-w-4xl text-lg leading-8 text-gray-600 sm:text-xl sm:leading-9">
+              {data.description}
+            </p>
+          )}
+        </div> */}
+        {/* Heading and description */}
+<div className="mx-auto mb-16 max-w-5xl text-center sm:mb-20">
+  <h2
+    className="mx-auto max-w-[780px] text-3xl font-bold leading-[1.15] tracking-tight text-[#4d1130] sm:text-4xl lg:text-[44px]"
+  >
+    {data.headingFirstLine} {data.headingSecondLine}
+  </h2>
+
+          <div className="mx-auto mt-4 flex w-12 items-center justify-center gap-1">
+            <span className="h-[3px] flex-1 rounded-full bg-[#a94c64]" />
+            <span className="h-[4px] w-[4px] rounded-full bg-[#a94c64]" />
+          </div>
+
+  {data.tagline && (
+    <p className="mt-6 text-xl font-semibold leading-relaxed text-[#4d1130] sm:text-2xl">
+      {data.tagline}
+    </p>
+  )}
+
+  {data.description && (
+    <p className="mx-auto mt-6 max-w-4xl text-lg leading-8 text-[#4d1130] sm:text-xl sm:leading-9">
+      {data.description}
+    </p>
+  )}
+</div>
+
+        {/* Employee slider */}
+        {data.team?.length > 0 && (
+          <div className="mb-20">
+            <div className="mb-8 text-center">
+              <h3 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+                Meet Our Team
+              </h3>
+
+              <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
+                Experienced professionals dedicated to your beauty and care.
+              </p>
+            </div>
+
+            
+
+            {/* Scrollable track */}
+            <div
+              ref={teamSliderRef}
+              tabIndex={0}
+              aria-label="Salon team members"
+              className="overflow-x-auto overscroll-x-contain pb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300"
+              style={{
+                scrollbarWidth: "auto",
+                scrollbarColor: "#ec4899 #fce7f3",
+              }}
             >
-              {selectedStat.value} {selectedStat.label}
-            </h3>
+              <div
+                className={`flex w-max min-w-full snap-x snap-mandatory gap-5 px-1 ${
+                  data.team.length <= 1
+                    ? "justify-center"
+                    : "justify-start"
+                }`}
+              >
+                {data.team.map((member, index) => (
+                  <article
+                    key={`${member.name}-${index}`}
+                    className="group relative w-[250px] shrink-0 snap-start overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:w-[280px]"
+                  >
+                    {/* Employee image */}
+                    <div className="relative h-[330px] overflow-hidden bg-pink-50">
+                      {member.image ? (
+                        <img
+                          src={member.image}
+                          alt={member.name}
+                          loading="lazy"
+                          className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full items-center justify-center">
+                          <UserRound
+                            size={72}
+                            className="text-pink-400"
+                          />
+                        </div>
+                      )}
 
-            <p className="mt-4 leading-7 text-gray-600">
-              {selectedStat.description}
+                      {/* Employee information overlay */}
+                      <div className="absolute inset-0 flex flex-col justify-end overflow-y-auto bg-gradient-to-t from-black/95 via-black/65 to-black/10 p-5 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
+                        <h4 className="text-xl font-bold">
+                          {member.name}
+                        </h4>
+
+                        {member.role && (
+                          <p className="mt-1 text-sm font-semibold text-pink-200">
+                            {member.role}
+                          </p>
+                        )}
+
+                        {member.experience && (
+                          <p className="mt-3 text-sm leading-6">
+                            {member.experience}
+                          </p>
+                        )}
+
+                        {member.specialty && (
+                          <p className="mt-2 text-sm leading-6">
+                            <span className="font-semibold">
+                              Specialty:{" "}
+                            </span>
+                            {member.specialty}
+                          </p>
+                        )}
+
+                        {member.passion && (
+                          <p className="mt-2 text-sm leading-6 text-gray-200">
+                            {member.passion}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+
+                    {/* Always-visible employee name */}
+                    <div className="min-h-[88px] p-4 text-center">
+                      <h4 className="text-lg font-semibold text-gray-900">
+                        {member.name}
+                      </h4>
+
+                      {member.role && (
+                        <p className="mt-1 text-sm text-gray-600">
+                          {member.role}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+
+            <p className="mt-2 text-center text-sm text-gray-500">
+              Scroll horizontally to explore our team, or use the arrow
+              buttons above.
             </p>
           </div>
-        </div>
-      )}
+        )}
+
+        {/* Statistics */}
+        {data.statistics?.length > 0 && (
+          <div>
+            <div className="mb-9 text-center">
+              <h3 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+                Our Achievements
+              </h3>
+
+              <p className="mt-3 text-base leading-7 text-gray-600 sm:text-lg">
+                The trust and experience behind every visit.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {data.statistics.map((stat, index) => {
+                const Icon =
+                  iconMap[stat.icon as keyof typeof iconMap] ?? Sparkles;
+
+                return (
+                  <article
+                    key={`${stat.label}-${index}`}
+                    className="relative rounded-2xl border border-pink-100 bg-white p-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-lg"
+                  >
+                    <div className="mb-5 flex justify-center">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-pink-100 text-pink-600">
+                        <Icon size={30} />
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-center gap-2">
+                      <p className="text-3xl font-bold text-gray-900 sm:text-4xl">
+                        {stat.value}
+                      </p>
+
+                      {stat.description && (
+                        <div className="group relative inline-flex">
+                          <button
+                            type="button"
+                            aria-label={`More information about ${stat.label}`}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-gray-400 transition hover:bg-pink-100 hover:text-pink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+                          >
+                            <Info size={17} />
+                          </button>
+
+                          <div
+                            role="tooltip"
+                            className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-3 w-60 -translate-x-1/2 rounded-xl bg-gray-900 p-4 text-left text-sm font-normal leading-6 text-white opacity-0 shadow-xl transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                          >
+                            {stat.description}
+
+                            <span className="absolute left-1/2 top-full -translate-x-1/2 border-8 border-transparent border-t-gray-900" />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <p className="mt-3 text-base font-medium text-gray-600">
+                      {stat.label}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

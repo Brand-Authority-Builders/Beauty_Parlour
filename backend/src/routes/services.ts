@@ -191,6 +191,113 @@ router.get("/id/:id", async (req: Request, res: Response) => {
   }
 });
 
+
+interface SubServiceRow extends RowDataPacket {
+  id: string;
+  service_id: string;
+  parent_id: string | null;
+  name: string;
+  description: string;
+}
+
+interface SubServiceNode {
+  id: string;
+  name: string;
+  description: string;
+  subServices: SubServiceNode[];
+}
+
+// GET /api/services/:serviceId/tree
+// Retrieve a service with all levels of nested sub-services.
+router.get("/:serviceId/tree", async (req: Request, res: Response) => {
+  const serviceId = req.params.serviceId;
+
+  if (typeof serviceId !== "string" || !/^[a-z0-9-]+$/i.test(serviceId)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid service ID",
+    });
+  }
+
+  try {
+    // Confirm the main service exists.
+    const [serviceRows] = await pool.execute<Service[]>(
+      "SELECT id, name, title, description FROM services WHERE id = ?",
+      [serviceId]
+    );
+
+    if (serviceRows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Service not found",
+      });
+    }
+
+    const service = serviceRows[0];
+
+    // Retrieve all sub-services belonging to this main service.
+    const [rows] = await pool.execute<SubServiceRow[]>(
+      `SELECT id, service_id, parent_id, name, description
+       FROM service_subservices
+       WHERE service_id = ?
+       ORDER BY name`,
+      [serviceId]
+    );
+
+    // Create a node for every sub-service.
+    const nodeMap = new Map<string, SubServiceNode>();
+
+    for (const row of rows) {
+      nodeMap.set(row.id, {
+        id: row.id,
+        name: row.name,
+        description: row.description,
+        subServices: [],
+      });
+    }
+
+    // Connect each node to its parent, or make it a root sub-service.
+    const subServices: SubServiceNode[] = [];
+
+    for (const row of rows) {
+      const node = nodeMap.get(row.id)!;
+
+      if (row.parent_id === null) {
+        subServices.push(node);
+      } else {
+        const parent = nodeMap.get(row.parent_id);
+
+        if (parent) {
+          parent.subServices.push(node);
+        } else {
+          console.warn(
+            `Sub-service "${row.id}" has a missing parent "${row.parent_id}".`
+          );
+        }
+      }
+    }
+
+    return res.json({
+      success: true,
+      data: {
+        id: service.id,
+        name: service.name,
+        title: service.title,
+        description: service.description,
+        subServices,
+      },
+    });
+  } catch (error) {
+    console.error("Failed to retrieve service tree:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to retrieve service hierarchy",
+    });
+  }
+});
+
+
 // GET /api/services/:page — retrieve services for a page
 router.get("/:page", async (req: Request, res: Response) => {
   const pageParam = req.params.page;

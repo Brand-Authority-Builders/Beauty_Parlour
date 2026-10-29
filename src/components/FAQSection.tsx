@@ -1,14 +1,19 @@
-import { getFAQs, type FAQPageData } from "@/lib/faqs";
+
+import { getFAQs } from "@/lib/faqs";
 import FAQAccordion from "@/components/FAQAccordion";
 
 type FAQSectionProps = {
-  page: FAQPageData["page"];
+  page: string;
 };
 
 export default async function FAQSection({
   page,
 }: FAQSectionProps) {
   const faqData = await getFAQs(page);
+
+  if (!faqData) {
+    return null;
+  }
 
   return <FAQAccordion data={faqData} />;
 }

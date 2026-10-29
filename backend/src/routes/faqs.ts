@@ -5,10 +5,6 @@ import pool from "../config/db";
 
 const router = Router();
 
-const validPages = ["home", "facial", "makeup", "hair"] as const;
-
-type FAQPage = (typeof validPages)[number];
-
 interface FAQ {
   question: string;
   answer: string;
@@ -26,13 +22,13 @@ interface FAQContent {
 }
 
 interface FAQRow extends RowDataPacket {
-  page: FAQPage;
+  page: string;
   description: string;
   categories: string | FAQCategory[];
 }
 
 function parseCategories(
-  value: string | FAQCategory[]
+  value: string | FAQCategory[],
 ): FAQCategory[] {
   const parsed: unknown =
     typeof value === "string" ? JSON.parse(value) : value;
@@ -83,30 +79,38 @@ function isValidContent(value: unknown): value is FAQContent {
   );
 }
 
-// GET /api/faqs/:page
-router.get("/:page", async (req: Request, res: Response) => {
-  const pageParam = req.params.page;
+// Accept dynamic slugs such as home, hair-care, nail-care and bridal-services.
+function getPageSlug(value: unknown): string | null {
+  if (typeof value !== "string") return null;
 
-  if (typeof pageParam !== "string") {
-    return res.status(400).json({
-      success: false,
-      message: "Invalid page parameter",
-    });
+  const page = value.toLowerCase().trim();
+
+  if (
+    page.length === 0 ||
+    page.length > 100 ||
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(page)
+  ) {
+    return null;
   }
 
-  const page = pageParam.toLowerCase();
+  return page;
+}
 
-  if (!validPages.includes(page as FAQPage)) {
-    return res.status(404).json({
+// GET /api/faqs/:page
+router.get("/:page", async (req: Request, res: Response) => {
+  const page = getPageSlug(req.params.page);
+
+  if (!page) {
+    return res.status(400).json({
       success: false,
-      message: "FAQ page not found",
+      message: "Invalid FAQ page slug",
     });
   }
 
   try {
     const [rows] = await pool.execute<FAQRow[]>(
       "SELECT page, description, categories FROM faqs WHERE page = ? LIMIT 1",
-      [page]
+      [page],
     );
 
     if (rows.length === 0) {
@@ -136,27 +140,17 @@ router.get("/:page", async (req: Request, res: Response) => {
   }
 });
 
-// POST /api/faqs/:page — create or replace one page's FAQs
+// POST /api/faqs/:page — create or replace FAQs for any page slug
 router.post("/:page", async (req: Request, res: Response) => {
-  const pageParam = req.params.page;
+  const page = getPageSlug(req.params.page);
+  const content: unknown = req.body;
 
-  if (typeof pageParam !== "string") {
+  if (!page) {
     return res.status(400).json({
       success: false,
-      message: "Invalid page parameter",
+      message: "Invalid FAQ page slug",
     });
   }
-
-  const page = pageParam.toLowerCase();
-
-  if (!validPages.includes(page as FAQPage)) {
-    return res.status(404).json({
-      success: false,
-      message: "FAQ page not found",
-    });
-  }
-
-  const content: unknown = req.body;
 
   if (!isValidContent(content)) {
     return res.status(400).json({
@@ -176,7 +170,7 @@ router.post("/:page", async (req: Request, res: Response) => {
         page,
         content.description.trim(),
         JSON.stringify(content.categories),
-      ]
+      ],
     );
 
     return res.status(200).json({
@@ -198,27 +192,17 @@ router.post("/:page", async (req: Request, res: Response) => {
   }
 });
 
-// PUT /api/faqs/:page — update an existing page's FAQs
+// PUT /api/faqs/:page — update existing FAQs
 router.put("/:page", async (req: Request, res: Response) => {
-  const pageParam = req.params.page;
+  const page = getPageSlug(req.params.page);
+  const content: unknown = req.body;
 
-  if (typeof pageParam !== "string") {
+  if (!page) {
     return res.status(400).json({
       success: false,
-      message: "Invalid page parameter",
+      message: "Invalid FAQ page slug",
     });
   }
-
-  const page = pageParam.toLowerCase();
-
-  if (!validPages.includes(page as FAQPage)) {
-    return res.status(404).json({
-      success: false,
-      message: "FAQ page not found",
-    });
-  }
-
-  const content: unknown = req.body;
 
   if (!isValidContent(content)) {
     return res.status(400).json({
@@ -236,13 +220,13 @@ router.put("/:page", async (req: Request, res: Response) => {
         content.description.trim(),
         JSON.stringify(content.categories),
         page,
-      ]
+      ],
     );
 
     if (result.affectedRows === 0) {
       const [rows] = await pool.execute<RowDataPacket[]>(
         "SELECT page FROM faqs WHERE page = ?",
-        [page]
+        [page],
       );
 
       if (rows.length === 0) {
@@ -272,30 +256,21 @@ router.put("/:page", async (req: Request, res: Response) => {
   }
 });
 
-// DELETE /api/faqs/:page — delete one page's FAQs
+// DELETE /api/faqs/:page — delete FAQs for any page slug
 router.delete("/:page", async (req: Request, res: Response) => {
-  const pageParam = req.params.page;
+  const page = getPageSlug(req.params.page);
 
-  if (typeof pageParam !== "string") {
+  if (!page) {
     return res.status(400).json({
       success: false,
-      message: "Invalid page parameter",
-    });
-  }
-
-  const page = pageParam.toLowerCase();
-
-  if (!validPages.includes(page as FAQPage)) {
-    return res.status(404).json({
-      success: false,
-      message: "FAQ page not found",
+      message: "Invalid FAQ page slug",
     });
   }
 
   try {
     const [result] = await pool.execute<ResultSetHeader>(
       "DELETE FROM faqs WHERE page = ?",
-      [page]
+      [page],
     );
 
     if (result.affectedRows === 0) {

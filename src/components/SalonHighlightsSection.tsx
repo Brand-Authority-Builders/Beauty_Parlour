@@ -1,3 +1,4 @@
+
 import { Suspense } from "react";
 import { getSalonHighlights } from "@/lib/salonHighlights";
 import SalonHighlightsContent from "./SalonHighlightsContent";
