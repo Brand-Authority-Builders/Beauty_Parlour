@@ -29,8 +29,8 @@ type ApiResponse = {
 };
 
 export async function getSalonHighlights(): Promise<SalonHighlightsData> {
-  const backendUrl =
-    process.env.BACKEND_API_URL ?? "http://localhost:4000";
+  const backendUrl = process.env.BACKEND_API_URL;
+  if (!backendUrl) throw new Error("BACKEND_API_URL is not configured");
 
   const response = await fetch(
     `${backendUrl}/api/salon-highlights`,

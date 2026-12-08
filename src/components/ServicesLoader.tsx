@@ -1,10 +1,9 @@
-
 import ServicesSection from "@/components/ServicesSection";
-import { getServices } from "@/lib/services";
+import { getServices, type ServicePage } from "@/lib/services";
 import type { Service } from "@/types/service";
 
 type ServicesLoaderProps = {
-  page: "home" | "facial" | "hair" | "makeup";
+  page: ServicePage;
   heading?: string;
   description?: string;
 };
@@ -14,7 +13,13 @@ export default async function ServicesLoader({
   heading,
   description,
 }: ServicesLoaderProps) {
-  const services: Service[] = await getServices(page);
+  let services: Service[] = [];
+
+  try {
+    services = await getServices(page);
+  } catch (error) {
+    console.error(`[SSR] Failed to load "${page}" services`, error);
+  }
 
   return (
     <ServicesSection

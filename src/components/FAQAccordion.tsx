@@ -1,13 +1,14 @@
 
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   CalendarDays,
   ChevronDown,
+  ChevronLeft,
+  ChevronRight,
   CircleHelp,
   ShieldCheck,
-  Sparkles,
   SprayCan,
   Plus,
   Minus,
@@ -34,6 +35,8 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
 
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
+  const categorySliderRef = useRef<HTMLDivElement>(null);
+
   const currentCategory = data.categories.find(
     (category) => category.id === activeCategory
   );
@@ -45,134 +48,118 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
     setOpenIndex(0);
   }
 
+  function scrollCategories(direction: "left" | "right") {
+    categorySliderRef.current?.scrollBy({
+      left: direction === "left" ? -200 : 200,
+      behavior: "smooth",
+    });
+  }
+
   return (
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="relative isolate overflow-hidden bg-[#fff8f7] px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16"
+      className="relative overflow-hidden bg-white px-4 pt-0 pb-10 text-black sm:px-6 sm:pt-0 sm:pb-16 lg:px-12 lg:pt-0 lg:pb-20"
     >
-      {/* Background image */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center opacity-15"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=2000&q=85')",
-        }}
-      />
-
-      {/* Soft overlay */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-[#fffafa]/90 via-[#fff8f8]/95 to-[#fff5f5]/90"
-      />
-
-      {/* Subtle floral accents */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-5 -left-5 -z-10 select-none font-serif text-[120px] leading-none text-[#f8a5b7]/25 sm:text-[160px]"
-      >
-        ❀
-      </div>
-
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-5 -right-5 -z-10 select-none font-serif text-[120px] leading-none text-[#f8a5b7]/25 sm:text-[160px]"
-      >
-        ❀
-      </div>
-
       <div className="mx-auto max-w-6xl">
         {/* Heading */}
         <header className="mx-auto max-w-4xl text-center">
-          {/* <div
-            aria-hidden="true"
-            className="mb-3 flex items-center justify-center gap-2 text-xl text-[#fb6688]"
-          >
-            <span className="text-xs">•</span>
-            <span>❧</span>
-            <Sparkles className="h-5 w-5" strokeWidth={1.4} />
-            <span>❧</span>
-            <span className="text-xs">•</span>
-          </div> */}
+         <h2
+  id="faq-heading"
+  className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"
+>
+  Frequently Asked Questions
+</h2>
 
-          <h2
-            id="faq-heading"
-            className="mx-auto max-w-[780px] text-3xl font-bold leading-[1.15] tracking-tight text-[#4d1130] sm:text-4xl lg:text-[44px]"
-          >
-            Frequently Asked Questions
-          </h2>
-
-          <div
-            aria-hidden="true"
-            className="mx-auto mt-4 h-[3px] w-12 rounded-full bg-[#a94c64]"
-          />
-
-          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-[#4d1130] sm:text-lg sm:leading-8">
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-7 text-black">
             {data.description}
           </p>
         </header>
 
-        {/* FAQ panel */}
-        <div className="mt-7 overflow-hidden rounded-2xl border border-[#f5d9df] bg-white/90 shadow-sm sm:mt-8">
-          
-{/* Category tabs */}
-<div
-  role="tablist"
-  aria-label="FAQ categories"
-  className="flex overflow-x-auto border-b border-[#f5d9df] scrollbar-thin scrollbar-thumb-[#f3c5d1] scrollbar-track-transparent sm:grid sm:grid-cols-4 sm:overflow-visible"
->
-  {categories.map((category) => {
-    const Icon = category.icon;
-    const isActive = activeCategory === category.id;
+        {/* FAQ Panel */}
+        <div className="mt-8 overflow-hidden rounded-2xl border border-pink-100 bg-white shadow-sm">
+          {/* Category Slider Controls */}
+          <div className="flex justify-end gap-2 border-b border-pink-100 px-3 py-2">
+            <button
+              type="button"
+              onClick={() => scrollCategories("left")}
+              aria-label="Scroll categories left"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-pink-200 bg-white text-base text-[#d4145a] shadow-sm transition hover:bg-pink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f66e8b]"
+            >
+              <ChevronLeft size={19} />
+            </button>
 
-    return (
-      <button
-        key={category.id}
-        id={`faq-tab-${category.id}`}
-        type="button"
-        role="tab"
-        aria-selected={isActive}
-        aria-controls="faq-tab-panel"
-        onClick={() => changeCategory(category.id)}
-        className={`relative flex min-h-[62px] min-w-[145px] shrink-0 items-center justify-center gap-2 border-b border-r border-[#f5d9df] px-3 py-3 text-xs font-semibold transition-colors duration-200 last:border-r-0 sm:min-h-[68px] sm:min-w-0 sm:gap-2.5 sm:px-3 sm:text-sm ${
-          isActive
-            ? "bg-gradient-to-r from-[#f66e8b] to-[#f35f83] text-white"
-            : "bg-white/40 text-[#4d1130] hover:bg-[#fff0f3] hover:text-[#d91f57]"
-        }`}
-      >
-        <Icon
-          className={`h-5 w-5 shrink-0 sm:h-6 sm:w-6 ${
-            isActive ? "text-white" : "text-[#fb6688]"
-          }`}
-          strokeWidth={1.7}
-        />
+            <button
+              type="button"
+              onClick={() => scrollCategories("right")}
+              aria-label="Scroll categories right"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-pink-200 bg-white text-base text-[#d4145a] shadow-sm transition hover:bg-pink-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f66e8b]"
+            >
+              <ChevronRight size={19} />
+            </button>
+          </div>
 
-        <span className="whitespace-nowrap">{category.label}</span>
+          {/* Category Tabs */}
+          <div
+            ref={categorySliderRef}
+            role="tablist"
+            aria-label="FAQ categories"
+            className="flex w-full overflow-x-auto border-b border-pink-100 scrollbar-thin scrollbar-thumb-[#f3c5d1] scrollbar-track-transparent"
+          >
+            {categories.map((category) => {
+              const Icon = category.icon;
+              const isActive = activeCategory === category.id;
 
-        {isActive && (
-          <span
-            aria-hidden="true"
-            className="absolute bottom-0 left-1/2 h-[3px] w-12 -translate-x-1/2 rounded-full bg-white"
-          />
-        )}
-      </button>
-    );
-  })}
-</div>
+              return (
+                <button
+                  key={category.id}
+                  id={`faq-tab-${category.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="faq-tab-panel"
+                  onClick={() => changeCategory(category.id)}
+                  className={`relative flex min-h-[62px] min-w-[145px] shrink-0 flex-1 items-center justify-center gap-2 border-b border-r border-pink-100 px-3 py-3 text-base font-semibold transition-colors duration-200 last:border-r-0 sm:min-h-[68px] sm:gap-2.5 sm:px-5 ${
+                    isActive
+                      ? "bg-gradient-to-r from-[#d4145a] to-[#8e0754] text-white"
+                      : "bg-white text-black hover:bg-pink-50 hover:text-[#d4145a]"
+                  }`}
+                >
+                  <Icon
+                    className={`h-5 w-5 shrink-0 sm:h-6 sm:w-6 ${
+                      isActive ? "text-white" : "text-[#d4145a]"
+                    }`}
+                    strokeWidth={1.7}
+                  />
 
+                  <span className="whitespace-nowrap">
+                    {category.label}
+                  </span>
+
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-1/2 h-[3px] w-12 -translate-x-1/2 rounded-full bg-white"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
           {/* Questions */}
           <div
             id="faq-tab-panel"
             role="tabpanel"
             aria-labelledby={`faq-tab-${activeCategory}`}
-            className="space-y-2 p-3 sm:p-4"
+            className="space-y-2 bg-white p-3 sm:p-4"
           >
             {currentFAQs.map((faq, index) => {
               const isOpen = openIndex === index;
+
               const questionId =
                 `faq-question-${activeCategory}-${index}`;
+
               const answerId =
                 `faq-answer-${activeCategory}-${index}`;
 
@@ -181,8 +168,8 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
                   key={questionId}
                   className={`overflow-hidden rounded-xl border transition-colors duration-200 ${
                     isOpen
-                      ? "border-[#f0cbd5] bg-[#fff5f6]"
-                      : "border-[#f4dce1] bg-white/75 hover:bg-[#fff9fa]"
+                      ? "border-[#e9a3b7] bg-white shadow-sm"
+                      : "border-pink-100 bg-white hover:border-pink-300"
                   }`}
                 >
                   <button
@@ -193,13 +180,13 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
                     onClick={() =>
                       setOpenIndex(isOpen ? null : index)
                     }
-                    className="flex w-full items-center gap-3 px-3 py-3 text-left sm:gap-3.5 sm:px-4 sm:py-3.5"
+                    className="flex w-full items-center gap-3 px-3 py-3 text-left text-base sm:gap-3.5 sm:px-4 sm:py-3.5"
                   >
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors sm:h-9 sm:w-9 ${
                         isOpen
-                          ? "bg-gradient-to-br from-[#f77b95] to-[#ed547b] text-white"
-                          : "bg-[#ffe9ed] text-[#f26383]"
+                          ? "bg-gradient-to-br from-[#d4145a] to-[#8e0754] text-white"
+                          : "bg-[#fff0f5] text-[#d4145a]"
                       }`}
                     >
                       {isOpen ? (
@@ -209,11 +196,7 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
                       )}
                     </span>
 
-                    <span
-                      className={`flex-1 text-sm font-semibold leading-6 sm:text-base ${
-                        isOpen ? "text-[#7b1429]" : "text-[#4d1130]"
-                      }`}
-                    >
+                    <span className="flex-1 text-base font-semibold leading-6 text-black">
                       {faq.question}
                     </span>
 
@@ -233,7 +216,7 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
                       className="px-3 pb-4 pl-14 sm:pl-[62px] sm:pr-5"
                     >
                       <div className="border-l-2 border-[#fb91a7] pl-3.5 sm:pl-4">
-                        <p className="text-sm leading-6 text-gray-700 sm:text-base sm:leading-7">
+                        <p className="text-base leading-7 text-black">
                           {faq.answer}
                         </p>
                       </div>
@@ -244,14 +227,12 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
             })}
 
             {currentFAQs.length === 0 && (
-              <p className="py-6 text-center text-sm text-[#4d1130]">
+              <p className="py-6 text-center text-base text-black">
                 No FAQs are currently available in this category.
               </p>
             )}
           </div>
         </div>
-
-        
       </div>
     </section>
   );

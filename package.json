@@ -5,6 +5,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:static": "next build",
+    "deploy:s3": "aws s3 sync out/ s3://beauty-parlour-frontend-prod --delete --region ap-southeast-2",
+    "invalidate:cloudfront": "aws cloudfront create-invalidation --distribution-id ${CLOUDFRONT_DISTRIBUTION_ID} --paths '/*'",
     "start": "next start",
     "lint": "eslint"
   },

@@ -33,84 +33,125 @@ const iconMap = {
 
 export default function SalonHighlightsContent({ data }: Props) {
   const teamSliderRef = useRef<HTMLDivElement>(null);
+  const isDragging = useRef(false);
+  const dragStartX = useRef(0);
+  const dragStartScrollLeft = useRef(0);
 
   const scrollTeam = (direction: "left" | "right") => {
-    if (!teamSliderRef.current) return;
+    const container = teamSliderRef.current;
+    if (!container) return;
 
-    teamSliderRef.current.scrollBy({
-      left: direction === "left" ? -300 : 300,
+    const firstCard = container.firstElementChild as HTMLElement | null;
+    if (!firstCard) return;
+
+    const gap =
+      parseFloat(
+        window.getComputedStyle(
+          container.firstElementChild?.parentElement ?? container
+        ).columnGap
+      ) || 20;
+
+    const distance = firstCard.offsetWidth + gap;
+
+    container.scrollBy({
+      left: direction === "left" ? -distance : distance,
       behavior: "smooth",
     });
   };
 
+  const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || !teamSliderRef.current) return;
+
+    isDragging.current = true;
+    dragStartX.current = e.pageX;
+    dragStartScrollLeft.current = teamSliderRef.current.scrollLeft;
+  };
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isDragging.current || !teamSliderRef.current) return;
+
+    e.preventDefault();
+
+    const distance = e.pageX - dragStartX.current;
+    teamSliderRef.current.scrollLeft =
+      dragStartScrollLeft.current - distance;
+  };
+
+  const stopDragging = () => {
+    isDragging.current = false;
+  };
+
   return (
-    <section className="bg-white px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-28">
+    <section className="bg-white px-4 pt-0 pb-10 text-black sm:px-6 sm:pt-0 sm:pb-16 lg:px-12 lg:pt-0 lg:pb-20">
       <div className="mx-auto max-w-7xl">
-        {/* Heading and description */}
-        {/* <div className="mx-auto mb-16 max-w-5xl text-center sm:mb-20">
-          <h2 className="text-4xl font-bold leading-tight tracking-tight text-gray-900 sm:text-5xl sm:leading-tight lg:text-6xl lg:leading-tight">
-            {data.headingFirstLine} {data.headingSecondLine}
-          </h2>
+        {/* Main Heading */}
+        <div className="mx-auto mb-16 max-w-5xl text-center sm:mb-20">
+          <h2 className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]">
+  {data.headingFirstLine} {data.headingSecondLine}
+</h2>
 
           {data.tagline && (
-            <p className="mt-6 text-xl font-semibold leading-relaxed text-gray-700 sm:text-2xl">
+            <p className="mt-6 text-base font-semibold leading-relaxed text-black">
               {data.tagline}
             </p>
           )}
 
           {data.description && (
-            <p className="mx-auto mt-6 max-w-4xl text-lg leading-8 text-gray-600 sm:text-xl sm:leading-9">
+            <p className="mx-auto mt-6 max-w-4xl text-base leading-7 text-black">
               {data.description}
             </p>
           )}
-        </div> */}
-        {/* Heading and description */}
-<div className="mx-auto mb-16 max-w-5xl text-center sm:mb-20">
-  <h2
-    className="mx-auto max-w-[780px] text-3xl font-bold leading-[1.15] tracking-tight text-[#4d1130] sm:text-4xl lg:text-[44px]"
-  >
-    {data.headingFirstLine} {data.headingSecondLine}
-  </h2>
+        </div>
 
-          <div className="mx-auto mt-4 flex w-12 items-center justify-center gap-1">
-            <span className="h-[3px] flex-1 rounded-full bg-[#a94c64]" />
-            <span className="h-[4px] w-[4px] rounded-full bg-[#a94c64]" />
-          </div>
-
-  {data.tagline && (
-    <p className="mt-6 text-xl font-semibold leading-relaxed text-[#4d1130] sm:text-2xl">
-      {data.tagline}
-    </p>
-  )}
-
-  {data.description && (
-    <p className="mx-auto mt-6 max-w-4xl text-lg leading-8 text-[#4d1130] sm:text-xl sm:leading-9">
-      {data.description}
-    </p>
-  )}
-</div>
-
-        {/* Employee slider */}
+        {/* Employee Slider */}
         {data.team?.length > 0 && (
           <div className="mb-20">
             <div className="mb-8 text-center">
-              <h3 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+              <h2 className="bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]">
                 Meet Our Team
-              </h3>
+              </h2>
 
-              <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-gray-600 sm:text-lg">
+              <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-black">
                 Experienced professionals dedicated to your beauty and care.
               </p>
             </div>
 
-            
+            {/* Slider Arrows */}
+            {data.team.length > 1 && (
+              <div className="mb-5 flex items-center justify-end gap-3">
+                <button
+                  type="button"
+                  onClick={() => scrollTeam("left")}
+                  aria-label="Previous team members"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-base text-[#c2185b] shadow-sm transition hover:border-[#c2185b] hover:bg-[#fff5f8] sm:h-11 sm:w-11"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
 
-            {/* Scrollable track */}
+                <button
+                  type="button"
+                  onClick={() => scrollTeam("right")}
+                  aria-label="Next team members"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-base text-[#c2185b] shadow-sm transition hover:border-[#c2185b] hover:bg-[#fff5f8] sm:h-11 sm:w-11"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </div>
+            )}
+
+            {/* Scrollable Track */}
             <div
               ref={teamSliderRef}
               tabIndex={0}
               aria-label="Salon team members"
-              className="overflow-x-auto overscroll-x-contain pb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300"
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={stopDragging}
+              onMouseLeave={stopDragging}
+              onDragStart={(e) => e.preventDefault()}
+              className={`overflow-x-auto overscroll-x-contain pb-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 ${
+                isDragging.current ? "cursor-grabbing" : "cursor-grab"
+              }`}
               style={{
                 scrollbarWidth: "auto",
                 scrollbarColor: "#ec4899 #fce7f3",
@@ -118,9 +159,7 @@ export default function SalonHighlightsContent({ data }: Props) {
             >
               <div
                 className={`flex w-max min-w-full snap-x snap-mandatory gap-5 px-1 ${
-                  data.team.length <= 1
-                    ? "justify-center"
-                    : "justify-start"
+                  data.team.length <= 1 ? "justify-center" : "justify-start"
                 }`}
               >
                 {data.team.map((member, index) => (
@@ -128,13 +167,14 @@ export default function SalonHighlightsContent({ data }: Props) {
                     key={`${member.name}-${index}`}
                     className="group relative w-[250px] shrink-0 snap-start overflow-hidden rounded-2xl bg-white shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:w-[280px]"
                   >
-                    {/* Employee image */}
+                    {/* Employee Image */}
                     <div className="relative h-[330px] overflow-hidden bg-pink-50">
                       {member.image ? (
                         <img
                           src={member.image}
                           alt={member.name}
                           loading="lazy"
+                          draggable={false}
                           className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                         />
                       ) : (
@@ -146,26 +186,26 @@ export default function SalonHighlightsContent({ data }: Props) {
                         </div>
                       )}
 
-                      {/* Employee information overlay */}
+                      {/* Employee Information Overlay */}
                       <div className="absolute inset-0 flex flex-col justify-end overflow-y-auto bg-gradient-to-t from-black/95 via-black/65 to-black/10 p-5 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-within:opacity-100">
-                        <h4 className="text-xl font-bold">
+                        <h3 className="text-[22px] font-bold text-white sm:text-2xl">
                           {member.name}
-                        </h4>
+                        </h3>
 
                         {member.role && (
-                          <p className="mt-1 text-sm font-semibold text-pink-200">
+                          <p className="mt-1 text-base font-semibold text-pink-200">
                             {member.role}
                           </p>
                         )}
 
                         {member.experience && (
-                          <p className="mt-3 text-sm leading-6">
+                          <p className="mt-3 text-base leading-6 text-white">
                             {member.experience}
                           </p>
                         )}
 
                         {member.specialty && (
-                          <p className="mt-2 text-sm leading-6">
+                          <p className="mt-2 text-base leading-6 text-white">
                             <span className="font-semibold">
                               Specialty:{" "}
                             </span>
@@ -174,21 +214,21 @@ export default function SalonHighlightsContent({ data }: Props) {
                         )}
 
                         {member.passion && (
-                          <p className="mt-2 text-sm leading-6 text-gray-200">
+                          <p className="mt-2 text-base leading-6 text-gray-200">
                             {member.passion}
                           </p>
                         )}
                       </div>
                     </div>
 
-                    {/* Always-visible employee name */}
+                    {/* Always Visible Employee Name */}
                     <div className="min-h-[88px] p-4 text-center">
-                      <h4 className="text-lg font-semibold text-gray-900">
+                      <h4 className="text-xl font-semibold text-black">
                         {member.name}
                       </h4>
 
                       {member.role && (
-                        <p className="mt-1 text-sm text-gray-600">
+                        <p className="mt-1 text-base text-black">
                           {member.role}
                         </p>
                       )}
@@ -198,9 +238,8 @@ export default function SalonHighlightsContent({ data }: Props) {
               </div>
             </div>
 
-            <p className="mt-2 text-center text-sm text-gray-500">
-              Scroll horizontally to explore our team, or use the arrow
-              buttons above.
+            <p className="mt-2 text-center text-base text-black">
+              Scroll horizontally or use the arrows to explore our team.
             </p>
           </div>
         )}
@@ -209,11 +248,11 @@ export default function SalonHighlightsContent({ data }: Props) {
         {data.statistics?.length > 0 && (
           <div>
             <div className="mb-9 text-center">
-              <h3 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+              <h2 className="bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]">
                 Our Achievements
-              </h3>
+              </h2>
 
-              <p className="mt-3 text-base leading-7 text-gray-600 sm:text-lg">
+              <p className="mt-3 text-base leading-7 text-black">
                 The trust and experience behind every visit.
               </p>
             </div>
@@ -228,40 +267,41 @@ export default function SalonHighlightsContent({ data }: Props) {
                     key={`${stat.label}-${index}`}
                     className="relative rounded-2xl border border-pink-100 bg-white p-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-lg"
                   >
+                    {/* Info Button */}
+                    {stat.description && (
+                      <div className="group absolute right-4 top-4 z-20">
+                        <button
+                          type="button"
+                          aria-label={`More information about ${stat.label}`}
+                          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-base text-gray-500 transition hover:bg-pink-100 hover:text-pink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+                        >
+                          <Info size={17} />
+                        </button>
+
+                        {/* Tooltip */}
+                        <div
+                          role="tooltip"
+                          className="pointer-events-none invisible absolute bottom-full right-0 z-30 mb-2 w-60 rounded-xl bg-gray-900 p-4 text-left text-base font-normal leading-6 text-white opacity-0 shadow-xl transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
+                        >
+                          {stat.description}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Achievement Icon */}
                     <div className="mb-5 flex justify-center">
                       <div className="flex h-16 w-16 items-center justify-center rounded-full bg-pink-100 text-pink-600">
                         <Icon size={30} />
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-center gap-2">
-                      <p className="text-3xl font-bold text-gray-900 sm:text-4xl">
-                        {stat.value}
-                      </p>
+                    {/* Statistic Value */}
+                    <p className="text-3xl font-bold text-black sm:text-4xl">
+                      {stat.value}
+                    </p>
 
-                      {stat.description && (
-                        <div className="group relative inline-flex">
-                          <button
-                            type="button"
-                            aria-label={`More information about ${stat.label}`}
-                            className="inline-flex h-7 w-7 items-center justify-center rounded-full text-gray-400 transition hover:bg-pink-100 hover:text-pink-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
-                          >
-                            <Info size={17} />
-                          </button>
-
-                          <div
-                            role="tooltip"
-                            className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-3 w-60 -translate-x-1/2 rounded-xl bg-gray-900 p-4 text-left text-sm font-normal leading-6 text-white opacity-0 shadow-xl transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100"
-                          >
-                            {stat.description}
-
-                            <span className="absolute left-1/2 top-full -translate-x-1/2 border-8 border-transparent border-t-gray-900" />
-                          </div>
-                        </div>
-                      )}
-                    </div>
-
-                    <p className="mt-3 text-base font-medium text-gray-600">
+                    {/* Statistic Label */}
+                    <p className="mt-3 text-base font-medium text-black">
                       {stat.label}
                     </p>
                   </article>

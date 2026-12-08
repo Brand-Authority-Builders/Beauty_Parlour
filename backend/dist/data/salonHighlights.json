@@ -1,0 +1,106 @@
+{
+    "headingFirstLine": "Best Beauty Parlour and",
+    "headingSecondLine": "Salon Near Me in Raipur",
+    "tagline": "The best beauty parlour and salon near you in Raipur is Rita's Beauty World.",
+    "description": "At Rita's Beauty World, we believe beauty is all about confidence and self-care. Our expert team offers a wide range of premium beauty and salon services using high-quality products and the latest techniques. From bridal makeovers to skincare treatments, we aim to make every client feel beautiful, refreshed, and pampered.",
+    "team": [
+        {
+            "name": "Rita Sahu",
+            "role": "Founder & Owner",
+            "image": "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=700&q=85",
+            "experience": "15+ Years Experience",
+            "specialty": "Expert in Bridal & Skin Treatments",
+            "passion": "Passionate About Client Satisfaction"
+        },
+        {
+            "name": "Neha Verma",
+            "role": "Senior Makeup Artist",
+            "image": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=85",
+            "experience": "8+ Years Experience",
+            "specialty": "Bridal & Party Makeup",
+            "passion": "Creating Beautiful Makeovers"
+        },
+        {
+            "name": "Priya Sharma",
+            "role": "Hair Stylist",
+            "image": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=700&q=85",
+            "experience": "7+ Years Experience",
+            "specialty": "Hair Styling & Coloring",
+            "passion": "Helping Clients Find Their Style"
+        },
+        {
+            "name": "Anjali Patel",
+            "role": "Skin Care Specialist",
+            "image": "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=700&q=85",
+            "experience": "6+ Years Experience",
+            "specialty": "Facials & Skincare",
+            "passion": "Supporting Healthy-Looking Skin"
+        },
+        {
+            "name": "Kavita Yadav",
+            "role": "Nail Artist",
+            "image": "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=700&q=85",
+            "experience": "5+ Years Experience",
+            "specialty": "Nail Art & Nail Care",
+            "passion": "Creating Unique Nail Designs"
+        },
+        {
+            "name": "Pooja Soni",
+            "role": "Beauty Therapist",
+            "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=700&q=85",
+            "experience": "6+ Years Experience",
+            "specialty": "Beauty & Body Treatments",
+            "passion": "Making Every Visit Relaxing"
+        }
+    ],
+    "statistics": [
+        {
+            "value": "25,000+",
+            "label": "Happy Clients",
+            "icon": "UserRound",
+            "description": "A sample milestone representing clients served by the salon."
+        },
+        {
+            "value": "10,000+",
+            "label": "Bridal Makeovers",
+            "icon": "Sparkles",
+            "description": "A sample milestone for bridal makeup and makeover services."
+        },
+        {
+            "value": "15,000+",
+            "label": "Hair Transformations",
+            "icon": "Scissors",
+            "description": "A sample milestone for haircuts, styling, and hair treatments."
+        },
+        {
+            "value": "20,000+",
+            "label": "Skin Treatments",
+            "icon": "Heart",
+            "description": "A sample milestone for facials and skincare services."
+        },
+        {
+            "value": "12,000+",
+            "label": "Nail Services",
+            "icon": "Hand",
+            "description": "A sample milestone for manicure, pedicure, and nail art services."
+        },
+        {
+            "value": "18,000+",
+            "label": "Hair Removal Sessions",
+            "icon": "Sparkles",
+            "description": "A sample milestone for salon hair removal services."
+        },
+        {
+            "value": "8+",
+            "label": "Years of Excellence",
+            "icon": "UsersRound",
+            "description": "An example of the salon's years of experience. Verify before publishing."
+        },
+        {
+            "value": "4.9/5",
+            "label": "Google Rating",
+            "icon": "Star",
+            "description": "Illustrative rating from the reference design. Replace with verified current rating data."
+        }
+    ]
+}

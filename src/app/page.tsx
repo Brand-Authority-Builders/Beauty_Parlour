@@ -18,7 +18,7 @@ export default function HomePage() {
       </Suspense>
 
       {/* Appointment form directly below the hero */}
-      <AppointmentModal />
+      {/* <AppointmentModal /> */}
 
       {/* Customer reviews */}
       <Suspense fallback={<div className="min-h-40" />}>

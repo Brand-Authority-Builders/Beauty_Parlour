@@ -1,0 +1,354 @@
+{
+    "home": {
+        "heading": "Why customers get beauty services from Rita's Beauty World in Raipur?",
+        "description": "At Rita's Beauty World, we focus on delivering confidence, care and outstanding results. Our clients choose us because we combine expert hands, premium products and a relaxing experience — giving you salon-quality beauty and wellness right here in Raipur.",
+        "defaultImage": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=90",
+        "defaultAlt": "Elegant beauty salon interior",
+        "defaultVisualTitle": "Your Beauty, Our Passion",
+        "defaultVisualDescription": "Discover your beauty with us.",
+        "reasons": [
+            {
+                "title": "Expert & Experienced Team",
+                "icon": "UsersRound",
+                "description": "Our skilled beauty professionals bring years of experience and the latest techniques to give you safe, stunning and long-lasting results.",
+                "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Professional makeup artist working on a beauty look",
+                "visualTitle": "Expert Beauty Professionals",
+                "visualDescription": "Experienced hands, professional techniques, and personalized beauty care."
+            },
+            {
+                "title": "Premium Quality Products",
+                "icon": "PackageCheck",
+                "description": "We select quality beauty and skincare products to complement your treatments. Our team helps you choose suitable services based on your preferences and needs.",
+                "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Beauty products and skincare essentials",
+                "visualTitle": "Premium Beauty Products",
+                "visualDescription": "Quality products chosen to complement your beauty and skincare routine."
+            },
+            {
+                "title": "Wide Range of Services",
+                "icon": "Sparkles",
+                "description": "From hair styling and skincare to bridal makeup and nail care, explore a variety of beauty services in one convenient location.",
+                "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Modern beauty salon interior",
+                "visualTitle": "Beauty, All in One Place",
+                "visualDescription": "Explore hair, skin, bridal, nail, and other beauty services."
+            },
+            {
+                "title": "Personalized Care",
+                "icon": "UserRound",
+                "description": "Every client has different preferences. We take the time to understand your goals and recommend a beauty experience tailored to you.",
+                "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Personalized beauty care",
+                "visualTitle": "Care Made for You",
+                "visualDescription": "Beauty experiences tailored to your preferences and individual needs."
+            },
+            {
+                "title": "Hygienic & Safe Environment",
+                "icon": "ShieldCheck",
+                "description": "We emphasize clean workspaces, careful tool handling, and hygienic salon practices to help you feel comfortable throughout your visit.",
+                "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Clean and relaxing spa environment",
+                "visualTitle": "Your Comfort Matters",
+                "visualDescription": "A comfortable salon experience with attention to cleanliness and care."
+            },
+            {
+                "title": "Latest Techniques & Trends",
+                "icon": "Clock",
+                "description": "Discover contemporary hairstyles, makeup looks, and beauty treatments, with recommendations based on your individual style.",
+                "image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Contemporary beauty styling",
+                "visualTitle": "Modern Beauty Techniques",
+                "visualDescription": "Discover contemporary styles and beauty treatments for your look."
+            },
+            {
+                "title": "Affordable Luxury",
+                "icon": "Heart",
+                "description": "Explore beauty services for different needs and budgets. Our team can help you understand the available options before your appointment.",
+                "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Relaxing facial treatment",
+                "visualTitle": "Luxury Within Reach",
+                "visualDescription": "Explore services and options that suit your beauty needs and budget."
+            },
+            {
+                "title": "100% Customer Satisfaction",
+                "icon": "ThumbsUp",
+                "description": "Your comfort and experience matter to us. We welcome your feedback and work to make every salon visit a positive one.",
+                "image": "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Beauty and wellness experience",
+                "visualTitle": "Your Happiness Comes First",
+                "visualDescription": "Your comfort, feedback, and experience matter to us."
+            }
+        ],
+        "benefits": [
+            { "icon": "Gem", "label": "Expert &\nExperienced Team" },
+            { "icon": "Leaf", "label": "Premium\nQuality Products" },
+            { "icon": "ShieldCheck", "label": "Hygienic &\nSafe Environment" },
+            { "icon": "Heart", "label": "100% Customer\nSatisfaction" }
+        ]
+    },
+    "hair": {
+        "heading": "Why Choose Rita's Beauty World for Hair Services?",
+        "description": "Give your hair the care it deserves with personalized hair services, professional styling, quality products, and techniques tailored to your look.",
+        "defaultImage": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=90",
+        "defaultAlt": "Professional hair salon interior",
+        "defaultVisualTitle": "Beautiful Hair, Beautiful You",
+        "defaultVisualDescription": "Discover hair care and styling tailored to your individual look.",
+        "reasons": [
+            {
+                "title": "Experienced Hair Professionals",
+                "icon": "UsersRound",
+                "description": "Our team helps you explore haircuts, styling, and treatments suited to your preferences and hair goals.",
+                "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Professional hair salon",
+                "visualTitle": "Expert Hair Care",
+                "visualDescription": "Personalized hair services from experienced professionals."
+            },
+            {
+                "title": "Quality Hair Care Products",
+                "icon": "PackageCheck",
+                "description": "We focus on quality products selected to complement your hair care and styling services.",
+                "image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Hair styling and beauty products",
+                "visualTitle": "Quality Hair Care",
+                "visualDescription": "Products chosen to complement your hair care routine."
+            },
+            {
+                "title": "Styles for Every Occasion",
+                "icon": "Sparkles",
+                "description": "Explore everyday hairstyles, special occasion styling, and contemporary looks that suit your personal style.",
+                "image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Contemporary hair styling",
+                "visualTitle": "Find Your Signature Style",
+                "visualDescription": "Explore looks for everyday wear and special occasions."
+            },
+            {
+                "title": "Personalized Hair Solutions",
+                "icon": "UserRound",
+                "description": "Every client's hair is different. We help you choose services according to your preferences and hair goals.",
+                "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Beauty professional",
+                "visualTitle": "Care Tailored to You",
+                "visualDescription": "Hair services selected around your individual needs."
+            },
+            {
+                "title": "Clean and Comfortable Salon",
+                "icon": "ShieldCheck",
+                "description": "We emphasize a clean workspace and careful handling of salon tools for a comfortable salon experience.",
+                "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Clean hair salon interior",
+                "visualTitle": "Comfort Comes First",
+                "visualDescription": "Enjoy a welcoming environment with attention to cleanliness."
+            },
+            {
+                "title": "Modern Hair Trends",
+                "icon": "Clock",
+                "description": "Discover contemporary haircuts and styling ideas with guidance to help you find a look that suits you.",
+                "image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Modern hair styling",
+                "visualTitle": "Stay in Style",
+                "visualDescription": "Explore contemporary hairstyles and styling techniques."
+            },
+            {
+                "title": "Options for Different Budgets",
+                "icon": "Heart",
+                "description": "Explore available hair services and discuss the options that best match your preferences and budget.",
+                "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Hair salon experience",
+                "visualTitle": "Hair Care Within Reach",
+                "visualDescription": "Find services that fit your hair goals and budget."
+            },
+            {
+                "title": "Your Satisfaction Matters",
+                "icon": "ThumbsUp",
+                "description": "We value your feedback and aim to provide a positive, comfortable experience during every hair appointment.",
+                "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Beauty professional providing a salon service",
+                "visualTitle": "Your Experience Matters",
+                "visualDescription": "We welcome your feedback and value your comfort."
+            }
+        ],
+        "benefits": [
+            { "icon": "Gem", "label": "Expert Hair\nProfessionals" },
+            { "icon": "Leaf", "label": "Quality Hair\nCare Products" },
+            { "icon": "ShieldCheck", "label": "Clean & Safe\nEnvironment" },
+            { "icon": "Heart", "label": "Personalized\nCare" }
+        ]
+    },
+    "facial": {
+        "heading": "Why Choose Rita's Beauty World for Facial Services?",
+        "description": "Give your skin thoughtful care with facial services tailored to your preferences, a relaxing salon experience, and products selected to complement your skincare routine.",
+        "defaultImage": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=90",
+        "defaultAlt": "Relaxing facial treatment",
+        "defaultVisualTitle": "Healthy-Looking, Radiant Skin",
+        "defaultVisualDescription": "Discover facial care designed around your skincare needs.",
+        "reasons": [
+            {
+                "title": "Skincare Professionals",
+                "icon": "UsersRound",
+                "description": "Our team helps you explore facial services based on your preferences and skincare goals.",
+                "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Professional facial treatment",
+                "visualTitle": "Expert Facial Care",
+                "visualDescription": "Personalized attention for your facial care experience."
+            },
+            {
+                "title": "Quality Skincare Products",
+                "icon": "PackageCheck",
+                "description": "We focus on quality skincare products that complement the facial services you choose.",
+                "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Skincare products",
+                "visualTitle": "Thoughtful Skincare",
+                "visualDescription": "Products selected to complement your skincare routine."
+            },
+            {
+                "title": "Facials for Different Needs",
+                "icon": "Sparkles",
+                "description": "Explore available facial services and discuss which options best suit your preferences and skin goals.",
+                "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Facial skincare treatment",
+                "visualTitle": "Care for Your Skin",
+                "visualDescription": "Explore facial options tailored to your skincare preferences."
+            },
+            {
+                "title": "Personalized Attention",
+                "icon": "UserRound",
+                "description": "We take time to understand your preferences so you can choose a facial service that suits your needs.",
+                "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Personalized beauty care",
+                "visualTitle": "Your Skin, Your Needs",
+                "visualDescription": "A facial experience shaped around your preferences."
+            },
+            {
+                "title": "Clean and Relaxing Environment",
+                "icon": "ShieldCheck",
+                "description": "We emphasize clean treatment spaces and careful tool handling to support a comfortable visit.",
+                "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Relaxing spa environment",
+                "visualTitle": "Relax and Unwind",
+                "visualDescription": "Enjoy a welcoming space with attention to cleanliness."
+            },
+            {
+                "title": "Contemporary Facial Treatments",
+                "icon": "Clock",
+                "description": "Explore available facial treatments and discuss suitable options with our team.",
+                "image": "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Contemporary facial treatment",
+                "visualTitle": "A Fresh Approach to Skincare",
+                "visualDescription": "Discover facial services that suit your preferences."
+            },
+            {
+                "title": "Options for Your Budget",
+                "icon": "Heart",
+                "description": "Discuss available facial services and pricing so you can make an informed choice.",
+                "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Skincare products and essentials",
+                "visualTitle": "Skincare Within Reach",
+                "visualDescription": "Explore available options for your needs and budget."
+            },
+            {
+                "title": "Your Comfort Matters",
+                "icon": "ThumbsUp",
+                "description": "We value your feedback and work to make your facial appointment a comfortable and positive experience.",
+                "image": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Relaxing wellness environment",
+                "visualTitle": "Feel Cared For",
+                "visualDescription": "Your comfort and feedback are important to us."
+            }
+        ],
+        "benefits": [
+            { "icon": "Gem", "label": "Skincare\nProfessionals" },
+            { "icon": "Leaf", "label": "Quality Skincare\nProducts" },
+            { "icon": "ShieldCheck", "label": "Clean & Safe\nEnvironment" },
+            { "icon": "Heart", "label": "Personalized\nFacial Care" }
+        ]
+    },
+    "makeup": {
+        "heading": "Why Choose Rita's Beauty World for Makeup Services?",
+        "description": "Explore makeup services for celebrations, special occasions, and bridal looks, with personalized recommendations and attention to your preferred style.",
+        "defaultImage": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=90",
+        "defaultAlt": "Professional makeup artist",
+        "defaultVisualTitle": "Your Look, Your Moment",
+        "defaultVisualDescription": "Discover makeup styles that complement your occasion and personality.",
+        "reasons": [
+            {
+                "title": "Experienced Makeup Artists",
+                "icon": "UsersRound",
+                "description": "Our team helps you explore makeup looks suited to your preferences, occasion, and personal style.",
+                "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Makeup artist and beauty styling",
+                "visualTitle": "Professional Makeup Artistry",
+                "visualDescription": "Personalized makeup looks for your special moments."
+            },
+            {
+                "title": "Quality Makeup Products",
+                "icon": "PackageCheck",
+                "description": "We focus on quality products to complement your chosen makeup style and the service you book.",
+                "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Beauty and makeup products",
+                "visualTitle": "Beauty Product Selection",
+                "visualDescription": "Products chosen to complement your makeup experience."
+            },
+            {
+                "title": "Looks for Every Occasion",
+                "icon": "Sparkles",
+                "description": "Explore makeup styles for celebrations, parties, events, and bridal occasions.",
+                "image": "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Beauty styling",
+                "visualTitle": "Makeup for Your Moment",
+                "visualDescription": "Explore looks for celebrations and special occasions."
+            },
+            {
+                "title": "A Look Tailored to You",
+                "icon": "UserRound",
+                "description": "We consider your preferences and the occasion to help you choose a makeup look that feels right for you.",
+                "image": "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Personalized beauty styling",
+                "visualTitle": "Your Style, Your Way",
+                "visualDescription": "Makeup choices guided by your individual preferences."
+            },
+            {
+                "title": "Clean and Comfortable Setup",
+                "icon": "ShieldCheck",
+                "description": "We emphasize clean workspaces and careful handling of makeup tools for a comfortable appointment.",
+                "image": "https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Beauty salon interior",
+                "visualTitle": "Comfortable Beauty Experience",
+                "visualDescription": "Enjoy a welcoming environment with attention to cleanliness."
+            },
+            {
+                "title": "Contemporary Makeup Trends",
+                "icon": "Clock",
+                "description": "Explore contemporary makeup ideas and discuss a look that complements your personal style and occasion.",
+                "image": "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Contemporary makeup styling",
+                "visualTitle": "Discover Your Look",
+                "visualDescription": "Explore current styles while keeping your own preferences in mind."
+            },
+            {
+                "title": "Options for Different Budgets",
+                "icon": "Heart",
+                "description": "Discuss available makeup services and pricing to find an option that suits your occasion and budget.",
+                "image": "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Makeup products",
+                "visualTitle": "Makeup Within Reach",
+                "visualDescription": "Explore services that match your preferences and budget."
+            },
+            {
+                "title": "Your Special Day Matters",
+                "icon": "ThumbsUp",
+                "description": "We value your feedback and aim to make your makeup appointment a positive and comfortable experience.",
+                "image": "https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?auto=format&fit=crop&w=1400&q=90",
+                "alt": "Beauty and makeup experience",
+                "visualTitle": "Feel Confident in Your Look",
+                "visualDescription": "Your comfort and satisfaction matter throughout your appointment."
+            }
+        ],
+        "benefits": [
+            { "icon": "Gem", "label": "Makeup\nProfessionals" },
+            { "icon": "Leaf", "label": "Quality Makeup\nProducts" },
+            { "icon": "ShieldCheck", "label": "Clean & Safe\nEnvironment" },
+            { "icon": "Heart", "label": "Personalized\nLooks" }
+        ]
+    }
+}

@@ -1,0 +1,186 @@
+{
+    "home": {
+        "description": "Find answers to common questions about our beauty services, salon experience, and bookings.",
+        "categories": [
+            {
+                "id": "general",
+                "label": "General",
+                "faqs": [
+                    {
+                        "question": "What are your salon’s operating hours?",
+                        "answer": "Rita’s Beauty World aims to welcome clients from 10:00 AM to 8:00 PM, Monday to Sunday. Please contact us to confirm current operating hours and holiday availability."
+                    },
+                    {
+                        "question": "Do I need to book an appointment in advance?",
+                        "answer": "Booking in advance is recommended, especially for bridal makeup, special occasions, and weekend appointments."
+                    }
+                ]
+            },
+            {
+                "id": "services",
+                "label": "Services",
+                "faqs": [
+                    {
+                        "question": "What beauty services do you offer?",
+                        "answer": "Our service categories include hair care, makeup, skincare, hair removal, nail care, bridal services, and body treatments."
+                    }
+                ]
+            },
+            {
+                "id": "booking",
+                "label": "Booking & Payment",
+                "faqs": [
+                    {
+                        "question": "How can I book an appointment?",
+                        "answer": "Contact the salon through its available booking channels and share your preferred service, date, and time."
+                    }
+                ]
+            },
+            {
+                "id": "policies",
+                "label": "Policies",
+                "faqs": [
+                    {
+                        "question": "What is your cancellation policy?",
+                        "answer": "Please confirm the applicable cancellation terms with the salon when making your appointment."
+                    }
+                ]
+            }
+        ]
+    },
+    "facial": {
+        "description": "Learn more about our facial treatments, skincare services, and appointments.",
+        "categories": [
+            {
+                "id": "general",
+                "label": "General",
+                "faqs": [
+                    {
+                        "question": "How do I choose the right facial?",
+                        "answer": "Our team can discuss your skin type, concerns, and goals to help you select a suitable facial treatment."
+                    }
+                ]
+            },
+            {
+                "id": "services",
+                "label": "Services",
+                "faqs": [
+                    {
+                        "question": "Which facial treatments are available?",
+                        "answer": "Contact our team for the current facial menu and recommendations based on your skincare needs."
+                    }
+                ]
+            },
+            {
+                "id": "booking",
+                "label": "Booking & Payment",
+                "faqs": [
+                    {
+                        "question": "How long should I allow for a facial appointment?",
+                        "answer": "Treatment times vary by facial. Confirm the expected duration when booking."
+                    }
+                ]
+            },
+            {
+                "id": "policies",
+                "label": "Policies",
+                "faqs": [
+                    {
+                        "question": "Should I mention skin sensitivities before a facial?",
+                        "answer": "Yes. Tell your beauty professional about allergies, sensitivities, or current skincare treatments before your appointment."
+                    }
+                ]
+            }
+        ]
+    },
+    "makeup": {
+        "description": "Get answers about makeup services, event looks, bridal makeup, and bookings.",
+        "categories": [
+            {
+                "id": "general",
+                "label": "General",
+                "faqs": [
+                    {
+                        "question": "Do you offer makeup for special occasions?",
+                        "answer": "Contact our team to discuss makeup options for weddings, parties, celebrations, and other events."
+                    }
+                ]
+            },
+            {
+                "id": "services",
+                "label": "Services",
+                "faqs": [
+                    {
+                        "question": "Can I discuss my preferred makeup look before booking?",
+                        "answer": "Yes. Share your preferred look, event details, and requirements with our team."
+                    }
+                ]
+            },
+            {
+                "id": "booking",
+                "label": "Booking & Payment",
+                "faqs": [
+                    {
+                        "question": "How early should I book bridal makeup?",
+                        "answer": "Enquire as early as possible, especially during wedding season, to check availability."
+                    }
+                ]
+            },
+            {
+                "id": "policies",
+                "label": "Policies",
+                "faqs": [
+                    {
+                        "question": "Can I request a makeup trial?",
+                        "answer": "Contact the salon to confirm whether a trial is available for your selected makeup service."
+                    }
+                ]
+            }
+        ]
+    },
+    "hair": {
+        "description": "Explore answers about haircuts, styling, treatments, and hair appointments.",
+        "categories": [
+            {
+                "id": "general",
+                "label": "General",
+                "faqs": [
+                    {
+                        "question": "Can I get advice before choosing a hairstyle?",
+                        "answer": "Our team can discuss your hair type, preferred style, and maintenance needs before your service."
+                    }
+                ]
+            },
+            {
+                "id": "services",
+                "label": "Services",
+                "faqs": [
+                    {
+                        "question": "Do you offer hair spa and hair treatments?",
+                        "answer": "Ask our team about current hair spa, conditioning, styling, smoothing, and coloring options."
+                    }
+                ]
+            },
+            {
+                "id": "booking",
+                "label": "Booking & Payment",
+                "faqs": [
+                    {
+                        "question": "Should I book a hair appointment in advance?",
+                        "answer": "Booking ahead is recommended for longer treatments and busy periods."
+                    }
+                ]
+            },
+            {
+                "id": "policies",
+                "label": "Policies",
+                "faqs": [
+                    {
+                        "question": "Should I mention previous hair treatments?",
+                        "answer": "Yes. Tell your stylist about previous coloring, chemical treatments, allergies, and other relevant hair concerns."
+                    }
+                ]
+            }
+        ]
+    }
+}

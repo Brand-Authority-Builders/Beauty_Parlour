@@ -19,8 +19,8 @@ type ReviewsApiResponse = {
 };
 
 export async function getReviews(): Promise<ReviewsData> {
-  const backendUrl =
-    process.env.BACKEND_API_URL ?? "http://localhost:4000";
+  const backendUrl = process.env.BACKEND_API_URL;
+  if (!backendUrl) throw new Error("BACKEND_API_URL is not configured");
 
   const response = await fetch(`${backendUrl}/api/reviews`, {
     cache: "no-store"

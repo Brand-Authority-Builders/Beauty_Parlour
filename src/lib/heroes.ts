@@ -1,7 +1,13 @@
 
+export type ServiceTableRow = {
+  category: string;
+  services: string[];
+};
+
 export type HeroData = {
   headingLines: string[];
   description: string[];
+  serviceTable?: ServiceTableRow[] | null;
   imageUrl: string;
   rating: string;
   reviewCount: string;
@@ -16,8 +22,8 @@ type HeroApiResponse = {
 };
 
 export async function getHero(page: HeroPage): Promise<HeroData> {
-  const backendUrl =
-    process.env.BACKEND_API_URL ?? "http://localhost:4000";
+  const backendUrl = process.env.BACKEND_API_URL;
+  if (!backendUrl) throw new Error("BACKEND_API_URL is not configured");
 
   const response = await fetch(
     `${backendUrl}/api/heroes/${page}`,

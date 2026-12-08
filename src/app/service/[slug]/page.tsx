@@ -7,6 +7,7 @@ import ReviewsSection from "@/components/ReviewsSection";
 import SalonHighlightsSection from "@/components/SalonHighlightsSection";
 import ServiceDetailsSection from "@/components/ServiceDetailsSection";
 import FAQSection from "@/components/FAQSection";
+import serviceData from "../../../../backend/src/data/services.json";
 
 type Service = {
   id: string;
@@ -38,9 +39,10 @@ function createSlug(name: string): string {
 async function getServiceBySlug(
   slug: string,
 ): Promise<Service | undefined> {
-  const backendUrl = (
-    process.env.BACKEND_API_URL || "http://localhost:4000"
-  ).replace(/\/+$/, "");
+  const backendUrl = process.env.BACKEND_API_URL?.replace(/\/+$/, "");
+  if (!backendUrl) {
+    throw new Error("BACKEND_API_URL is not configured");
+  }
 
   const response = await fetch(`${backendUrl}/api/services`, {
     cache: "no-store",
@@ -61,6 +63,10 @@ async function getServiceBySlug(
   return result.data.find(
     (service) => createSlug(service.name) === slug,
   );
+}
+
+export function generateStaticParams() {
+  return serviceData.map((service) => ({ slug: createSlug(service.name) }));
 }
 
 type PageProps = {

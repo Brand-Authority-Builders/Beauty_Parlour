@@ -6,7 +6,6 @@ import {
   ChevronRight,
   Flower2,
   Gem,
-  Hand,
   Heart,
   Scissors,
   Sparkles,
@@ -53,13 +52,25 @@ const serviceIcons: Record<string, typeof Gem> = {
   Scissors,
   Waves,
   Sparkles,
-  Hand,
   Flower2,
 };
 
 const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:4000"
+  process.env.NEXT_PUBLIC_API_URL || ""
 ).replace(/\/+$/, "");
+
+const cardClasses =
+  "rounded-xl border border-[#f5eeee] bg-white shadow-[0_3px_15px_rgba(65,20,40,0.035)] sm:rounded-2xl";
+
+const cardTitleClasses =
+  "break-words text-xl font-bold text-[#4a1a2c]";
+
+const bodyTextClasses =
+  "text-base leading-7 text-black";
+
+/* ------------------------------------------------------------------ */
+/* Nested sub-services                                                 */
+/* ------------------------------------------------------------------ */
 
 function NestedSubServices({
   services,
@@ -71,39 +82,43 @@ function NestedSubServices({
   if (!services.length) return null;
 
   return (
-    <div className={depth === 0 ? "mt-5 space-y-3" : "mt-3 space-y-3"}>
+    <div className={depth === 0 ? "mt-4 space-y-4 sm:mt-6" : "mt-3 space-y-3"}>
       {services.map((item) => (
         <div
           key={item.id}
-          className="rounded-lg border border-[#f4d7e0] bg-white p-4"
+          className={
+            depth === 0
+              ? `${cardClasses} p-4 sm:p-6`
+              : "rounded-xl border border-[#f3eeee] bg-white p-4 shadow-[0_1px_6px_rgba(65,20,40,0.04)] sm:p-5"
+          }
         >
-          <div className="flex items-start gap-2">
-            
+          <div className="min-w-0 flex-1">
+            <h4 className={cardTitleClasses}>{item.name}</h4>
 
-            <div className="min-w-0 flex-1">
-              <h4 className="font-semibold text-[#842747]">
-                {item.name}
-              </h4>
+            {item.description && (
+              <p
+                className={`mt-3 whitespace-pre-line break-words ${bodyTextClasses}`}
+              >
+                {item.description}
+              </p>
+            )}
 
-              {item.description && (
-                <p className="mt-2 text-sm leading-6 text-[#81767b]">
-                  {item.description}
-                </p>
-              )}
-
-              {item.subServices.length > 0 && (
-                <NestedSubServices
-                  services={item.subServices}
-                  depth={depth + 1}
-                />
-              )}
-            </div>
+            {item.subServices?.length > 0 && (
+              <NestedSubServices
+                services={item.subServices}
+                depth={depth + 1}
+              />
+            )}
           </div>
         </div>
       ))}
     </div>
   );
 }
+
+/* ------------------------------------------------------------------ */
+/* Main service details section                                        */
+/* ------------------------------------------------------------------ */
 
 export default function ServiceDetailsSection({
   service,
@@ -112,8 +127,7 @@ export default function ServiceDetailsSection({
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [serviceTree, setServiceTree] = useState<SubService[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
 
   const requestInProgress = useRef(false);
   const requestedServiceId = useRef<string | null>(null);
@@ -123,7 +137,6 @@ export default function ServiceDetailsSection({
 
   const loadServiceTree = useCallback(async () => {
     if (
-      serviceTree !== null ||
       requestInProgress.current ||
       requestedServiceId.current === service.id
     ) {
@@ -132,12 +145,13 @@ export default function ServiceDetailsSection({
 
     requestInProgress.current = true;
     requestedServiceId.current = service.id;
+
     setLoading(true);
-    setError("");
 
     try {
       const response = await fetch(
-        `${API_BASE_URL}/api/services/${encodeURIComponent(service.id)}/tree`
+        `${API_BASE_URL}/api/services/${encodeURIComponent(service.id)}/tree`,
+        { cache: "no-store" }
       );
 
       const result: ServiceTreeResponse = await response.json();
@@ -150,188 +164,217 @@ export default function ServiceDetailsSection({
     } catch (err) {
       console.error("Failed to load service hierarchy:", err);
 
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to load sub-services. Please try again."
-      );
-
+      // Keep the UI clean if the API request fails.
+      setServiceTree([]);
       requestedServiceId.current = null;
     } finally {
       requestInProgress.current = false;
       setLoading(false);
     }
-  }, [service.id, serviceTree]);
+  }, [service.id]);
 
-  // Load details when the user clicks a service.
-  function selectItem(index: number) {
-    setActiveIndex(index);
-    void loadServiceTree();
-  }
-
-  function retryLoading() {
-    requestedServiceId.current = null;
-    void loadServiceTree();
-  }
-
-  const activeSubService = serviceTree?.find(
-    (subService) => subService.name === activeItem
-  );
-
-  // Reset the selected item and cached hierarchy if the parent service changes.
+  // Reset when the parent service changes.
   useEffect(() => {
     setActiveIndex(0);
     setServiceTree(null);
-    setError("");
-    setLoading(false);
+
     requestInProgress.current = false;
     requestedServiceId.current = null;
   }, [service.id]);
 
+  // Automatically load the hierarchy for the selected service.
+  useEffect(() => {
+    if (items.length > 0) {
+      void loadServiceTree();
+    } else {
+      setLoading(false);
+    }
+  }, [loadServiceTree, items.length]);
+
+  function selectItem(index: number) {
+    setActiveIndex(index);
+
+    if (serviceTree === null) {
+      void loadServiceTree();
+    }
+  }
+
+  // Match by name first, then by index as a fallback.
+  const activeSubService =
+    serviceTree?.find(
+      (subService) =>
+        subService.name.trim().toLowerCase() ===
+        activeItem?.trim().toLowerCase()
+    ) ?? serviceTree?.[activeIndex];
+
   return (
     <section
       id="service-details"
-      className="bg-white px-4 py-12 text-[#30252a] sm:px-6 lg:px-8 lg:py-16"
+      aria-labelledby="service-details-heading"
+      className="bg-[#fffafa] px-4 py-14 font-sans text-black sm:px-7 sm:py-16 lg:px-10 lg:py-20"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-10 max-w-3xl text-center">
-          <div className="flex flex-col items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#fff0f3] text-[#b63d60]">
-              <Icon size={23} strokeWidth={1.7} />
-            </div>
+      <div className="mx-auto max-w-[1280px]">
+        {/* Main Heading */}
+        <header className="mx-auto max-w-4xl text-center">
+          <h2
+  id="service-details-heading"
+  className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"
+>
+  {service.title}
+</h2>
 
-            <h2 className="text-2xl font-bold tracking-tight text-[#842747] sm:text-3xl">
-              {service.title}
-            </h2>
-
-            <div className="h-[3px] w-12 bg-[#b63d60]" />
+          <div className="mx-auto mt-4 flex w-12 items-center justify-center gap-1">
+            <span className="h-[3px] flex-1 rounded-full bg-[#a94c64]" />
+            <span className="h-[4px] w-[4px] rounded-full bg-[#a94c64]" />
           </div>
 
-          <p className="mx-auto mt-5 text-sm leading-7 text-[#81767b] sm:text-base">
+          <p className="mx-auto mt-6 max-w-[640px] text-base leading-7 text-black">
             {service.description}
           </p>
 
-          <p className="mt-3 text-sm font-semibold leading-6 text-[#30252a]">
-            Explore {items.length} sub-services in our {service.title} category.
+          <p className="mx-auto mt-5 max-w-4xl text-base leading-7 text-black">
+            The {items.length} main types of {service.name.toLowerCase()}{" "}
+            services offered by Rita&apos;s Beauty World are mentioned below.
           </p>
-        </div>
+        </header>
 
-        {items.length > 0 ? (
-          <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[240px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-6">
-            {/* Mobile: horizontal sticky selector below the fixed site header.
-                Desktop: vertical selector in the left column. */}
-            <nav
-              aria-label={`${service.title} sub-services`}
-              className="sticky top-[80px] z-30 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start flex-row gap-2 overflow-x-auto bg-white px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:w-[calc(100%+3rem)] sm:px-6 md:static md:z-auto md:mx-0 md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:p-0 md:shadow-none"
-            >
-              {items.map((item, index) => {
-                const isActive = activeIndex === index;
+        {/* Service Content */}
+        <div className="mt-10">
+          {items.length > 0 ? (
+            <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
+              {/* Subcategory Navigation */}
+              <nav
+                aria-label={`${service.title} sub-services`}
+                className="sticky top-[80px] z-20 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start min-w-0 flex-row gap-2 overflow-x-auto bg-[#fffafa] px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:w-full sm:px-0 md:static md:z-auto md:mx-0 md:h-auto md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:py-0 md:shadow-none"
+              >
+                {items.map((item, index) => {
+                  const isActive = activeIndex === index;
 
-                return (
-                  <button
-                    key={`${service.id}-${item}`}
-                    type="button"
-                    onClick={() => selectItem(index)}
-                    aria-pressed={isActive}
-                    className={`group relative flex min-h-[52px] w-[175px] shrink-0 items-center justify-between gap-2 overflow-hidden rounded-lg border px-3 py-3 text-left text-xs transition sm:w-[200px] sm:text-sm md:min-h-12 md:w-full ${
-                      isActive
-                        ? "border-[#f4c4d1] bg-[#fff9fb] font-semibold text-[#842747] shadow-sm"
-                        : "border-[#f2e9ec] bg-white text-[#51464b] hover:border-[#e7a8bb] hover:bg-[#fff9fb]"
-                    }`}
+                  return (
+                    <button
+                      key={`${service.id}-${item}`}
+                      type="button"
+                      onClick={() => selectItem(index)}
+                      aria-pressed={isActive}
+                      className={`relative flex min-h-[52px] w-[150px] shrink-0 items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-base transition-all duration-200 md:w-full ${
+                        isActive
+                          ? "border-[#f3d3dc] bg-white shadow-[0_3px_12px_rgba(165,46,83,0.10)]"
+                          : "border-[#f6f1f2] bg-white shadow-[0_1px_6px_rgba(65,20,40,0.04)] hover:border-[#f0d6de]"
+                      }`}
+                    >
+                      {isActive && (
+                        <span className="absolute bottom-1.5 left-0 top-1.5 w-[3px] rounded-r-full bg-[#9b1f4a]" />
+                      )}
+
+                      <span
+                        className={`text-base leading-snug ${
+                          isActive
+                            ? "font-bold text-[#4a1a2c]"
+                            : "font-semibold text-[#5d5256]"
+                        }`}
+                      >
+                        {index + 1}. {item}
+                      </span>
+
+                      <ChevronRight
+                        size={18}
+                        className="shrink-0 text-[#b9a5ab]"
+                        aria-hidden="true"
+                      />
+                    </button>
+                  );
+                })}
+              </nav>
+
+              {/* Selected Service Details */}
+              <div
+                className="min-w-0 rounded-xl border border-[#f5eeee] bg-white p-4 shadow-[0_3px_15px_rgba(65,20,40,0.035)] sm:p-6"
+                aria-live="polite"
+              >
+                <div className="flex items-start gap-4">
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fdf0f3] text-[#a94c64] sm:h-14 sm:w-14">
+                    <Icon
+                      className="h-5 w-5 sm:h-6 sm:w-6"
+                      strokeWidth={1.7}
+                      aria-hidden="true"
+                    />
+                  </span>
+
+                  <div className="min-w-0">
+                    <h3 className="break-words text-[22px] font-bold leading-tight text-[#4a1a2c] sm:text-2xl">
+                      {activeItem}
+                    </h3>
+                    <span className="mt-2 block h-[3px] w-14 bg-[#a94c64]" />
+                  </div>
+                </div>
+
+                {loading && (
+                  <p
+                    role="status"
+                    className={`mt-5 ${bodyTextClasses}`}
                   >
-                    {isActive && (
-                      <span className="absolute inset-y-0 left-0 w-[3px] rounded-r bg-[#b63d60]" />
+                    Loading sub-service details...
+                  </p>
+                )}
+
+                {!loading && serviceTree !== null && (
+                  <>
+                    {activeSubService ? (
+                      <>
+                        {activeSubService.description && (
+                          <p
+                            className={`mt-5 whitespace-pre-line break-words ${bodyTextClasses}`}
+                          >
+                            {activeSubService.description}
+                          </p>
+                        )}
+
+                        {activeSubService.subServices?.length > 0 ? (
+                          <div className="mt-6 sm:mt-8">
+                            <h4 className="text-xl font-bold text-[#4a1a2c]">
+                              Explore {activeItem}
+                            </h4>
+
+                            <span className="mt-2 block h-[2px] w-[170px] max-w-full bg-[#d98fa3]" />
+
+                            <NestedSubServices
+                              services={activeSubService.subServices}
+                            />
+                          </div>
+                        ) : (
+                          <p
+                            className={`mt-5 rounded-lg border border-[#f1e6e9] bg-[#fffafb] p-4 ${bodyTextClasses}`}
+                          >
+                            There are no further sub-services in this
+                            category yet.
+                          </p>
+                        )}
+                      </>
+                    ) : (
+                      <p
+                        className={`mt-5 rounded-lg border border-[#f1e6e9] bg-[#fffafb] p-4 ${bodyTextClasses}`}
+                      >
+                        Detailed treatment information is not available yet.
+                      </p>
                     )}
 
-                    <span className="pl-1">{index + 1}. {item}</span>
-
-                    <ChevronRight
-                      size={15}
-                      className="shrink-0 text-[#b9a4ad]"
-                    />
-                  </button>
-                );
-              })}
-            </nav>
-
-            <div
-              className="min-h-64 min-w-0 rounded-xl border border-[#f0e6e9] bg-white p-4 shadow-[0_2px_12px_rgba(92,37,57,0.04)] sm:p-6 lg:p-7"
-              aria-live="polite"
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-xl font-bold tracking-tight text-[#542037] sm:text-2xl">
-                  {activeItem}
-                </h3>
-
-                <Icon
-                  size={19}
-                  className="text-[#b63d60]"
-                  strokeWidth={1.7}
-                />
+                    {serviceTree.length === 0 && (
+                      <p
+                        className={`mt-5 rounded-lg border border-[#f1e6e9] bg-[#fffafb] p-4 ${bodyTextClasses}`}
+                      >
+                        No sub-services have been added to this category yet.
+                      </p>
+                    )}
+                  </>
+                )}
               </div>
-
-              <div className="mt-2 h-px w-36 bg-[#e9a4b7]" />
-
-              <p className="mt-4 text-sm leading-7 text-[#81767b]">
-                {activeSubService?.description || service.description}
-              </p>
-
-              {loading && (
-                <p role="status" className="mt-5 text-sm text-[#9e254b]">
-                  Loading sub-service details...
-                </p>
-              )}
-
-              {error && (
-                <div className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4">
-                  <p role="alert" className="text-sm text-red-700">
-                    {error}
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={retryLoading}
-                    className="mt-3 text-sm font-semibold text-[#9e254b] underline"
-                  >
-                    Retry loading
-                  </button>
-                </div>
-              )}
-
-              {!loading && !error && serviceTree !== null && (
-                <div className="mt-6">
-                  <h4 className="text-sm font-semibold text-[#542037]">
-                    {activeSubService?.subServices.length
-                      ? `Explore ${activeItem}`
-                      : `More about ${activeItem}`}
-                  </h4>
-
-                  {activeSubService?.subServices.length ? (
-                    <NestedSubServices
-                      services={activeSubService.subServices}
-                    />
-                  ) : (
-                    <p className="mt-3 rounded-lg bg-[#fff9fb] p-4 text-sm leading-6 text-[#81767b]">
-                      {activeSubService
-                        ? "There are no further sub-services in this category yet."
-                        : "Detailed information for this sub-service has not been added yet."}
-                    </p>
-                  )}
-                </div>
-              )}
-
-              {!loading && !error && serviceTree === null && (
-                <p className="mt-5 text-sm text-[#9a858d]">
-                  Click a sub-service to load its details.
-                </p>
-              )}
             </div>
-          </div>
-        ) : (
-          <p className="rounded-xl border border-[#f0e6e9] p-6 text-sm text-[#81767b]">
-            Sub-services are not available for this service yet.
-          </p>
-        )}
+          ) : (
+            <p className={`${cardClasses} p-4 sm:p-6 ${bodyTextClasses}`}>
+              Sub-services are not available for this service yet.
+            </p>
+          )}
+        </div>
       </div>
     </section>
   );
