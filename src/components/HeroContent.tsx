@@ -126,7 +126,7 @@ export default function HeroContent({ data }: Props) {
               ))}
             </div>
           ) : (
-            <div className="mt-5 w-full max-w-[1000px] rounded-2xl border border-white/15 p-5 text-white shadow-2xl sm:mt-6 sm:p-7">
+            <div className="mt-5 w-full max-w-[1000px] text-white sm:mt-6">
 
               {/* Expanded Description */}
               <div className="space-y-4 text-base leading-[1.8] text-white/95">

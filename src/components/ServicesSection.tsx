@@ -438,7 +438,7 @@ export default function ServicesSection({
       <div className="mx-auto max-w-[1280px]">
 
         {/* Main H1 Heading */}
-        <header className="mx-auto max-w-4xl text-center">
+        <header className="mx-auto max-w-4xl pt-4 text-center sm:pt-6">
           <h2
   id="services-heading"
   className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"
@@ -452,11 +452,11 @@ export default function ServicesSection({
           </div>
 
           {/* Introduction */}
-          <p className="mx-auto mt-6 max-w-[640px] text-base leading-7 text-black">
+          <p className="mx-auto mt-6 max-w-[780px] text-base leading-7 text-black">
             {introText}
           </p>
 
-          <p className="mx-auto mt-5 max-w-4xl text-base leading-7 text-black">
+          <p className="mx-auto mt-5 max-w-[780px] text-base leading-7 text-black">
             The detailed services offered by our beauty parlour and salon
             mentioned in the below list.
           </p>

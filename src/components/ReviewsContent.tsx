@@ -12,7 +12,7 @@ function ReviewCard({ review }: { review: Review }) {
   const rating = Math.max(0, Math.min(5, review.rating));
 
   return (
-    <article className="flex h-full min-h-[280px] flex-col rounded-xl border border-gray-100 bg-white p-4 shadow-[0_3px_12px_rgba(0,0,0,0.07)] sm:min-h-[320px] sm:rounded-2xl sm:p-6 lg:min-h-[390px] lg:p-8">
+    <article className="flex h-full flex-col rounded-xl border border-gray-100 bg-white p-4 shadow-[0_3px_12px_rgba(0,0,0,0.07)] sm:rounded-2xl sm:p-6 lg:p-8">
 
       {/* Reviewer Information */}
       <div className="flex items-center gap-3 sm:gap-4">
@@ -189,7 +189,7 @@ export default function ReviewsContent({ data }: Props) {
       <div className="mx-auto max-w-[1370px]">
 
         {/* Section Heading */}
-        <header className="text-center">
+        <header className="pt-4 text-center sm:pt-6">
 <h2
   id="reviews-heading"
   className="bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"
@@ -197,7 +197,7 @@ export default function ReviewsContent({ data }: Props) {
   {data.heading}
 </h2>
 
-          <p className="mx-auto mt-3 max-w-[1000px] text-base leading-relaxed text-black sm:mt-5">
+          <p className="mx-auto mt-3 max-w-[780px] text-base leading-relaxed text-black sm:mt-5">
             {data.description}
           </p>
         </header>

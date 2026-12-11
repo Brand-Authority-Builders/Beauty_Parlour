@@ -428,13 +428,13 @@ function HeaderContent() {
           {/* Desktop Contact and Booking */}
           <div className="hidden items-center gap-5 lg:flex">
             <a
-              href="tel:+919876543210"
+              href="tel:+918839008062"
               className="flex items-center gap-2 whitespace-nowrap text-sm font-semibold text-[#6E2A44] transition-colors duration-150 hover:text-[#791F44]"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#F6DCE4] bg-[#FDF2F5] text-[#791F44]">
                 <Phone size={15} />
               </span>
-              +91 98765 43210
+              +91 8839008062
             </a>
 
             <div className="relative inline-flex items-center justify-center">
@@ -565,14 +565,14 @@ function HeaderContent() {
               className="flex flex-col gap-1"
             >
               <a
-                href="tel:+919876543210"
+                href="tel:+918839008062"
                 onClick={closeMenus}
                 className="flex items-center gap-3 rounded-xl px-4 py-3.5 text-sm font-semibold text-[#4A2835] transition hover:bg-[#FDF2F5] hover:text-[#791F44]"
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FDF2F5] text-[#791F44]">
                   <Phone size={17} />
                 </span>
-                +91 98765 43210
+                +91 8839008062
               </a>
 
               <Link

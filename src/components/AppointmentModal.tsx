@@ -285,7 +285,7 @@ export default function AppointmentModal() {
                   onChange={(event) =>
                     updateField("phone", event.target.value)
                   }
-                  placeholder="+91 98765 43210"
+                  placeholder="+91 8839008062"
                   className={inputClass}
                 />
               </div>

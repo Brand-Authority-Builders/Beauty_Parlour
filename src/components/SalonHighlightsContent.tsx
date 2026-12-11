@@ -85,19 +85,19 @@ export default function SalonHighlightsContent({ data }: Props) {
     <section className="bg-white px-4 pt-0 pb-10 text-black sm:px-6 sm:pt-0 sm:pb-16 lg:px-12 lg:pt-0 lg:pb-20">
       <div className="mx-auto max-w-7xl">
         {/* Main Heading */}
-        <div className="mx-auto mb-16 max-w-5xl text-center sm:mb-20">
+        <div className="mx-auto mb-16 max-w-5xl pt-4 text-center sm:mb-20 sm:pt-6">
           <h2 className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]">
   {data.headingFirstLine} {data.headingSecondLine}
 </h2>
 
           {data.tagline && (
-            <p className="mt-6 text-base font-semibold leading-relaxed text-black">
+            <p className="mx-auto mt-6 max-w-[780px] text-base font-semibold leading-relaxed text-black">
               {data.tagline}
             </p>
           )}
 
           {data.description && (
-            <p className="mx-auto mt-6 max-w-4xl text-base leading-7 text-black">
+            <p className="mx-auto mt-6 max-w-[780px] text-base leading-7 text-black">
               {data.description}
             </p>
           )}
@@ -257,7 +257,7 @@ export default function SalonHighlightsContent({ data }: Props) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {data.statistics.map((stat, index) => {
                 const Icon =
                   iconMap[stat.icon as keyof typeof iconMap] ?? Sparkles;
@@ -265,7 +265,7 @@ export default function SalonHighlightsContent({ data }: Props) {
                 return (
                   <article
                     key={`${stat.label}-${index}`}
-                    className="relative rounded-2xl border border-pink-100 bg-white p-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-lg"
+                    className="relative rounded-2xl border border-pink-100 bg-white p-4 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-lg sm:p-5"
                   >
                     {/* Info Button */}
                     {stat.description && (
@@ -289,19 +289,19 @@ export default function SalonHighlightsContent({ data }: Props) {
                     )}
 
                     {/* Achievement Icon */}
-                    <div className="mb-5 flex justify-center">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-pink-100 text-pink-600">
-                        <Icon size={30} />
+                    <div className="mb-3 flex justify-center">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100 text-pink-600">
+                        <Icon size={24} />
                       </div>
                     </div>
 
                     {/* Statistic Value */}
-                    <p className="text-3xl font-bold text-black sm:text-4xl">
+                    <p className="text-2xl font-bold text-black sm:text-3xl">
                       {stat.value}
                     </p>
 
                     {/* Statistic Label */}
-                    <p className="mt-3 text-base font-medium text-black">
+                    <p className="mt-2 text-base font-medium text-black">
                       {stat.label}
                     </p>
                   </article>
