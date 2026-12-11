@@ -211,7 +211,7 @@ export default function ServiceDetailsSection({
     <section
       id="service-details"
       aria-labelledby="service-details-heading"
-      className="bg-[#fffafa] px-4 py-14 font-sans text-black sm:px-7 sm:py-16 lg:px-10 lg:py-20"
+      className="scroll-mt-24 bg-[#fffafa] px-4 py-14 font-sans text-black sm:px-7 sm:py-16 lg:px-10 lg:py-20"
     >
       <div className="mx-auto max-w-[1280px]">
         {/* Main Heading */}

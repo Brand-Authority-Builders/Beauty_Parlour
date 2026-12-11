@@ -46,11 +46,7 @@ function createSlug(name: string) {
 }
 
 function getServiceHref(service: Service) {
-  return `/service/${createSlug(service.name)}`;
-}
-
-function getSubServiceHref(service: Service, item: string) {
-  return `${getServiceHref(service)}#${createSlug(item)}`;
+  return `/service/${createSlug(service.name)}#service-details`;
 }
 
 export default function Header() {
@@ -189,7 +185,7 @@ function HeaderContent() {
             {items.map((item, index) => (
               <Link
                 key={`${service.id}-${item}-${index}`}
-                href={getSubServiceHref(service, item)}
+                href={getServiceHref(service)}
                 onClick={closeMenus}
                 className="flex items-center gap-2 rounded-xl p-2.5 text-[#3B1C28] transition-colors duration-150 hover:bg-[#FDF2F5] hover:text-[#791F44]"
               >

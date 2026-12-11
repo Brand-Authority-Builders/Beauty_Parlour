@@ -257,7 +257,7 @@ export default function SalonHighlightsContent({ data }: Props) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {data.statistics.map((stat, index) => {
                 const Icon =
                   iconMap[stat.icon as keyof typeof iconMap] ?? Sparkles;
@@ -265,11 +265,11 @@ export default function SalonHighlightsContent({ data }: Props) {
                 return (
                   <article
                     key={`${stat.label}-${index}`}
-                    className="relative rounded-2xl border border-pink-100 bg-white p-4 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-lg sm:p-5"
+                    className="relative rounded-xl border border-pink-100 bg-white p-3 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:border-pink-200 hover:shadow-lg"
                   >
                     {/* Info Button */}
                     {stat.description && (
-                      <div className="group absolute right-4 top-4 z-20">
+                      <div className="group absolute right-2 top-2 z-20">
                         <button
                           type="button"
                           aria-label={`More information about ${stat.label}`}
@@ -289,19 +289,19 @@ export default function SalonHighlightsContent({ data }: Props) {
                     )}
 
                     {/* Achievement Icon */}
-                    <div className="mb-3 flex justify-center">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-pink-100 text-pink-600">
-                        <Icon size={24} />
+                    <div className="mb-2 flex justify-center">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-pink-100 text-pink-600">
+                        <Icon size={20} />
                       </div>
                     </div>
 
                     {/* Statistic Value */}
-                    <p className="text-2xl font-bold text-black sm:text-3xl">
+                    <p className="text-xl font-bold text-black sm:text-2xl">
                       {stat.value}
                     </p>
 
                     {/* Statistic Label */}
-                    <p className="mt-2 text-base font-medium text-black">
+                    <p className="mt-1 text-sm font-medium leading-5 text-black">
                       {stat.label}
                     </p>
                   </article>

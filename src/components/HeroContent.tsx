@@ -202,14 +202,14 @@ export default function HeroContent({ data }: Props) {
 
               {/* Read Less */}
               <button
-                type="button"
-                aria-expanded={expanded}
-                onClick={() => setExpanded(false)}
-                className="mt-6 inline-flex items-center gap-2 text-base font-bold text-white underline underline-offset-4 transition-opacity hover:opacity-75"
-              >
-                Read less
-                <ChevronUp className="h-4 w-4" />
-              </button>
+  type="button"
+  aria-expanded={expanded}
+  onClick={() => setExpanded(false)}
+  className="mt-6 inline-flex items-center gap-2 text-base font-bold text-black underline underline-offset-4 transition-opacity hover:opacity-75"
+>
+  Read less
+  <ChevronUp className="h-4 w-4" />
+</button>
 
             </div>
           )}

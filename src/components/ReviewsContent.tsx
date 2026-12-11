@@ -12,20 +12,20 @@ function ReviewCard({ review }: { review: Review }) {
   const rating = Math.max(0, Math.min(5, review.rating));
 
   return (
-    <article className="flex h-full flex-col rounded-xl border border-gray-100 bg-white p-4 shadow-[0_3px_12px_rgba(0,0,0,0.07)] sm:rounded-2xl sm:p-6 lg:p-8">
+    <article className="rounded-xl border border-gray-100 bg-white p-3 shadow-[0_3px_12px_rgba(0,0,0,0.07)] sm:rounded-2xl sm:p-4">
 
       {/* Reviewer Information */}
-      <div className="flex items-center gap-3 sm:gap-4">
-        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#d81b60] to-[#a50050] text-sm font-bold text-white sm:h-14 sm:w-14 sm:text-lg lg:h-16 lg:w-16 lg:text-xl">
+      <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#d81b60] to-[#a50050] text-sm font-bold text-white sm:h-11 sm:w-11 sm:text-base">
           {review.initials}
         </div>
 
         <div className="min-w-0">
-          <h3 className="break-words text-[22px] font-bold leading-tight text-black sm:text-2xl">
+          <h3 className="break-words text-lg font-bold leading-tight text-black sm:text-xl">
             {review.name}
           </h3>
 
-          <p className="mt-1 text-base text-black">
+          <p className="mt-0.5 text-sm text-black">
             Google Reviewer
           </p>
         </div>
@@ -33,13 +33,13 @@ function ReviewCard({ review }: { review: Review }) {
 
       {/* Star Rating */}
       <div
-        className="mt-4 flex gap-0.5 text-[#c2185b] sm:mt-6 sm:gap-1"
+        className="mt-3 flex gap-0.5 text-[#c2185b]"
         aria-label={`${rating} out of 5 stars`}
       >
         {Array.from({ length: 5 }).map((_, index) => (
           <Star
             key={index}
-            className={`h-4 w-4 sm:h-5 sm:w-5 ${
+            className={`h-4 w-4 ${
               index < rating ? "fill-current" : "fill-none"
             }`}
             strokeWidth={1}
@@ -49,7 +49,7 @@ function ReviewCard({ review }: { review: Review }) {
       </div>
 
       {/* Review Description */}
-      <p className="mt-3 flex-1 whitespace-pre-line break-words text-base leading-relaxed text-black sm:mt-4 sm:leading-[1.75]">
+      <p className="mt-2.5 whitespace-pre-line break-words text-sm leading-6 text-black sm:text-base sm:leading-relaxed">
         {review.text}
       </p>
 
@@ -58,7 +58,6 @@ function ReviewCard({ review }: { review: Review }) {
 }
 
 export default function ReviewsContent({ data }: Props) {
-  const [activeTab, setActiveTab] = useState<"google" | "video">("google");
   const [reviewsPerPage, setReviewsPerPage] = useState(1);
   const [activeIndex, setActiveIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -87,27 +86,12 @@ export default function ReviewsContent({ data }: Props) {
     };
   }, []);
 
-  const reviews =
-    activeTab === "google" ? data.googleReviews : data.videoReviews;
+  const reviews = data.googleReviews;
 
   const maxStart = Math.max(0, reviews.length - reviewsPerPage);
   const safeStartIndex = Math.min(activeIndex, maxStart);
   const progress =
     maxStart === 0 ? 100 : (safeStartIndex / maxStart) * 100;
-
-  function changeTab(tab: "google" | "video") {
-    setActiveTab(tab);
-    setActiveIndex(0);
-    setIsDragging(false);
-    hasDragged.current = false;
-
-    requestAnimationFrame(() => {
-      sliderRef.current?.scrollTo({
-        left: 0,
-        behavior: "instant",
-      });
-    });
-  }
 
   function getCardDistance() {
     const container = sliderRef.current;
@@ -202,45 +186,6 @@ export default function ReviewsContent({ data }: Props) {
           </p>
         </header>
 
-        {/* Review Tabs */}
-        <div className="mt-8 border-b border-gray-300 sm:mt-12">
-          <div
-            className="flex justify-center gap-6 sm:gap-12"
-            role="tablist"
-            aria-label="Review types"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "google"}
-              aria-controls="reviews-panel"
-              onClick={() => changeTab("google")}
-              className={`border-b-4 px-1 pb-3 text-base font-semibold transition-colors ${
-                activeTab === "google"
-                  ? "border-[#c2185b] text-black"
-                  : "border-transparent text-black hover:text-black"
-              }`}
-            >
-              Google Reviews
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "video"}
-              aria-controls="reviews-panel"
-              onClick={() => changeTab("video")}
-              className={`border-b-4 px-1 pb-3 text-base font-semibold transition-colors ${
-                activeTab === "video"
-                  ? "border-[#c2185b] text-black"
-                  : "border-transparent text-black hover:text-black"
-              }`}
-            >
-              Video Reviews
-            </button>
-          </div>
-        </div>
-
         {/* Slider Arrows */}
         {reviews.length > reviewsPerPage && (
           <div className="mt-5 flex items-center justify-end gap-3 sm:mt-7">
@@ -270,10 +215,8 @@ export default function ReviewsContent({ data }: Props) {
         <div
           id="reviews-panel"
           role="tabpanel"
-          aria-label={
-            activeTab === "google" ? "Google reviews" : "Video reviews"
-          }
-          className="mt-4 overflow-hidden sm:mt-5"
+          aria-label="Google reviews"
+          className="mt-5 overflow-hidden"
         >
           <div
             ref={sliderRef}
@@ -304,7 +247,7 @@ export default function ReviewsContent({ data }: Props) {
           >
             {reviews.map((review, index) => (
               <div
-                key={`${activeTab}-${review.initials}-${index}`}
+                key={`${review.initials}-${index}`}
                 className="w-full min-w-0 shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-4rem)/3)]"
               >
                 <ReviewCard review={review} />
