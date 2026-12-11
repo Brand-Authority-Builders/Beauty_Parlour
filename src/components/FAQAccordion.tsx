@@ -66,7 +66,7 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
         <header className="mx-auto max-w-4xl pt-4 text-center sm:pt-6">
          <h2
   id="faq-heading"
-  className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"
+  className="mx-auto max-w-[780px] px-2 bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:px-0 sm:text-[32px]"
 >
   Frequently Asked Questions
 </h2>
@@ -119,7 +119,7 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
                   aria-selected={isActive}
                   aria-controls="faq-tab-panel"
                   onClick={() => changeCategory(category.id)}
-                  className={`relative flex min-h-[62px] min-w-[145px] shrink-0 flex-1 items-center justify-center gap-2 border-b border-r border-pink-100 px-3 py-3 text-base font-semibold transition-colors duration-200 last:border-r-0 sm:min-h-[68px] sm:gap-2.5 sm:px-5 ${
+                  className={`relative flex min-h-[62px] min-w-[180px] shrink-0 flex-1 items-center justify-center gap-2 border-b border-r border-pink-100 px-3 py-3 text-base font-semibold transition-colors duration-200 last:border-r-0 sm:min-h-[68px] sm:min-w-[145px] sm:gap-2.5 sm:px-5 ${
                     isActive
                       ? "bg-gradient-to-r from-[#d4145a] to-[#8e0754] text-white"
                       : "bg-white text-black hover:bg-pink-50 hover:text-[#d4145a]"
