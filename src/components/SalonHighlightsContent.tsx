@@ -257,7 +257,7 @@ export default function SalonHighlightsContent({ data }: Props) {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 items-start gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mx-auto grid max-w-[920px] grid-cols-1 items-start gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {data.statistics.map((stat, index) => {
                 const Icon =
                   iconMap[stat.icon as keyof typeof iconMap] ?? Sparkles;
@@ -289,7 +289,7 @@ export default function SalonHighlightsContent({ data }: Props) {
                     )}
 
                     {/* Achievement Icon */}
-                    <div className="mb-2 flex justify-center">
+                    <div className="mb-1 flex justify-center">
                       <div className="flex h-10 w-10 items-center justify-center rounded-full bg-pink-100 text-pink-600">
                         <Icon size={20} />
                       </div>
@@ -301,7 +301,7 @@ export default function SalonHighlightsContent({ data }: Props) {
                     </p>
 
                     {/* Statistic Label */}
-                    <p className="mt-1 text-sm font-medium leading-5 text-black">
+                    <p className="mt-0.5 text-sm font-medium leading-5 text-black">
                       {stat.label}
                     </p>
                   </article>
