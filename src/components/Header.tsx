@@ -256,7 +256,7 @@ function HeaderContent() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b border-[#F0E4E9] bg-white/95 shadow-[0_2px_12px_-4px_rgba(110,42,68,0.06)] backdrop-blur-md">
-        <div className="mx-auto flex min-h-[76px] max-w-7xl items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-12">
+        <div className="mx-auto flex min-h-[76px] max-w-7xl min-w-0 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-12">
 
           {/* Logo and Brand */}
           <Link
@@ -399,7 +399,7 @@ function HeaderContent() {
           </nav>
 
           {/* Mobile Services - between Logo and Booking */}
-          <div className="flex flex-1 justify-center max-[374px]:hidden md:hidden">
+          <div className="flex flex-1 justify-center max-[390px]:hidden md:hidden">
             <button
               type="button"
               onClick={() => {
@@ -468,14 +468,14 @@ function HeaderContent() {
             href="/#appointment"
             onClick={closeMenus}
             aria-label="Book Appointment"
-            className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2.5 text-[10px] font-semibold text-white shadow-[0_4px_14px_rgba(121,31,68,0.24)] transition hover:brightness-110 sm:gap-1.5 sm:px-4 sm:text-sm lg:hidden max-[374px]:px-2"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2.5 text-[10px] font-semibold text-white shadow-[0_4px_14px_rgba(121,31,68,0.24)] transition hover:brightness-110 sm:gap-1.5 sm:px-4 sm:text-sm lg:hidden max-[390px]:px-2"
             style={{
               background:
                 "linear-gradient(135deg, #8E234F 0%, #6E1A3C 50%, #52102A 100%)",
             }}
           >
             <CalendarDays size={13} />
-            <span className="whitespace-nowrap max-[374px]:hidden">Book Appointment</span>
+            <span className="whitespace-nowrap max-[390px]:hidden">Book Appointment</span>
           </Link>
 
           {/* Mobile Hamburger Button */}
@@ -561,6 +561,17 @@ function HeaderContent() {
               aria-label="Mobile menu"
               className="flex flex-col gap-1"
             >
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setMobileServicesOpen(true);
+                }}
+                className="flex items-center gap-3 rounded-xl px-4 py-3.5 text-left text-sm font-semibold text-[#4A2835] transition hover:bg-[#FDF2F5] hover:text-[#791F44]"
+              >
+                Services
+                <ChevronRight size={16} className="ml-auto text-[#A2697E]" />
+              </button>
               <a
                 href="tel:+918839008062"
                 onClick={closeMenus}

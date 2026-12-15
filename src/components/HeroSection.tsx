@@ -19,7 +19,7 @@ export default function HeroSection({ page }: Props) {
     <Suspense
       fallback={
         <div
-          className="min-h-screen bg-[#15120f]"
+          className="min-h-screen bg-[#fff8f6]"
           aria-label="Loading hero section"
         />
       }
