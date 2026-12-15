@@ -90,16 +90,27 @@ button {
 }
 
 [role="dialog"][aria-labelledby="treatments-modal-title"] > article {
+  display: flex;
+  width: min(calc(100vw - 48px), 42rem);
+  max-height: min(72dvh, 36rem);
   margin-block: 0;
-  max-height: calc(100dvh - 48px);
+  overflow-y: hidden;
+  flex-direction: column;
+}
+
+[role="dialog"][aria-labelledby="treatments-modal-title"] > article > header,
+[role="dialog"][aria-labelledby="treatments-modal-title"] > article > footer,
+[role="dialog"][aria-labelledby="treatments-modal-title"] > article > [role="group"] {
+  flex: none;
+}
+
+[role="dialog"][aria-labelledby="treatments-modal-title"] > article > [role="group"] + div {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding-right: 0.25rem;
 }
 
 #treatments-modal-title {
   line-height: 2rem;
-}
-
-@media (min-width: 640px) {
-  [role="dialog"][aria-labelledby="treatments-modal-title"] > article {
-    max-height: calc(100dvh - 96px);
-  }
 }
