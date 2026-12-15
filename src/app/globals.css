@@ -84,3 +84,22 @@ button {
   background: #c7a47a;
   color: #15120f;
 }
+
+[role="dialog"][aria-labelledby="treatments-modal-title"] {
+  align-items: center;
+}
+
+[role="dialog"][aria-labelledby="treatments-modal-title"] > article {
+  margin-block: 0;
+  max-height: calc(100dvh - 48px);
+}
+
+#treatments-modal-title {
+  line-height: 2rem;
+}
+
+@media (min-width: 640px) {
+  [role="dialog"][aria-labelledby="treatments-modal-title"] > article {
+    max-height: calc(100dvh - 96px);
+  }
+}

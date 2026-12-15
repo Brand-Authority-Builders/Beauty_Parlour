@@ -652,16 +652,17 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
   ChevronRight,
   Phone,
-  Scissors,
   Menu,
   X,
 } from "lucide-react";
+import brandLogo from "../../Rita's Beauty World Logo.png";
 
 type Service = {
   id: string;
@@ -708,7 +709,12 @@ export default function Header() {
               href="/"
               className="text-2xl font-extrabold tracking-tight text-[#6E2A44]"
             >
-              Rita&apos;s Beauty World
+              <Image
+                src={brandLogo}
+                alt="Rita's Beauty World"
+                priority
+                className="h-12 w-20 object-contain"
+              />
             </Link>
           </div>
         </header>
@@ -914,16 +920,12 @@ function HeaderContent() {
             aria-label="Rita's Beauty World home"
             className="group flex shrink-0 flex-col transition-opacity duration-200 hover:opacity-90"
           >
-            <span className="flex items-center gap-1.5 text-lg font-extrabold leading-tight tracking-tight text-[#6E2A44] sm:gap-2 sm:text-2xl">
-              <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#F6DCE4] bg-[#FDF2F5] text-[#791F44] sm:h-7 sm:w-7">
-                <Scissors size={14} />
-              </span>
-              Rita&apos;s
-            </span>
-
-            <span className="ml-7 mt-0.5 text-[8px] font-semibold uppercase tracking-[0.25em] text-[#A2697E] sm:ml-9 sm:text-[10px] sm:tracking-[0.28em]">
-              Beauty World
-            </span>
+            <Image
+              src={brandLogo}
+              alt="Rita's Beauty World"
+              priority
+              className="h-12 w-20 object-contain"
+            />
           </Link>
 
           {/* Desktop Navigation */}
