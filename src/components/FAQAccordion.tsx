@@ -119,7 +119,11 @@ export default function FAQAccordion({ data }: FAQAccordionProps) {
                   aria-selected={isActive}
                   aria-controls="faq-tab-panel"
                   onClick={() => changeCategory(category.id)}
-                  className={`relative flex min-h-[62px] min-w-[180px] shrink-0 flex-1 items-center justify-center gap-2 border-b border-r border-pink-100 px-3 py-3 text-base font-semibold transition-colors duration-200 last:border-r-0 sm:min-h-[68px] sm:min-w-[145px] sm:gap-2.5 sm:px-5 ${
+                  className={`relative flex min-h-[62px] shrink-0 flex-1 items-center justify-center gap-2 border-b border-r border-pink-100 py-3 text-base font-semibold transition-colors duration-200 last:border-r-0 sm:min-h-[68px] sm:gap-2.5 ${
+                    category.id === "booking"
+                      ? "min-w-[240px] px-5 sm:min-w-[230px] sm:px-6"
+                      : "min-w-[180px] px-3 sm:min-w-[145px] sm:px-5"
+                  } ${
                     isActive
                       ? "bg-gradient-to-r from-[#d4145a] to-[#8e0754] text-white"
                       : "bg-white text-black hover:bg-pink-50 hover:text-[#d4145a]"
