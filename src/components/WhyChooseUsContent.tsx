@@ -38,6 +38,19 @@ const iconMap: Record<string, LucideIcon> = {
   Star,
 };
 
+function ReasonStarIcon() {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className="h-[22px] w-[22px]"
+    >
+      <path d="M 11.017 2.814 a 1 1 0 0 1 1.966 0 l 1.051 5.558 a 2 2 0 0 0 1.594 1.594 l 5.558 1.051 a 1 1 0 0 1 0 1.966 l -5.558 1.051 a 2 2 0 0 0 -1.594 1.594 l -1.051 5.558 a 1 1 0 0 1 -1.966 0 l -1.051 -5.558 a 2 2 0 0 0 -1.594 -1.594 l -5.558 -1.051 a 1 1 0 0 1 0 -1.966 l 5.558 -1.051 a 2 2 0 0 0 1.594 -1.594 Z" />
+    </svg>
+  );
+}
+
 export default function WhyChooseUsContent({ data }: Props) {
   const reasons = Array.isArray(data?.reasons) ? data.reasons : [];
   const benefits = Array.isArray(data?.benefits) ? data.benefits : [];
@@ -156,11 +169,6 @@ export default function WhyChooseUsContent({ data }: Props) {
           {/* RIGHT: Expandable Reasons */}
           <div className="space-y-2.5">
             {reasons.map((reason, index) => {
-              const Icon = /quality.*consistency|consistency.*quality/i.test(
-                reason.title
-              )
-                ? Star
-                : iconMap[reason.icon] ?? Sparkles;
               const isOpen = activeIndex === index;
               const panelId = `why-reason-panel-${index}`;
 
@@ -183,7 +191,7 @@ export default function WhyChooseUsContent({ data }: Props) {
                     className="flex min-h-[58px] w-full items-center gap-3 px-3.5 py-3 text-left text-base sm:gap-3.5 sm:px-4"
                   >
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#fff0f5] text-[#e91e63] sm:h-10 sm:w-10">
-                      <Icon size={22} strokeWidth={1.7} />
+                      <ReasonStarIcon />
                     </span>
 
                     <span className="flex-1 text-base font-semibold leading-5 text-black">
