@@ -43,6 +43,7 @@ button {
 
 .booking-input::placeholder { color: #574144; }
 .booking-input:focus { border-color: #8E1638; box-shadow: 0 0 0 1px #8E1638; }
+.booking-input.booking-icon-input { padding-left: 56px; }
 
 .booking-trigger {
   display: flex;
