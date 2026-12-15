@@ -648,6 +648,7 @@
 
 
 
+
 "use client";
 
 import Link from "next/link";
@@ -1088,6 +1089,92 @@ function HeaderContent() {
             </div>
           </div>
 
+          {/* Mobile Services Dropdown Trigger - between logo and hamburger */}
+          <div className="relative ml-auto flex items-center md:hidden">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileServicesOpen((open) => !open);
+                setMobileMenuOpen(false);
+              }}
+              aria-expanded={mobileServicesOpen}
+              aria-haspopup="true"
+              aria-controls="mobile-services-dropdown"
+              className="flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-[#4A2835] transition-colors hover:bg-[#FDF2F5] hover:text-[#791F44] sm:text-sm"
+            >
+              Services
+              <ChevronDown
+                size={14}
+                className={`text-[#791F44] transition-transform duration-200 ${
+                  mobileServicesOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {mobileServicesOpen && (
+              <div
+                id="mobile-services-dropdown"
+                className="absolute right-0 top-full z-50 mt-3 w-[min(340px,calc(100vw-24px))] max-h-[70vh] overflow-y-auto rounded-2xl border border-[#F0E4E9] bg-white p-3 shadow-[0_12px_25px_rgba(110,42,68,0.12)]"
+              >
+                {loading || error || allServices.length === 0 ? (
+                  <ServicesLoadingState />
+                ) : (
+                  <div>
+                    {allServices.map((service) => {
+                      const isActive = mobileActiveServiceId === service.id;
+                      const isCurrent =
+                        currentServiceSlug === createSlug(service.name);
+
+                      return (
+                        <div
+                          key={service.id}
+                          className="overflow-hidden rounded-xl"
+                        >
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setMobileActiveServiceId((current) =>
+                                current === service.id ? "" : service.id
+                              )
+                            }
+                            aria-expanded={isActive}
+                            className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition ${
+                              isActive || isCurrent
+                                ? "bg-[#FDF2F5] font-semibold text-[#791F44]"
+                                : "text-[#4A2835] hover:bg-[#FAF7F8]"
+                            }`}
+                          >
+                            {service.name}
+                            <ChevronDown
+                              size={16}
+                              className={`transition-transform duration-200 ${
+                                isActive ? "rotate-180" : ""
+                              }`}
+                            />
+                          </button>
+
+                          {isActive && (
+                            <div className="border-t border-[#F4E9ED] bg-white pt-3">
+                              {renderSubServices(service, true)}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+
+                    <Link
+                      href="/"
+                      onClick={closeMenus}
+                      className="mt-2 block rounded-xl bg-[#FDF2F5] px-4 py-3 text-sm font-semibold text-[#791F44] transition hover:bg-[#F9E6ED]"
+                    >
+                      View All Services
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
           {/* Mobile Hamburger Button */}
           <button
             type="button"
@@ -1110,84 +1197,6 @@ function HeaderContent() {
               aria-label="Mobile menu"
               className="flex flex-col gap-1"
             >
-              <button
-                type="button"
-                onClick={() => setMobileServicesOpen((open) => !open)}
-                aria-expanded={mobileServicesOpen}
-                aria-controls="mobile-services-accordion"
-                className="flex items-center gap-3 rounded-xl px-4 py-3.5 text-left text-sm font-semibold text-[#4A2835] transition hover:bg-[#FDF2F5] hover:text-[#791F44]"
-              >
-                Services
-                <ChevronDown
-                  size={16}
-                  className={`ml-auto text-[#A2697E] transition-transform duration-200 ${
-                    mobileServicesOpen ? "rotate-180" : ""
-                  }`}
-                />
-              </button>
-
-              {mobileServicesOpen && (
-                <div
-                  id="mobile-services-accordion"
-                  className="mb-2 max-h-[55vh] overflow-y-auto rounded-xl border border-[#F4E9ED] bg-white p-2"
-                >
-                  {loading || error || allServices.length === 0 ? (
-                    <ServicesLoadingState />
-                  ) : (
-                    <div>
-                      {allServices.map((service) => {
-                        const isActive = mobileActiveServiceId === service.id;
-                        const isCurrent =
-                          currentServiceSlug === createSlug(service.name);
-
-                        return (
-                          <div
-                            key={service.id}
-                            className="overflow-hidden rounded-xl"
-                          >
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setMobileActiveServiceId((current) =>
-                                  current === service.id ? "" : service.id
-                                )
-                              }
-                              aria-expanded={isActive}
-                              className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition ${
-                                isActive || isCurrent
-                                  ? "bg-[#FDF2F5] font-semibold text-[#791F44]"
-                                  : "text-[#4A2835] hover:bg-[#FAF7F8]"
-                              }`}
-                            >
-                              {service.name}
-                              <ChevronDown
-                                size={16}
-                                className={`transition-transform duration-200 ${
-                                  isActive ? "rotate-180" : ""
-                                }`}
-                              />
-                            </button>
-
-                            {isActive && (
-                              <div className="border-t border-[#F4E9ED] bg-white pt-3">
-                                {renderSubServices(service, true)}
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-
-                      <Link
-                        href="/"
-                        onClick={closeMenus}
-                        className="mt-2 block rounded-xl bg-[#FDF2F5] px-4 py-3 text-sm font-semibold text-[#791F44] transition hover:bg-[#F9E6ED]"
-                      >
-                        View All Services
-                      </Link>
-                    </div>
-                  )}
-                </div>
-              )}
               <a
                 href="tel:+918839008062"
                 onClick={closeMenus}
