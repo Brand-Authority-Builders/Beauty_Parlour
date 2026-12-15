@@ -433,12 +433,12 @@ export default function ServicesSection({
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-[#fffafa] px-4 py-14 font-sans sm:px-7 sm:py-16 lg:px-10 lg:py-20"
+      className="bg-[#fffafa] px-4 py-8 font-sans sm:px-7 sm:py-10 lg:px-10 lg:py-12"
     >
       <div className="mx-auto max-w-[1280px]">
 
         {/* Main H1 Heading */}
-        <header className="mx-auto max-w-4xl pt-4 text-center sm:pt-6">
+        <header className="mx-auto max-w-4xl text-center">
           <h2
   id="services-heading"
   className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"
@@ -446,17 +446,17 @@ export default function ServicesSection({
   {heading}
 </h2>
 
-          <div className="mx-auto mt-4 flex w-12 items-center justify-center gap-1">
+          <div className="mx-auto mt-3 flex w-12 items-center justify-center gap-1">
             <span className="h-[3px] flex-1 rounded-full bg-[#a94c64]" />
             <span className="h-[4px] w-[4px] rounded-full bg-[#a94c64]" />
           </div>
 
           {/* Introduction */}
-          <p className="mx-auto mt-6 max-w-[780px] text-base leading-7 text-black">
+          <p className="mx-auto mt-4 max-w-[780px] text-base leading-7 text-black">
             {introText}
           </p>
 
-          <p className="mx-auto mt-5 max-w-[780px] text-base leading-7 text-black">
+          <p className="mx-auto mt-3 max-w-[780px] text-base leading-7 text-black">
             The detailed services offered by our beauty parlour and salon
             mentioned in the below list.
           </p>
@@ -464,13 +464,13 @@ export default function ServicesSection({
 
         {/* Empty State */}
         {services.length === 0 && (
-          <p className="mt-12 text-center text-base text-gray-500">
+          <p className="mt-6 text-center text-base text-gray-500">
             No services are available at the moment.
           </p>
         )}
 
         {services.length > 0 && (
-          <div className="mt-10 grid grid-cols-1 items-start gap-5 md:grid-cols-[210px_minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-6">
+          <div className="mt-6 grid grid-cols-1 items-start gap-5 md:grid-cols-[210px_minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-6">
 
             {/* Main Service Navigation */}
             <nav
