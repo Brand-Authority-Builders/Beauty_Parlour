@@ -905,7 +905,7 @@ function HeaderContent() {
   return (
     <>
       <header className="sticky top-0 z-50 w-full border-b border-[#F0E4E9] bg-white/95 shadow-[0_2px_12px_-4px_rgba(110,42,68,0.06)] backdrop-blur-md">
-        <div className="mx-auto flex min-h-[76px] max-w-7xl min-w-0 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-12">
+        <div className="relative mx-auto flex min-h-[76px] max-w-7xl min-w-0 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-12">
 
           {/* Logo and Brand */}
           <Link
@@ -1090,7 +1090,7 @@ function HeaderContent() {
           </div>
 
           {/* Mobile Services Dropdown Trigger - between logo and hamburger */}
-          <div className="relative ml-auto flex items-center md:hidden">
+          <div className="absolute left-1/2 flex -translate-x-1/2 items-center md:hidden">
             <button
               type="button"
               onClick={() => {
@@ -1114,7 +1114,7 @@ function HeaderContent() {
             {mobileServicesOpen && (
               <div
                 id="mobile-services-dropdown"
-                className="absolute right-0 top-full z-50 mt-3 w-[min(340px,calc(100vw-24px))] max-h-[70vh] overflow-y-auto rounded-2xl border border-[#F0E4E9] bg-white p-3 shadow-[0_12px_25px_rgba(110,42,68,0.12)]"
+                className="absolute left-1/2 top-full z-50 mt-3 w-[min(340px,calc(100vw-24px))] max-h-[70vh] -translate-x-1/2 overflow-y-auto rounded-2xl border border-[#F0E4E9] bg-white p-3 shadow-[0_12px_25px_rgba(110,42,68,0.12)]"
               >
                 {loading || error || allServices.length === 0 ? (
                   <ServicesLoadingState />
