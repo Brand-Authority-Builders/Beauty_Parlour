@@ -1,0 +1,891 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment Booking — Rita&#39;s Beauty World</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-burgundy': '#8E1638',
+        'brand-blush': '#F9E8EA',
+        'light-primary': '#6A0024',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#8E1638',
+        'light-on-primary-container': '#FF9CAA',
+        'light-secondary': '#8B4B55',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFAEB8',
+        'light-on-secondary-container': '#7B3E48',
+        'light-tertiary': '#003B24',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005435',
+        'light-on-tertiary-container': '#80C79F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#24181A',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#EBD5D6',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F1',
+        'light-surface-container': '#FFE9EA',
+        'light-surface-container-high': '#FAE3E4',
+        'light-surface-container-highest': '#F4DDDF',
+        'light-on-surface': '#24181A',
+        'light-surface-variant': '#FBDBDD',
+        'light-on-surface-variant': '#574144',
+        'light-outline': '#8B7173',
+        'light-outline-variant': '#DEBFC2',
+        'light-inverse-surface': '#3B2D2E',
+        'light-inverse-on-surface': '#FFECED',
+        'light-inverse-primary': '#FFB2BC',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#FFB2BC',
+        'dark-on-primary': '#670023',
+        'dark-primary-container': '#8E1638',
+        'dark-on-primary-container': '#FF9CAA',
+        'dark-secondary': '#FFB2BC',
+        'dark-on-secondary': '#541F29',
+        'dark-secondary-container': '#6F343E',
+        'dark-on-secondary-container': '#EF9FAA',
+        'dark-tertiary': '#8FD6AD',
+        'dark-on-tertiary': '#003822',
+        'dark-tertiary-container': '#005435',
+        'dark-on-tertiary-container': '#80C79F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1012',
+        'dark-on-background': '#F4DDDF',
+        'dark-surface': '#1C1012',
+        'dark-surface-dim': '#1C1012',
+        'dark-surface-bright': '#443637',
+        'dark-surface-container-lowest': '#160B0D',
+        'dark-surface-container-low': '#24181A',
+        'dark-surface-container': '#291C1E',
+        'dark-surface-container-high': '#342728',
+        'dark-surface-container-highest': '#3F3133',
+        'dark-on-surface': '#F4DDDF',
+        'dark-surface-variant': '#574144',
+        'dark-on-surface-variant': '#DEBFC2',
+        'dark-outline': '#A68A8D',
+        'dark-outline-variant': '#574144',
+        'dark-inverse-surface': '#F4DDDF',
+        'dark-inverse-on-surface': '#3B2D2E',
+        'dark-inverse-primary': '#AC2E4C',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Gelasio"', 'sans-serif'],
+        'headline': ['"Gelasio"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '700' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Gelasio:wght@400;600;700&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .treatments-scroll {
+      scrollbar-width: thin;
+      scrollbar-color: #C2A4A7 #FFF0F1;
+    }
+    .treatments-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .treatments-scroll::-webkit-scrollbar-track {
+      background: #FFF0F1;
+      border-radius: 9999px;
+    }
+    .treatments-scroll::-webkit-scrollbar-thumb {
+      background: #C2A4A7;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-brand-blush text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Subtle Botanical Background Accents -->
+    <svg aria-hidden="true" class="pointer-events-none absolute top-24 left-0 w-48 h-64 text-light-outline-variant opacity-40" viewBox="0 0 200 260" fill="none">
+      <path d="M-10 180 C40 150, 90 100, 130 30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      <path d="M40 148 C25 120, 35 90, 62 78 C65 106, 56 132, 40 148 Z" stroke="currentColor" stroke-width="1.2" fill="none"></path>
+      <path d="M78 112 C95 128, 128 122, 142 98 C118 92, 94 98, 78 112 Z" stroke="currentColor" stroke-width="1.2" fill="none"></path>
+      <path d="M106 72 C92 48, 102 22, 126 12 C132 36, 122 58, 106 72 Z" stroke="currentColor" stroke-width="1.2" fill="none"></path>
+    </svg>
+    <svg aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 w-56 h-56 text-light-outline-variant opacity-35" viewBox="0 0 220 220" fill="none">
+      <path d="M-10 210 C45 170, 90 120, 110 50" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      <path d="M35 174 C15 150, 20 118, 48 106 C54 134, 48 158, 35 174 Z" stroke="currentColor" stroke-width="1.2" fill="none"></path>
+      <path d="M72 134 C94 146, 126 136, 138 112 C112 108, 88 118, 72 134 Z" stroke="currentColor" stroke-width="1.2" fill="none"></path>
+    </svg>
+
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo -->
+        <a href="#top" class="flex items-center gap-gutter-sm group">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-full border border-brand-burgundy bg-light-surface-container-low text-brand-burgundy shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">content_cut</span>
+          </span>
+          <span class="flex flex-col leading-none">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-burgundy">Rita&#39;s</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface uppercase tracking-widest">Beauty World</span>
+          </span>
+        </a>
+
+        <!-- Center Navigation Links -->
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#treatments-panel" class="inline-flex items-center gap-1 font-body text-title-sm text-light-on-surface hover:text-brand-burgundy transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="title-sm">Services</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard_arrow_down</span>
+          </a>
+          <a href="#booking-form" class="font-body text-title-sm text-light-on-surface hover:text-brand-burgundy transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="title-sm">About Us</span>
+          </a>
+          <a href="#booking-form" class="font-body text-title-sm text-light-on-surface hover:text-brand-burgundy transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="title-sm">Reviews</span>
+          </a>
+        </nav>
+
+        <!-- Right Contact & Primary CTA -->
+        <div class="flex items-center gap-gutter-lg">
+          <a href="tel:+919876543210" class="hidden sm:inline-flex items-center gap-gutter-xs font-body text-title-sm text-brand-burgundy tabular-nums hover:underline">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>
+            <span data-design-text-token="title-sm">+91 98765 43210</span>
+          </a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="header-book-btn" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-10 rounded bg-brand-burgundy text-light-on-primary font-body text-label-lg hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Book Appointment</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main id="top" class="flex-1 w-full max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl relative z-10 flex items-start justify-center">
+      <div class="w-full max-w-lg mx-auto">
+
+        <!-- Main Appointment Form Card -->
+        <section id="booking-form">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg shadow-lg">
+            <header class="text-center mb-gutter-lg">
+              <div class="flex items-center justify-center gap-gutter-sm mb-gutter-xs">
+                <span class="h-px w-8 bg-light-outline-variant"></span>
+                
+                <span class="h-px w-8 bg-light-outline-variant"></span>
+              </div>
+              <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface text-balance">Book Appointment with Ritas Beauty World</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs text-pretty">Get beauty services from Ritas Beauty World by </p><div>booking an online appointment.</div><p></p>
+            </header>
+
+            <form id="appointment-form" class="flex flex-col gap-gutter-md" novalidate>
+              <!-- Full Name -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">
+                  Full Name <span class="text-brand-burgundy">*</span>
+                </span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">person</span>
+                  <input id="input-name" type="text" required placeholder="Enter your full name" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-brand-burgundy focus:ring-1 focus:ring-brand-burgundy">
+                </div>
+              </label>
+
+              <!-- Phone Number -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">
+                  Phone Number <span class="text-brand-burgundy">*</span>
+                </span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">call</span>
+                  <input id="input-phone" type="tel" inputmode="tel" required value="+91 98765 43210" placeholder="+91 98765 43210" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md tabular-nums focus:border-brand-burgundy focus:ring-1 focus:ring-brand-burgundy">
+                </div>
+              </label>
+
+              <!-- Email Address -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">
+                  Email Address <span class="font-body text-body-sm font-normal text-light-on-surface-variant">(Optional)</span>
+                </span>
+                <div class="relative flex items-center">
+                  <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none">mail</span>
+                  <input id="input-email" type="email" inputmode="email" placeholder="you@example.com" class="w-full pl-10 pr-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-brand-burgundy focus:ring-1 focus:ring-brand-burgundy">
+                </div>
+              </label>
+
+              <!-- Choose Your Treatments -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">
+                  Choose Your Treatments <span class="text-brand-burgundy">*</span>
+                </span>
+                <div id="trigger-treatments" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-brand-burgundy focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-burgundy cursor-pointer transition-colors duration-state-change ease-state-change">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-[18px] text-brand-burgundy shrink-0" aria-hidden="true">spa</span>
+                    <span id="treatments-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Hair Cut &amp; Styling, Facial (2 selected)</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[20px] text-brand-burgundy shrink-0" aria-hidden="true">chevron_right</span>
+                </div>
+                <!-- Selected Services Below Container -->
+                <div id="selected-treatments-row" class="flex flex-wrap items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <div id="selected-treatments-chips" class="flex flex-wrap items-center gap-gutter-xs"><span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md"><span data-design-text-token="label-md">Hair Cut &amp; Styling</span><button type="button" aria-label="Remove Hair Cut &amp; Styling" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-brand-burgundy"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button></span><span data-component-id="chip-input" data-component-type="chip" data-component-variant="input" class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md"><span data-design-text-token="label-md">Facial</span><button type="button" aria-label="Remove Facial" class="inline-flex items-center justify-center text-light-on-surface-variant hover:text-brand-burgundy"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span></button></span></div>
+                  <button type="button" id="change-treatments-inline-btn" class="font-body text-label-md text-brand-burgundy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-burgundy">
+                    <span data-design-text-token="label-md">Edit</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Preferred Date & Time -->
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">
+                  Preferred Date &amp; Time <span class="text-brand-burgundy">*</span>
+                </span>
+                <div id="trigger-datetime" role="button" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="w-full flex items-center justify-between gap-gutter-sm px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest hover:border-brand-burgundy focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-burgundy cursor-pointer transition-colors duration-state-change ease-state-change">
+                  <div class="flex items-center gap-gutter-sm min-w-0">
+                    <span class="material-symbols-outlined text-[18px] text-brand-burgundy shrink-0" aria-hidden="true">calendar_today</span>
+                    <span id="datetime-summary" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface tabular-nums">Dec 12, 2026 at 4:00 PM</span>
+                  </div>
+                  <span class="material-symbols-outlined text-[20px] text-brand-burgundy shrink-0" aria-hidden="true">chevron_right</span>
+                </div>
+                <!-- Selected Date & Time Below Container -->
+                <div id="selected-datetime-row" class="flex flex-wrap items-center justify-between gap-gutter-xs pt-gutter-xs">
+                  <span id="selected-datetime-pill" class="inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md tabular-nums">
+                    <span class="material-symbols-outlined text-[14px] text-brand-burgundy" aria-hidden="true">schedule</span>
+                    <span id="selected-datetime-pill-text" data-design-text-token="label-md">Dec 12, 2026 at 4:00 PM</span>
+                  </span>
+                  <button type="button" id="change-datetime-inline-btn" class="font-body text-label-md text-brand-burgundy hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-burgundy">
+                    <span data-design-text-token="label-md">Edit</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Special Requests or Notes -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-lg" class="font-body text-label-lg text-light-on-surface">
+                  Special Requests or Notes <span class="font-body text-body-sm font-normal text-light-on-surface-variant">(Optional)</span>
+                </span>
+                <textarea id="input-notes" rows="3" placeholder="Tell us about your preferences or any special requirements..." class="w-full px-gutter-md py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface placeholder:text-light-on-surface-variant font-body text-body-md focus:border-brand-burgundy focus:ring-1 focus:ring-brand-burgundy"></textarea>
+              </label>
+
+              <!-- Form Feedback Banner (hidden until submit) -->
+              <div id="booking-feedback" role="status" class="hidden p-gutter-md rounded bg-light-surface-container-low border border-brand-burgundy text-light-on-surface font-body text-body-sm"></div>
+
+              <!-- Submit CTA -->
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm min-h-12 rounded bg-brand-burgundy text-light-on-primary font-body text-label-lg hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+                <span data-design-text-token="label-lg">Request an Appointment</span>
+              </button>
+            </form>
+          </article>
+        </section>
+      </div>
+    </main>
+
+    <!-- Pop-up Modal 1: Choose Your Treatments -->
+    <div id="treatments-panel" role="dialog" aria-modal="true" aria-labelledby="treatments-modal-title" class="fixed inset-0 z-50 items-center justify-center p-gutter-lg bg-light-scrim/40 hidden">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full max-w-2xl bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg shadow-xl">
+        <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+          <div>
+            <h2 id="treatments-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              Choose Your Treatments
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">
+              Select one or more services
+            </p>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="close-treatments-btn" aria-label="Close treatments pop-up" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <!-- Category Filter Pills -->
+        <div id="category-filters" class="flex flex-wrap items-center gap-gutter-sm mb-gutter-md" role="group" aria-label="Treatment categories">
+          <button data-category="all" data-component-id="chip-action-active" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip inline-flex items-center px-gutter-md py-1.5 rounded-full font-body text-label-md transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md">All</span>
+          </button>
+          <button data-category="Hair Care" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip inline-flex items-center px-gutter-md py-1.5 rounded-full font-body text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md">Hair Care</span>
+          </button>
+          <button data-category="Hair Removal" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="category-chip inline-flex items-center px-gutter-md py-1.5 rounded-full font-body text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change bg-brand-burgundy text-light-on-primary">
+            <span data-design-text-token="label-md">Hair Removal</span>
+          </button>
+          <button data-category="Makeup" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip inline-flex items-center px-gutter-md py-1.5 rounded-full font-body text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md">Makeup</span>
+          </button>
+          <button data-category="Massage" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip inline-flex items-center px-gutter-md py-1.5 rounded-full font-body text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md">Massage</span>
+          </button>
+          <button data-category="Nail Care" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip inline-flex items-center px-gutter-md py-1.5 rounded-full font-body text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md">Nail Care</span>
+          </button>
+          <button data-category="Skin Care" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="category-chip inline-flex items-center px-gutter-md py-1.5 rounded-full font-body text-label-md hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant">
+            <span data-design-text-token="label-md">Skin Care</span>
+          </button>
+        </div>
+
+        <!-- Treatments Grid -->
+        <div id="treatments-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm mb-gutter-lg">
+          <label class="treatment-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-brand-burgundy bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change hidden" data-category="Hair Care">
+            <input type="checkbox" value="Hair Cut &amp; Styling" checked class="treatment-checkbox rounded-sm border-light-outline-variant text-brand-burgundy focus:ring-brand-burgundy">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Hair Cut &amp; Styling</span>
+          </label>
+
+          <label class="treatment-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-brand-burgundy bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change hidden" data-category="Skin Care">
+            <input type="checkbox" value="Facial" checked class="treatment-checkbox rounded-sm border-light-outline-variant text-brand-burgundy focus:ring-brand-burgundy">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Facial</span>
+          </label>
+
+          <label class="treatment-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change hidden" data-category="Hair Care">
+            <input type="checkbox" value="Hair Spa" class="treatment-checkbox rounded-sm border-light-outline-variant text-brand-burgundy focus:ring-brand-burgundy">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Hair Spa</span>
+          </label>
+
+          <label class="treatment-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change hidden" data-category="Nail Care">
+            <input type="checkbox" value="Manicure &amp; Pedicure" class="treatment-checkbox rounded-sm border-light-outline-variant text-brand-burgundy focus:ring-brand-burgundy">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Manicure &amp; Pedicure</span>
+          </label>
+
+          <label class="treatment-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change hidden" data-category="Makeup">
+            <input type="checkbox" value="Bridal Makeup" class="treatment-checkbox rounded-sm border-light-outline-variant text-brand-burgundy focus:ring-brand-burgundy">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Bridal Makeup</span>
+          </label>
+
+          <label class="treatment-option flex items-center gap-gutter-sm p-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change hidden" data-category="Massage">
+            <input type="checkbox" value="Body Massage" class="treatment-checkbox rounded-sm border-light-outline-variant text-brand-burgundy focus:ring-brand-burgundy">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Body Massage</span>
+          </label>
+
+          <label class="treatment-option flex items-center gap-gutter-sm p-gutter-sm rounded border hover:bg-light-surface-container-low cursor-pointer transition-colors duration-state-change ease-state-change border-light-outline-variant bg-light-surface-container-lowest" data-category="Hair Removal">
+            <input type="checkbox" value="Threading &amp; Waxing" class="treatment-checkbox rounded-sm border-light-outline-variant text-brand-burgundy focus:ring-brand-burgundy">
+            <span data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">Threading &amp; Waxing</span>
+          </label>
+        </div>
+
+        <!-- Footer -->
+        <footer class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-md border-t border-light-outline-variant">
+          <span id="selected-services-count" data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface tabular-nums">2 Services Selected</span>
+          <div class="flex items-center gap-gutter-sm">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="cancel-treatments-btn" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Cancel</span>
+            </button>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="apply-treatments-btn" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-10 rounded bg-brand-burgundy text-light-on-primary font-body text-label-lg hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">Apply</span>
+            </button>
+          </div>
+        </footer>
+      </article>
+    </div>
+
+    <!-- Pop-up Modal 2: Preferred Date & Time -->
+    <div id="datetime-panel" role="dialog" aria-modal="true" aria-labelledby="datetime-modal-title" class="fixed inset-0 z-50 items-center justify-center p-gutter-lg bg-light-scrim/40 hidden">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="w-full max-w-2xl bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-lg shadow-xl">
+        <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+          <div>
+            <h2 id="datetime-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              Preferred Date &amp; Time
+            </h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-gutter-xs">
+              Select a date and a convenient time slot
+            </p>
+          </div>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="close-datetime-btn" aria-label="Close date and time pop-up" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg mb-gutter-lg">
+          <!-- Calendar -->
+          <div class="md:col-span-6 md:pr-gutter-md md:border-r md:border-light-outline-variant">
+            <div class="flex items-center justify-between mb-gutter-md">
+              <button type="button" id="prev-month-btn" aria-label="Previous month" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+              </button>
+              <span id="calendar-month-label" data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface">December 2026</span>
+              <button type="button" id="next-month-btn" aria-label="Next month" class="inline-flex items-center justify-center w-8 h-8 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_right</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-7 gap-gutter-xs text-center mb-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Mon</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Tue</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Wed</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Thu</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Fri</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Sat</span>
+              <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Sun</span>
+            </div>
+
+            <div id="calendar-days-grid" class="grid grid-cols-7 gap-gutter-xs text-center tabular-nums"><span class="w-8 h-8"></span><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">1</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">2</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">3</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">4</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">5</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">6</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">7</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">8</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">9</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">10</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">11</button><button type="button" class="w-8 h-8 mx-auto rounded-full bg-brand-burgundy text-light-on-primary font-body text-label-md flex items-center justify-center">12</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">13</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">14</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">15</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">16</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">17</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">18</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">19</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">20</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">21</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">22</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">23</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">24</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">25</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">26</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">27</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">28</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">29</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">30</button><button type="button" class="w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change">31</button></div>
+          </div>
+
+          <!-- Available Time Slots -->
+          <div class="md:col-span-6">
+            <h3 data-design-text-token="title-sm" class="font-body text-title-sm text-light-on-surface mb-gutter-md">
+              Available Time Slots
+            </h3>
+            <div id="time-slots-grid" class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" data-slot="10:00 AM" class="time-slot-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md tabular-nums hover:border-brand-burgundy transition-colors duration-state-change ease-state-change">10:00 AM</button>
+              <button type="button" data-slot="11:00 AM" class="time-slot-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md tabular-nums hover:border-brand-burgundy transition-colors duration-state-change ease-state-change">11:00 AM</button>
+              <button type="button" data-slot="12:00 PM" class="time-slot-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md tabular-nums hover:border-brand-burgundy transition-colors duration-state-change ease-state-change">12:00 PM</button>
+              <button type="button" data-slot="1:00 PM" class="time-slot-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md tabular-nums hover:border-brand-burgundy transition-colors duration-state-change ease-state-change">1:00 PM</button>
+              <button type="button" data-slot="2:00 PM" class="time-slot-btn px-gutter-sm py-gutter-sm rounded border font-body text-label-md tabular-nums transition-colors duration-state-change ease-state-change border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface">2:00 PM</button>
+              <button type="button" data-slot="3:00 PM" class="time-slot-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md tabular-nums hover:border-brand-burgundy transition-colors duration-state-change ease-state-change">3:00 PM</button>
+              <button type="button" data-slot="4:00 PM" class="time-slot-btn px-gutter-sm py-gutter-sm rounded border font-body text-label-md tabular-nums hover:border-brand-burgundy transition-colors duration-state-change ease-state-change border-brand-burgundy bg-brand-burgundy text-light-on-primary">4:00 PM</button>
+              <button type="button" data-slot="5:00 PM" class="time-slot-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md tabular-nums hover:border-brand-burgundy transition-colors duration-state-change ease-state-change">5:00 PM</button>
+              <button type="button" data-slot="6:00 PM" class="time-slot-btn px-gutter-sm py-gutter-sm rounded border border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface font-body text-label-md tabular-nums hover:border-brand-burgundy transition-colors duration-state-change ease-state-change">6:00 PM</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="flex items-center justify-end gap-gutter-sm pt-gutter-md border-t border-light-outline-variant">
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" id="cancel-datetime-btn" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-10 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-body text-label-lg hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Cancel</span>
+          </button>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" id="confirm-datetime-btn" class="inline-flex items-center justify-center px-gutter-lg py-gutter-sm min-h-10 rounded bg-brand-burgundy text-light-on-primary font-body text-label-lg hover:bg-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg">Confirm</span>
+          </button>
+        </footer>
+      </article>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        activeCategory: 'all',
+        selectedTreatments: ['Hair Cut & Styling', 'Facial'],
+        year: 2026,
+        month: 11, // December (0-indexed)
+        selectedDay: 12,
+        selectedSlot: '4:00 PM'
+      };
+
+      const monthNames = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const shortMonthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+      const treatmentsPanel = document.getElementById('treatments-panel');
+      const datetimePanel = document.getElementById('datetime-panel');
+      const categoryChips = document.querySelectorAll('.category-chip');
+      const treatmentOptions = document.querySelectorAll('.treatment-option');
+      const selectedCountEl = document.getElementById('selected-services-count');
+      const treatmentsSummaryEl = document.getElementById('treatments-summary');
+      const selectedTreatmentsChipsEl = document.getElementById('selected-treatments-chips');
+      const datetimeSummaryEl = document.getElementById('datetime-summary');
+      const selectedDatetimePillTextEl = document.getElementById('selected-datetime-pill-text');
+      const calendarDaysGrid = document.getElementById('calendar-days-grid');
+      const calendarMonthLabel = document.getElementById('calendar-month-label');
+      const timeSlotButtons = document.querySelectorAll('.time-slot-btn');
+      const bookingFeedback = document.getElementById('booking-feedback');
+
+      function openModal(modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+
+      function closeModal(modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+
+      function updateTreatmentsUI() {
+        const checked = [];
+        treatmentOptions.forEach(function (label) {
+          const cb = label.querySelector('.treatment-checkbox');
+          if (cb.checked) {
+            checked.push(cb.value);
+            label.classList.add('border-brand-burgundy', 'bg-light-surface-container-low');
+            label.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest');
+          } else {
+            label.classList.remove('border-brand-burgundy', 'bg-light-surface-container-low');
+            label.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest');
+          }
+        });
+        state.selectedTreatments = checked;
+        selectedCountEl.textContent = checked.length + (checked.length === 1 ? ' Service Selected' : ' Services Selected');
+      }
+
+      const selectedTreatmentsRowEl = document.getElementById('selected-treatments-row');
+      const changeTreatmentsInlineBtn = document.getElementById('change-treatments-inline-btn');
+
+      function renderTreatmentChips() {
+        selectedTreatmentsChipsEl.innerHTML = '';
+        const existingClearBtn = document.getElementById('clear-all-treatments-btn');
+        if (existingClearBtn) existingClearBtn.remove();
+
+        const isMany = state.selectedTreatments.length >= 3;
+
+        if (isMany) {
+          selectedTreatmentsRowEl.className = 'flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-xs rounded border border-brand-burgundy bg-light-surface-container-lowest';
+          selectedTreatmentsChipsEl.className = 'flex flex-wrap items-center gap-gutter-xs max-h-14 overflow-y-scroll treatments-scroll flex-1 pr-gutter-xs';
+
+          const actionsWrap = document.createElement('div');
+          actionsWrap.id = 'clear-all-treatments-btn';
+          actionsWrap.className = 'flex items-center gap-gutter-xs shrink-0 pl-gutter-xs border-l border-light-outline-variant';
+
+          const clearAllBtn = document.createElement('button');
+          clearAllBtn.type = 'button';
+          clearAllBtn.setAttribute('aria-label', 'Clear all selected treatments');
+          clearAllBtn.className = 'inline-flex items-center justify-center w-6 h-6 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-brand-burgundy transition-colors duration-state-change ease-state-change';
+          clearAllBtn.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">close</span>';
+          clearAllBtn.addEventListener('click', function () {
+            treatmentOptions.forEach(function (label) {
+              label.querySelector('.treatment-checkbox').checked = false;
+            });
+            updateTreatmentsUI();
+            applyTreatmentsSummary();
+          });
+
+          const expandBtn = document.createElement('button');
+          expandBtn.type = 'button';
+          expandBtn.setAttribute('aria-label', 'Edit treatments');
+          expandBtn.className = 'inline-flex items-center justify-center w-6 h-6 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-brand-burgundy transition-colors duration-state-change ease-state-change';
+          expandBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">keyboard_arrow_down</span>';
+          expandBtn.addEventListener('click', function () {
+            openModal(treatmentsPanel);
+          });
+
+          actionsWrap.appendChild(clearAllBtn);
+          actionsWrap.appendChild(expandBtn);
+          selectedTreatmentsRowEl.appendChild(actionsWrap);
+          changeTreatmentsInlineBtn.classList.add('hidden');
+        } else {
+          selectedTreatmentsRowEl.className = 'flex flex-wrap items-center justify-between gap-gutter-xs pt-gutter-xs';
+          selectedTreatmentsChipsEl.className = 'flex flex-wrap items-center gap-gutter-xs';
+          changeTreatmentsInlineBtn.classList.remove('hidden');
+        }
+
+        state.selectedTreatments.forEach(function (service) {
+          const chip = document.createElement('span');
+          chip.setAttribute('data-component-id', 'chip-input');
+          chip.setAttribute('data-component-type', 'chip');
+          chip.setAttribute('data-component-variant', 'input');
+          chip.className = 'inline-flex items-center gap-1.5 px-gutter-sm py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-body text-label-md';
+
+          const text = document.createElement('span');
+          text.setAttribute('data-design-text-token', 'label-md');
+          text.textContent = service;
+
+          const removeBtn = document.createElement('button');
+          removeBtn.type = 'button';
+          removeBtn.setAttribute('aria-label', 'Remove ' + service);
+          removeBtn.className = 'inline-flex items-center justify-center text-light-on-surface-variant hover:text-brand-burgundy';
+          removeBtn.innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>';
+          removeBtn.addEventListener('click', function () {
+            treatmentOptions.forEach(function (label) {
+              const cb = label.querySelector('.treatment-checkbox');
+              if (cb.value === service) {
+                cb.checked = false;
+              }
+            });
+            updateTreatmentsUI();
+            applyTreatmentsSummary();
+          });
+
+          chip.appendChild(text);
+          chip.appendChild(removeBtn);
+          selectedTreatmentsChipsEl.appendChild(chip);
+        });
+      }
+
+      function applyTreatmentsSummary() {
+        if (state.selectedTreatments.length === 0) {
+          treatmentsSummaryEl.textContent = 'Select one or more services';
+        } else if (state.selectedTreatments.length <= 2) {
+          treatmentsSummaryEl.textContent = state.selectedTreatments.join(', ') + ' (' + state.selectedTreatments.length + ' selected)';
+        } else {
+          treatmentsSummaryEl.textContent = state.selectedTreatments.slice(0, 2).join(', ') + ' +' + (state.selectedTreatments.length - 2) + ' more';
+        }
+        renderTreatmentChips();
+      }
+
+      categoryChips.forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          const cat = chip.getAttribute('data-category');
+          state.activeCategory = cat;
+          categoryChips.forEach(function (c) {
+            const isActive = c.getAttribute('data-category') === cat;
+            c.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            if (isActive) {
+              c.classList.add('bg-brand-burgundy', 'text-light-on-primary');
+              c.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+            } else {
+              c.classList.remove('bg-brand-burgundy', 'text-light-on-primary');
+              c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+            }
+          });
+
+          treatmentOptions.forEach(function (opt) {
+            const optCat = opt.getAttribute('data-category');
+            if (cat === 'all') {
+              if (optCat === 'Hair Removal') {
+                opt.classList.add('hidden');
+              } else {
+                opt.classList.remove('hidden');
+              }
+            } else if (optCat === cat) {
+              opt.classList.remove('hidden');
+            } else {
+              opt.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      treatmentOptions.forEach(function (opt) {
+        const cb = opt.querySelector('.treatment-checkbox');
+        cb.addEventListener('change', function () {
+          updateTreatmentsUI();
+        });
+      });
+
+      document.getElementById('apply-treatments-btn').addEventListener('click', function () {
+        applyTreatmentsSummary();
+        closeModal(treatmentsPanel);
+      });
+
+      document.getElementById('close-treatments-btn').addEventListener('click', function () {
+        closeModal(treatmentsPanel);
+      });
+
+      document.getElementById('cancel-treatments-btn').addEventListener('click', function () {
+        closeModal(treatmentsPanel);
+      });
+
+      treatmentsPanel.addEventListener('click', function (e) {
+        if (e.target === treatmentsPanel) {
+          closeModal(treatmentsPanel);
+        }
+      });
+
+      function renderCalendar() {
+        calendarMonthLabel.textContent = monthNames[state.month] + ' ' + state.year;
+        calendarDaysGrid.innerHTML = '';
+
+        const firstDay = new Date(state.year, state.month, 1).getDay(); // 0=Sun..6=Sat
+        const mondayStartOffset = (firstDay + 6) % 7;
+        const daysInMonth = new Date(state.year, state.month + 1, 0).getDate();
+
+        for (let i = 0; i < mondayStartOffset; i++) {
+          const empty = document.createElement('span');
+          empty.className = 'w-8 h-8';
+          calendarDaysGrid.appendChild(empty);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = String(d);
+          const isSelected = d === state.selectedDay;
+          btn.className = isSelected
+            ? 'w-8 h-8 mx-auto rounded-full bg-brand-burgundy text-light-on-primary font-body text-label-md flex items-center justify-center'
+            : 'w-8 h-8 mx-auto rounded-full text-light-on-surface hover:bg-light-surface-container-low font-body text-body-sm flex items-center justify-center transition-colors duration-state-change ease-state-change';
+          btn.addEventListener('click', function () {
+            state.selectedDay = d;
+            renderCalendar();
+          });
+          calendarDaysGrid.appendChild(btn);
+        }
+      }
+
+      function updateDateTimeSummary() {
+        const formatted = shortMonthNames[state.month] + ' ' + state.selectedDay + ', ' + state.year + ' at ' + state.selectedSlot;
+        datetimeSummaryEl.textContent = formatted;
+        selectedDatetimePillTextEl.textContent = formatted;
+      }
+
+      document.getElementById('prev-month-btn').addEventListener('click', function () {
+        state.month -= 1;
+        if (state.month < 0) {
+          state.month = 11;
+          state.year -= 1;
+        }
+        state.selectedDay = 1;
+        renderCalendar();
+      });
+
+      document.getElementById('next-month-btn').addEventListener('click', function () {
+        state.month += 1;
+        if (state.month > 11) {
+          state.month = 0;
+          state.year += 1;
+        }
+        state.selectedDay = 1;
+        renderCalendar();
+      });
+
+      timeSlotButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.selectedSlot = btn.getAttribute('data-slot');
+          timeSlotButtons.forEach(function (b) {
+            const active = b.getAttribute('data-slot') === state.selectedSlot;
+            if (active) {
+              b.classList.add('border-brand-burgundy', 'bg-brand-burgundy', 'text-light-on-primary');
+              b.classList.remove('border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+            } else {
+              b.classList.remove('border-brand-burgundy', 'bg-brand-burgundy', 'text-light-on-primary');
+              b.classList.add('border-light-outline-variant', 'bg-light-surface-container-lowest', 'text-light-on-surface');
+            }
+          });
+        });
+      });
+
+      document.getElementById('confirm-datetime-btn').addEventListener('click', function () {
+        updateDateTimeSummary();
+        closeModal(datetimePanel);
+      });
+
+      document.getElementById('close-datetime-btn').addEventListener('click', function () {
+        closeModal(datetimePanel);
+      });
+
+      document.getElementById('cancel-datetime-btn').addEventListener('click', function () {
+        closeModal(datetimePanel);
+      });
+
+      datetimePanel.addEventListener('click', function (e) {
+        if (e.target === datetimePanel) {
+          closeModal(datetimePanel);
+        }
+      });
+
+      const triggerTreatments = document.getElementById('trigger-treatments');
+      triggerTreatments.addEventListener('click', function () {
+        openModal(treatmentsPanel);
+      });
+      triggerTreatments.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(treatmentsPanel);
+        }
+      });
+
+      document.getElementById('change-treatments-inline-btn').addEventListener('click', function () {
+        openModal(treatmentsPanel);
+      });
+
+      const triggerDatetime = document.getElementById('trigger-datetime');
+      triggerDatetime.addEventListener('click', function () {
+        openModal(datetimePanel);
+      });
+      triggerDatetime.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openModal(datetimePanel);
+        }
+      });
+
+      document.getElementById('change-datetime-inline-btn').addEventListener('click', function () {
+        openModal(datetimePanel);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          closeModal(treatmentsPanel);
+          closeModal(datetimePanel);
+        }
+      });
+
+      document.getElementById('header-book-btn').addEventListener('click', function () {
+        document.getElementById('input-name').focus();
+      });
+
+      document.getElementById('appointment-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        const name = document.getElementById('input-name').value.trim();
+        const phone = document.getElementById('input-phone').value.trim();
+
+        if (!name || !phone || state.selectedTreatments.length === 0) {
+          bookingFeedback.classList.remove('hidden');
+          bookingFeedback.textContent = 'Please enter your name, phone number, and select at least one treatment.';
+          return;
+        }
+
+        bookingFeedback.classList.remove('hidden');
+        bookingFeedback.textContent =
+          'Thank you, ' + name + '! Your request for ' + state.selectedTreatments.join(', ') +
+          ' on ' + shortMonthNames[state.month] + ' ' + state.selectedDay + ', ' + state.year +
+          ' at ' + state.selectedSlot + ' has been received.';
+      });
+
+      renderCalendar();
+      updateTreatmentsUI();
+      applyTreatmentsSummary();
+      updateDateTimeSummary();
+    })();
+  </script>
+
+
+</body></html>

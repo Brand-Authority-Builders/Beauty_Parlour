@@ -29,6 +29,53 @@ button {
   cursor: pointer;
 }
 
+.booking-input {
+  width: 100%;
+  border: 1px solid #DEBFC2;
+  border-radius: 8px;
+  background: #FFFFFF;
+  padding: 8px 16px;
+  color: #24181A;
+  font-size: 14px;
+  line-height: 20px;
+  outline: none;
+}
+
+.booking-input::placeholder { color: #574144; }
+.booking-input:focus { border-color: #8E1638; box-shadow: 0 0 0 1px #8E1638; }
+
+.booking-trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border: 1px solid #DEBFC2;
+  border-radius: 8px;
+  background: #FFFFFF;
+  padding: 8px 16px;
+  color: #24181A;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.booking-trigger:hover { border-color: #8E1638; }
+.booking-trigger:focus-visible { outline: 2px solid #8E1638; }
+
+.booking-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid #DEBFC2;
+  border-radius: 9999px;
+  background: #FFF0F1;
+  padding: 4px 8px;
+  color: #24181A;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
 ::selection {
   background: #c7a47a;
   color: #15120f;
