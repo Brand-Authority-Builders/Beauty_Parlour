@@ -30,6 +30,9 @@ export default function HeroContent({ data }: Props) {
 
   const canExpand =
     data.description.length > 2 || hasServiceTable;
+  const heroBackgroundHeight = expanded
+    ? "h-[900px] sm:h-[760px] lg:h-[820px]"
+    : "h-[680px] sm:h-[760px] lg:h-[820px]";
 
   return (
     <main className="relative isolate bg-[#fff8f6] text-white">
@@ -37,7 +40,7 @@ export default function HeroContent({ data }: Props) {
       {/* Background Image */}
       <div
         aria-hidden="true"
-        className="absolute left-0 top-0 z-[-2] h-[680px] w-full bg-cover bg-center bg-no-repeat sm:h-[760px] lg:h-[820px]"
+        className={`absolute left-0 top-0 z-[-2] w-full bg-cover bg-center bg-no-repeat ${heroBackgroundHeight}`}
         style={{
           backgroundImage: `url("${data.imageUrl}")`,
         }}
@@ -46,13 +49,13 @@ export default function HeroContent({ data }: Props) {
       {/* Dark Background Overlay */}
       <div
         aria-hidden="true"
-        className="absolute left-0 top-0 z-[-1] h-[680px] w-full bg-black/55 sm:h-[760px] lg:h-[820px]"
+        className={`absolute left-0 top-0 z-[-1] w-full bg-black/55 ${heroBackgroundHeight}`}
       />
 
       {/* Gradient Overlay */}
       <div
         aria-hidden="true"
-        className="absolute left-0 top-0 z-[-1] h-[680px] w-full bg-gradient-to-r from-black/85 via-black/60 to-black/25 sm:h-[760px] lg:h-[820px]"
+        className={`absolute left-0 top-0 z-[-1] w-full bg-gradient-to-r from-black/85 via-black/60 to-black/25 ${heroBackgroundHeight}`}
       />
 
       {/* Hero Content */}

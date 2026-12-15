@@ -399,7 +399,7 @@ function HeaderContent() {
           </nav>
 
           {/* Mobile Services - between Logo and Booking */}
-          <div className="flex flex-1 justify-center md:hidden">
+          <div className="flex flex-1 justify-center max-[374px]:hidden md:hidden">
             <button
               type="button"
               onClick={() => {
@@ -467,14 +467,15 @@ function HeaderContent() {
           <Link
             href="/#appointment"
             onClick={closeMenus}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2.5 text-[10px] font-semibold text-white shadow-[0_4px_14px_rgba(121,31,68,0.24)] transition hover:brightness-110 sm:gap-1.5 sm:px-4 sm:text-sm lg:hidden"
+            aria-label="Book Appointment"
+            className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2.5 text-[10px] font-semibold text-white shadow-[0_4px_14px_rgba(121,31,68,0.24)] transition hover:brightness-110 sm:gap-1.5 sm:px-4 sm:text-sm lg:hidden max-[374px]:px-2"
             style={{
               background:
                 "linear-gradient(135deg, #8E234F 0%, #6E1A3C 50%, #52102A 100%)",
             }}
           >
             <CalendarDays size={13} />
-            <span className="whitespace-nowrap">Book Appointment</span>
+            <span className="whitespace-nowrap max-[374px]:hidden">Book Appointment</span>
           </Link>
 
           {/* Mobile Hamburger Button */}
