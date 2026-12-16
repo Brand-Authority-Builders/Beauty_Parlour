@@ -79,7 +79,7 @@ export default function WhoWeServeSection() {
     <section
       id="who-we-serve"
       aria-labelledby="who-we-serve-heading"
-      className="bg-white px-4 pb-0 pt-12 sm:px-6 sm:pt-16"
+      className="bg-white px-4 py-0 sm:px-6"
     >
       <div className="mx-auto max-w-[1200px]">
 

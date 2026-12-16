@@ -77,6 +77,11 @@ function hasDescription(
   );
 }
 
+function isHairProcess(item: SubService): boolean {
+  const name = item.name.trim().toLocaleLowerCase();
+  return name === "process" || name.endsWith(" process");
+}
+
 /* ------------------------------------------------------------------ */
 /* Nested sub-services                                                 */
 /* ------------------------------------------------------------------ */
@@ -84,16 +89,27 @@ function hasDescription(
 function NestedSubServices({
   services,
   depth = 0,
+  combineHairProcessDescriptions = false,
 }: {
   services: SubService[];
   depth?: number;
+  combineHairProcessDescriptions?: boolean;
 }) {
   if (!services.length) return null;
 
   return (
     <div className={depth === 0 ? "mt-4 space-y-4 sm:mt-6" : "mt-3 space-y-3"}>
-      {services.map((item) => (
-        <div
+      {services.map((item) => {
+        const nestedServices = item.subServices ?? [];
+        const processServices = combineHairProcessDescriptions
+          ? nestedServices.filter(isHairProcess)
+          : [];
+        const visibleNestedServices = combineHairProcessDescriptions
+          ? nestedServices.filter((nestedService) => !isHairProcess(nestedService))
+          : nestedServices;
+
+        return (
+          <div
           key={item.id}
           className={
             depth === 0
@@ -112,15 +128,29 @@ function NestedSubServices({
               </p>
             )}
 
-            {item.subServices?.length > 0 && (
+            {processServices.map(
+              (processService) =>
+                hasDescription(processService) && (
+                  <p
+                    key={processService.id}
+                    className={`mt-3 whitespace-pre-line break-words ${bodyTextClasses}`}
+                  >
+                    {processService.description}
+                  </p>
+                )
+            )}
+
+            {visibleNestedServices.length > 0 && (
               <NestedSubServices
-                services={item.subServices}
+                services={visibleNestedServices}
                 depth={depth + 1}
+                combineHairProcessDescriptions={combineHairProcessDescriptions}
               />
             )}
           </div>
         </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -367,6 +397,7 @@ export default function ServiceDetailsSection({
 
                             <NestedSubServices
                               services={activeSubService.subServices}
+                              combineHairProcessDescriptions={service.id === "hair"}
                             />
                           </div>
                         ) : (
