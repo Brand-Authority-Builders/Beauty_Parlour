@@ -2,17 +2,17 @@
 // "use client";
 
 // import Link from "next/link";
+// import Image from "next/image";
 // import { Suspense, useEffect, useState } from "react";
 // import { usePathname } from "next/navigation";
 // import {
 //   ChevronDown,
 //   ChevronRight,
 //   Phone,
-//   CalendarDays,
-//   Scissors,
 //   Menu,
 //   X,
 // } from "lucide-react";
+// import brandLogo from "../../Rita's Beauty World Logo.png";
 
 // type Service = {
 //   id: string;
@@ -59,7 +59,12 @@
 //               href="/"
 //               className="text-2xl font-extrabold tracking-tight text-[#6E2A44]"
 //             >
-//               Rita&apos;s Beauty World
+//               <Image
+//                 src={brandLogo}
+//                 alt="Rita's Beauty World"
+//                 priority
+//                 className="h-12 w-20 object-contain"
+//               />
 //             </Link>
 //           </div>
 //         </header>
@@ -146,7 +151,7 @@
 //     void fetchServices();
 
 //     return () => controller.abort();
-//   }, [servicesOpen, mobileServicesOpen, retryCount]);
+//   }, [servicesOpen, mobileMenuOpen, mobileServicesOpen, retryCount]);
 
 //   function closeMenus() {
 //     setServicesOpen(false);
@@ -161,6 +166,21 @@
 //   }, [pathname]);
 
 //   function renderSubServices(service: Service, mobile = false) {
+//     if (service.id === "makeup") {
+//       return (
+//         <div className={mobile ? "px-4 pb-4" : "pl-2"}>
+//           <Link
+//             href={getServiceHref(service)}
+//             onClick={closeMenus}
+//             className="inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
+//           >
+//             Explore services
+//             <ChevronRight size={15} />
+//           </Link>
+//         </div>
+//       );
+//     }
+
 //     const items = Array.isArray(service.items) ? service.items : [];
 
 //     return (
@@ -171,13 +191,7 @@
 //             {service.name} Services
 //           </h4>
 
-//           <Link
-//             href={getServiceHref(service)}
-//             onClick={closeMenus}
-//             className="text-xs font-semibold text-[#966072] transition hover:text-[#791F44]"
-//           >
-//             View all
-//           </Link>
+          
 //         </div>
 
 //         {items.length > 0 ? (
@@ -256,7 +270,7 @@
 //   return (
 //     <>
 //       <header className="sticky top-0 z-50 w-full border-b border-[#F0E4E9] bg-white/95 shadow-[0_2px_12px_-4px_rgba(110,42,68,0.06)] backdrop-blur-md">
-//         <div className="mx-auto flex min-h-[76px] max-w-7xl min-w-0 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-12">
+//         <div className="relative mx-auto flex min-h-[76px] max-w-7xl min-w-0 items-center justify-between gap-2 px-3 py-3 sm:gap-4 sm:px-6 lg:px-12">
 
 //           {/* Logo and Brand */}
 //           <Link
@@ -265,16 +279,12 @@
 //             aria-label="Rita's Beauty World home"
 //             className="group flex shrink-0 flex-col transition-opacity duration-200 hover:opacity-90"
 //           >
-//             <span className="flex items-center gap-1.5 text-lg font-extrabold leading-tight tracking-tight text-[#6E2A44] sm:gap-2 sm:text-2xl">
-//               <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#F6DCE4] bg-[#FDF2F5] text-[#791F44] sm:h-7 sm:w-7">
-//                 <Scissors size={14} />
-//               </span>
-//               Rita&apos;s
-//             </span>
-
-//             <span className="ml-7 mt-0.5 text-[8px] font-semibold uppercase tracking-[0.25em] text-[#A2697E] sm:ml-9 sm:text-[10px] sm:tracking-[0.28em]">
-//               Beauty World
-//             </span>
+//             <Image
+//               src={brandLogo}
+//               alt="Rita's Beauty World"
+//               priority
+//               className="h-12 w-20 object-contain"
+//             />
 //           </Link>
 
 //           {/* Desktop Navigation */}
@@ -366,17 +376,7 @@
 //   )}
 // </div>
 
-// {/* View All Services */}
-// <div className="col-span-12 border-t border-[#F4E9ED] pt-4">
-//   <Link
-//     href="/"
-//     onClick={closeMenus}
-//     className="inline-flex items-center gap-2 rounded-full bg-[#FDF2F5] px-5 py-2.5 text-sm font-semibold text-[#791F44] transition-all duration-200 hover:bg-[#F9E6ED] hover:text-[#52102A]"
-//   >
-//     View All Services
-//     <ChevronRight size={16} />
-//   </Link>
-// </div>
+
 //                 </div>
 //               </div>
 //             </div>
@@ -397,29 +397,6 @@
 //               Reviews
 //             </Link>
 //           </nav>
-
-//           {/* Mobile Services - between Logo and Booking */}
-//           <div className="flex flex-1 justify-center max-[390px]:hidden md:hidden">
-//             <button
-//               type="button"
-//               onClick={() => {
-//                 setMobileServicesOpen((open) => !open);
-//                 setMobileMenuOpen(false);
-//               }}
-//               aria-expanded={mobileServicesOpen}
-//               aria-haspopup="true"
-//               className="flex items-center gap-1 rounded-full px-2 py-2 text-xs font-semibold text-[#4A2835] transition-colors hover:bg-[#FDF2F5] hover:text-[#791F44] sm:px-3 sm:text-sm"
-//             >
-//               Services
-
-//               <ChevronDown
-//                 size={14}
-//                 className={`text-[#791F44] transition-transform duration-200 ${
-//                   mobileServicesOpen ? "rotate-180" : ""
-//                 }`}
-//               />
-//             </button>
-//           </div>
 
 //           {/* Desktop Contact and Booking */}
 //           <div className="hidden items-center gap-5 lg:flex">
@@ -463,20 +440,91 @@
 //             </div>
 //           </div>
 
-//           {/* Mobile Booking Button */}
-//           <Link
-//             href="/#appointment"
-//             onClick={closeMenus}
-//             aria-label="Book Appointment"
-//             className="inline-flex shrink-0 items-center gap-1 rounded-full px-2.5 py-2.5 text-[10px] font-semibold text-white shadow-[0_4px_14px_rgba(121,31,68,0.24)] transition hover:brightness-110 sm:gap-1.5 sm:px-4 sm:text-sm lg:hidden max-[390px]:px-2"
-//             style={{
-//               background:
-//                 "linear-gradient(135deg, #8E234F 0%, #6E1A3C 50%, #52102A 100%)",
-//             }}
-//           >
-//             <CalendarDays size={13} />
-//             <span className="whitespace-nowrap max-[390px]:hidden">Book Appointment</span>
-//           </Link>
+//           {/* Mobile Services Dropdown Trigger - between logo and hamburger */}
+//           <div className="absolute left-1/2 flex -translate-x-1/2 items-center md:hidden">
+//             <button
+//               type="button"
+//               onClick={() => {
+//                 setMobileServicesOpen((open) => !open);
+//                 setMobileMenuOpen(false);
+//               }}
+//               aria-expanded={mobileServicesOpen}
+//               aria-haspopup="true"
+//               aria-controls="mobile-services-dropdown"
+//               className="flex items-center gap-1 rounded-full px-3 py-2 text-xs font-semibold text-[#4A2835] transition-colors hover:bg-[#FDF2F5] hover:text-[#791F44] sm:text-sm"
+//             >
+//               Services
+//               <ChevronDown
+//                 size={14}
+//                 className={`text-[#791F44] transition-transform duration-200 ${
+//                   mobileServicesOpen ? "rotate-180" : ""
+//                 }`}
+//               />
+//             </button>
+
+//             {mobileServicesOpen && (
+//               <div
+//                 id="mobile-services-dropdown"
+//                 className="absolute left-1/2 top-full z-50 mt-3 w-[min(340px,calc(100vw-24px))] max-h-[70vh] -translate-x-1/2 overflow-y-auto rounded-2xl border border-[#F0E4E9] bg-white p-3 shadow-[0_12px_25px_rgba(110,42,68,0.12)]"
+//               >
+//                 {loading || error || allServices.length === 0 ? (
+//                   <ServicesLoadingState />
+//                 ) : (
+//                   <div>
+//                     {allServices.map((service) => {
+//                       const isActive = mobileActiveServiceId === service.id;
+//                       const isCurrent =
+//                         currentServiceSlug === createSlug(service.name);
+
+//                       return (
+//                         <div
+//                           key={service.id}
+//                           className="overflow-hidden rounded-xl"
+//                         >
+//                           <button
+//                             type="button"
+//                             onClick={() =>
+//                               setMobileActiveServiceId((current) =>
+//                                 current === service.id ? "" : service.id
+//                               )
+//                             }
+//                             aria-expanded={isActive}
+//                             className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition ${
+//                               isActive || isCurrent
+//                                 ? "bg-[#FDF2F5] font-semibold text-[#791F44]"
+//                                 : "text-[#4A2835] hover:bg-[#FAF7F8]"
+//                             }`}
+//                           >
+//                             {service.name}
+//                             <ChevronDown
+//                               size={16}
+//                               className={`transition-transform duration-200 ${
+//                                 isActive ? "rotate-180" : ""
+//                               }`}
+//                             />
+//                           </button>
+
+//                           {isActive && (
+//                             <div className="border-t border-[#F4E9ED] bg-white pt-3">
+//                               {renderSubServices(service, true)}
+//                             </div>
+//                           )}
+//                         </div>
+//                       );
+//                     })}
+
+//                     <Link
+//                       href="/"
+//                       onClick={closeMenus}
+//                       className="mt-2 block rounded-xl bg-[#FDF2F5] px-4 py-3 text-sm font-semibold text-[#791F44] transition hover:bg-[#F9E6ED]"
+//                     >
+//                       View All Services
+//                     </Link>
+//                   </div>
+//                 )}
+//               </div>
+//             )}
+//           </div>
 
 //           {/* Mobile Hamburger Button */}
 //           <button
@@ -493,67 +541,6 @@
 //           </button>
 //         </div>
 
-//         {/* Mobile Services Dropdown */}
-//         {mobileServicesOpen && (
-//           <div className="absolute inset-x-0 top-full z-50 max-h-[70vh] overflow-y-auto border-b border-[#F0E4E9] bg-white shadow-[0_12px_25px_rgba(110,42,68,0.12)] md:hidden">
-//             {loading || error || allServices.length === 0 ? (
-//               <ServicesLoadingState />
-//             ) : (
-//               <div className="p-3">
-//                 {allServices.map((service) => {
-//                   const isActive = mobileActiveServiceId === service.id;
-//                   const isCurrent =
-//                     currentServiceSlug === createSlug(service.name);
-
-//                   return (
-//                     <div
-//                       key={service.id}
-//                       className="overflow-hidden rounded-xl"
-//                     >
-//                       <button
-//                         type="button"
-//                         onClick={() =>
-//                           setMobileActiveServiceId((current) =>
-//                             current === service.id ? "" : service.id
-//                           )
-//                         }
-//                         className={`flex w-full items-center justify-between px-4 py-3.5 text-left text-sm transition ${
-//                           isActive || isCurrent
-//                             ? "bg-[#FDF2F5] font-semibold text-[#791F44]"
-//                             : "text-[#4A2835] hover:bg-[#FAF7F8]"
-//                         }`}
-//                       >
-//                         {service.name}
-
-//                         <ChevronDown
-//                           size={16}
-//                           className={`transition-transform duration-200 ${
-//                             isActive ? "rotate-180" : ""
-//                           }`}
-//                         />
-//                       </button>
-
-//                       {isActive && (
-//                         <div className="border-t border-[#F4E9ED] bg-white pt-3">
-//                           {renderSubServices(service, true)}
-//                         </div>
-//                       )}
-//                     </div>
-//                   );
-//                 })}
-
-//                 <Link
-//                   href="/"
-//                   onClick={closeMenus}
-//                   className="mt-2 block rounded-xl bg-[#FDF2F5] px-4 py-3 text-sm font-semibold text-[#791F44] transition hover:bg-[#F9E6ED]"
-//                 >
-//                   View All Services
-//                 </Link>
-//               </div>
-//             )}
-//           </div>
-//         )}
-
 //         {/* Mobile Hamburger Menu */}
 //         {mobileMenuOpen && (
 //           <div className="absolute inset-x-0 top-full z-50 border-b border-[#F0E4E9] bg-white px-5 py-5 shadow-[0_12px_25px_rgba(110,42,68,0.12)] md:hidden">
@@ -561,17 +548,6 @@
 //               aria-label="Mobile menu"
 //               className="flex flex-col gap-1"
 //             >
-//               <button
-//                 type="button"
-//                 onClick={() => {
-//                   setMobileMenuOpen(false);
-//                   setMobileServicesOpen(true);
-//                 }}
-//                 className="flex items-center gap-3 rounded-xl px-4 py-3.5 text-left text-sm font-semibold text-[#4A2835] transition hover:bg-[#FDF2F5] hover:text-[#791F44]"
-//               >
-//                 Services
-//                 <ChevronRight size={16} className="ml-auto text-[#A2697E]" />
-//               </button>
 //               <a
 //                 href="tel:+918839008062"
 //                 onClick={closeMenus}
@@ -642,8 +618,6 @@
 //     </>
 //   );
 // }
-
-
 
 
 
@@ -734,6 +708,7 @@ function HeaderContent() {
 
   const [activeServiceId, setActiveServiceId] = useState("");
   const [mobileActiveServiceId, setMobileActiveServiceId] = useState("");
+
   const [allServices, setAllServices] = useState<Service[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -747,6 +722,7 @@ function HeaderContent() {
     allServices.find((service) => service.id === activeServiceId) ??
     allServices[0];
 
+  // Fetch services only when a services menu is opened.
   useEffect(() => {
     if (!servicesOpen && !mobileServicesOpen) return;
 
@@ -774,14 +750,10 @@ function HeaderContent() {
 
         setAllServices(result.data);
 
+        // Desktop: automatically select the first service.
+        // Mobile: keep all services collapsed by default.
         if (result.data.length > 0) {
           setActiveServiceId((current) =>
-            result.data.some((service) => service.id === current)
-              ? current
-              : result.data[0].id
-          );
-
-          setMobileActiveServiceId((current) =>
             result.data.some((service) => service.id === current)
               ? current
               : result.data[0].id
@@ -801,18 +773,73 @@ function HeaderContent() {
     void fetchServices();
 
     return () => controller.abort();
-  }, [servicesOpen, mobileMenuOpen, mobileServicesOpen, retryCount]);
+  }, [servicesOpen, mobileServicesOpen, retryCount]);
 
   function closeMenus() {
     setServicesOpen(false);
     setMobileServicesOpen(false);
     setMobileMenuOpen(false);
+    setMobileActiveServiceId("");
   }
 
+  // Close dropdowns whenever the route changes.
   useEffect(() => {
     closeMenus();
-    // Close dropdowns whenever the route changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
+
+  // Reliably scroll to service details after navigation,
+  // even when the destination section renders asynchronously.
+  useEffect(() => {
+    if (!pathname.startsWith("/service/")) return;
+    if (window.location.hash !== "#service-details") return;
+
+    let observer: MutationObserver | null = null;
+    let animationFrame = 0;
+    let timeoutId: ReturnType<typeof setTimeout>;
+
+    const scrollToServiceDetails = () => {
+      const target = document.getElementById("service-details");
+
+      if (!target) return false;
+
+      cancelAnimationFrame(animationFrame);
+
+      animationFrame = requestAnimationFrame(() => {
+        target.style.scrollMarginTop = "100px";
+
+        target.scrollIntoView({
+          behavior: "instant",
+          block: "start",
+        });
+      });
+
+      observer?.disconnect();
+      clearTimeout(timeoutId);
+
+      return true;
+    };
+
+    if (!scrollToServiceDetails()) {
+      observer = new MutationObserver(() => {
+        scrollToServiceDetails();
+      });
+
+      observer.observe(document.body, {
+        childList: true,
+        subtree: true,
+      });
+    }
+
+    timeoutId = setTimeout(() => {
+      observer?.disconnect();
+    }, 10000);
+
+    return () => {
+      observer?.disconnect();
+      cancelAnimationFrame(animationFrame);
+      clearTimeout(timeoutId);
+    };
   }, [pathname]);
 
   function renderSubServices(service: Service, mobile = false) {
@@ -840,14 +867,6 @@ function HeaderContent() {
             <span className="h-2 w-2 rounded-full bg-[#791F44]" />
             {service.name} Services
           </h4>
-
-          <Link
-            href={getServiceHref(service)}
-            onClick={closeMenus}
-            className="text-xs font-semibold text-[#966072] transition hover:text-[#791F44]"
-          >
-            View all
-          </Link>
         </div>
 
         {items.length > 0 ? (
@@ -980,6 +999,7 @@ function HeaderContent() {
                 }`}
               >
                 <div className="grid grid-cols-12 gap-6">
+
                   {/* Categories Sidebar */}
                   <div className="col-span-4 space-y-1.5 border-r border-[#F4E9ED] pr-4">
                     <div className="px-3 pb-2 text-xs font-bold uppercase tracking-wider text-[#A2697E]">
@@ -1023,26 +1043,13 @@ function HeaderContent() {
                   </div>
 
                   {/* Sub-services Panel */}
-                  {/* Sub-services Panel */}
-<div className="col-span-8 min-w-0">
-  {loading || error || allServices.length === 0 ? (
-    <ServicesLoadingState />
-  ) : (
-    activeService && renderSubServices(activeService)
-  )}
-</div>
-
-{/* View All Services */}
-<div className="col-span-12 border-t border-[#F4E9ED] pt-4">
-  <Link
-    href="/"
-    onClick={closeMenus}
-    className="inline-flex items-center gap-2 rounded-full bg-[#FDF2F5] px-5 py-2.5 text-sm font-semibold text-[#791F44] transition-all duration-200 hover:bg-[#F9E6ED] hover:text-[#52102A]"
-  >
-    View All Services
-    <ChevronRight size={16} />
-  </Link>
-</div>
+                  <div className="col-span-8 min-w-0">
+                    {loading || error || allServices.length === 0 ? (
+                      <ServicesLoadingState />
+                    ) : (
+                      activeService && renderSubServices(activeService)
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
@@ -1106,13 +1113,14 @@ function HeaderContent() {
             </div>
           </div>
 
-          {/* Mobile Services Dropdown Trigger - between logo and hamburger */}
+          {/* Mobile Services Dropdown Trigger */}
           <div className="absolute left-1/2 flex -translate-x-1/2 items-center md:hidden">
             <button
               type="button"
               onClick={() => {
                 setMobileServicesOpen((open) => !open);
                 setMobileMenuOpen(false);
+                setMobileActiveServiceId("");
               }}
               aria-expanded={mobileServicesOpen}
               aria-haspopup="true"
@@ -1138,7 +1146,9 @@ function HeaderContent() {
                 ) : (
                   <div>
                     {allServices.map((service) => {
-                      const isActive = mobileActiveServiceId === service.id;
+                      const isActive =
+                        mobileActiveServiceId === service.id;
+
                       const isCurrent =
                         currentServiceSlug === createSlug(service.name);
 
@@ -1198,6 +1208,7 @@ function HeaderContent() {
             onClick={() => {
               setMobileMenuOpen((open) => !open);
               setMobileServicesOpen(false);
+              setMobileActiveServiceId("");
             }}
             aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileMenuOpen}
