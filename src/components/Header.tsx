@@ -816,7 +816,14 @@ function HeaderContent() {
   }, [pathname]);
 
   function renderSubServices(service: Service, mobile = false) {
-    const items = Array.isArray(service.items) ? service.items : [];
+    // Makeup's detailed content belongs to its main description, not to the
+    // legacy items array returned by /api/services.
+    const items =
+      service.id === "makeup"
+        ? []
+        : Array.isArray(service.items)
+          ? service.items
+          : [];
 
     return (
       <div className={mobile ? "px-4 pb-4" : "pl-2"}>
