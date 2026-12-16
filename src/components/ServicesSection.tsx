@@ -150,6 +150,7 @@ type ServicePanelProps = {
   isActive: boolean;
   isLoading: boolean;
   error?: string;
+  onRetry: () => void;
 };
 
 function ServicePanel({
@@ -158,6 +159,7 @@ function ServicePanel({
   isActive,
   isLoading,
   error,
+  onRetry,
 }: ServicePanelProps) {
   const [activeSubService, setActiveSubService] = useState("");
   const [expandedIndex, setExpandedIndex] = useState<number>(0);
@@ -227,9 +229,18 @@ function ServicePanel({
           Loading {service.name.toLowerCase()} services...
         </p>
       ) : error ? (
-        <p role="alert" className="mt-6 text-base leading-7 text-[#9b1f4a]">
-          Unable to load {service.name.toLowerCase()} services. {error}
-        </p>
+        <div role="alert" className="mt-6 text-base leading-7 text-[#9b1f4a]">
+          <p>
+            Unable to load {service.name.toLowerCase()} services. {error}
+          </p>
+          <button
+            type="button"
+            onClick={onRetry}
+            className="mt-2 inline-flex text-base font-bold text-[#8f1f48] hover:underline"
+          >
+            Try again
+          </button>
+        </div>
       ) : (
         <>
           <p className="mt-3 max-w-[640px] text-base font-semibold leading-7 text-[#2f2629]">
@@ -641,6 +652,7 @@ export default function ServicesSection({
                   isActive={service.id === activeService?.id}
                   isLoading={loadingServiceId === service.id}
                   error={treeErrors[service.id]}
+                  onRetry={() => void loadServiceTree(service)}
                 />
               ))}
             </div>
