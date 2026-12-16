@@ -1264,6 +1264,97 @@ function scrollToElementTop(elementId: string) {
   });
 }
 
+function MakeupStaticContent() {
+  return (
+    <div className="mt-5 max-w-[760px] space-y-5 text-base leading-[1.8] text-black">
+      <p>
+        Makeup refers to substances and products that are applied to the face
+        and body to enhance, highlight, or alter a person's physical appearance.
+        Women who want to get their makeup done on the face, eyes, and lips for
+        different occasions visit Ritas Beauty World.
+      </p>
+
+      <section>
+        <h4 className="font-bold text-[#4a1a2c]">
+          What are the different types of occasions for which Ritas Beauty World offers makeup?
+        </h4>
+        <p className="mt-2">
+          Makeup artists at Ritas Beauty World provide makeup services mainly
+          for the below-mentioned occasions.
+        </p>
+        <ol className="mt-3 list-decimal space-y-1 pl-6">
+          <li>Daily Wear</li>
+          <li>Social Events</li>
+          <li>Pre-Wedding Events</li>
+          <li>The Wedding Day</li>
+        </ol>
+      </section>
+
+      <section>
+        <h4 className="font-bold text-[#4a1a2c]">
+          What are the different types of makeup that Ritas Beauty World offers?
+        </h4>
+        <p className="mt-2">
+          The main types of makeup that Ritas Beauty World offers are mentioned
+          in the list below.
+        </p>
+        <ol className="mt-3 list-decimal space-y-1 pl-6">
+          <li>Basic or natural makeup</li>
+          <li>Party makeup</li>
+          <li>Bridal makeup</li>
+          <li>Engagement makeup</li>
+          <li>Reception makeup</li>
+          <li>HD makeup</li>
+          <li>Airbrush makeup</li>
+        </ol>
+      </section>
+
+      <section>
+        <h4 className="font-bold text-[#4a1a2c]">
+          What is the process of makeup at Ritas Beauty World?
+        </h4>
+        <p className="mt-2">
+          The process of makeup at Ritas Beauty World involves the
+          below-mentioned steps.
+        </p>
+        <ol className="mt-3 list-decimal space-y-3 pl-6">
+          <li>
+            <strong>Step 1:</strong> The Ritas Beauty World owner, Rita Singh,
+            who is a certified makeup artist, consults the customer herself to
+            understand the occasion, outfit, preferred look, coverage, and any
+            reference photographs.
+          </li>
+          <li>
+            <strong>Step 2:</strong> Now, a makeup artist is assigned, and they
+            do a skin assessment and consider the customer's skin type,
+            sensitivity, dryness, oiliness, and visible concerns.
+          </li>
+          <li>
+            <strong>Step 3:</strong> Then, the makeup artist cleanses and
+            moisturises the skin appropriately before applying makeup.
+          </li>
+          <li>
+            <strong>Step 4:</strong> After skin cleansing, the makeup artist
+            proceeds to apply suitable base products and concealer to create
+            the desired coverage.
+          </li>
+          <li>
+            <strong>Step 5:</strong> At this step, the makeup artist applies eye
+            makeup, brow products, blush, contour, highlighter, lip colour, etc.,
+            as chosen by the customer.
+          </li>
+          <li>
+            <strong>Step 6:</strong> At last, Ritas Beauty World’s makeup artist
+            blends products evenly and checks the makeup in suitable lighting.
+            The artist also confirms with customers if they’re comfortable with
+            the look or need any changes.
+          </li>
+        </ol>
+      </section>
+    </div>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* One panel per service                                               */
 /* ------------------------------------------------------------------ */
@@ -1346,7 +1437,7 @@ function ServicePanel({
       </div>
 
       {/* Service Description */}
-      {getDescription(service) && (
+      {!isMakeupService && getDescription(service) && (
         <div className="mt-5 max-w-[640px]">
           {isSkinService ? (
             <DescriptionParagraphs description={getDescription(service)} />
@@ -1362,7 +1453,9 @@ function ServicePanel({
         </div>
       )}
 
-      {isLoading ? (
+      {isMakeupService ? (
+        <MakeupStaticContent />
+      ) : isLoading ? (
         <p role="status" className="mt-6 text-base leading-7 text-[#77686c]">
           Loading {service.name.toLowerCase()} services...
         </p>
@@ -1397,7 +1490,7 @@ function ServicePanel({
             </p>
           )}
         </div>
-      ) : !isMakeupService ? (
+      ) : (
         <>
           <p className="mt-3 max-w-[640px] text-base font-semibold leading-7 text-[#2f2629]">
             The {subcategories.length} main types of {service.name.toLowerCase()}{" "}
@@ -1654,7 +1747,7 @@ function ServicePanel({
         </div>
           </div>
         </>
-      ) : null}
+      )}
     </article>
   );
 }
@@ -1683,7 +1776,8 @@ export default function ServicesSection({
     : undefined;
 
   const loadServiceTree = useCallback(async (service: Service) => {
-    if (serviceTrees[service.id]) return;
+    // Makeup uses the static content in this component and must never call the API.
+    if (service.id === "makeup" || serviceTrees[service.id]) return;
 
     if (requestsInFlight.current.has(service.id)) {
       setLoadingServiceId(service.id);
@@ -1733,7 +1827,9 @@ export default function ServicesSection({
       setActiveServiceId(service.id);
     }
 
-    void loadServiceTree(service);
+    if (service.id !== "makeup") {
+      void loadServiceTree(service);
+    }
 
     scrollToElementTop("services");
   };
