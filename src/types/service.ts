@@ -18,6 +18,7 @@ export type Service = {
   name: string;
   title: string;
   description?: string;
+  processDescription?: string;
   icon?: string;
   image?: string;
   alt?: string;

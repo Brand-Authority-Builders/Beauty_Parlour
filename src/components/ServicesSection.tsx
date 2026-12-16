@@ -55,6 +55,15 @@ type ServiceTreeResponse = {
   message?: string;
 };
 
+const massageServiceOrder = [
+  "Basic Body Massage",
+  "Olive Oil Massage",
+  "Cream Body Massage",
+  "Half Leg Massage",
+  "Full Leg Massage",
+  "Back Massage",
+];
+
 function getName(item: SubService): string {
   if (typeof item === "string") return item;
   return item.name || item.title || "Treatment";
@@ -87,6 +96,15 @@ function getSubcategories(service?: Service): SubService[] {
     service.items ??
     []
   );
+}
+
+function sortMassageServices(items: SubService[]): SubService[] {
+  return [...items].sort((first, second) => {
+    const firstIndex = massageServiceOrder.indexOf(getName(first));
+    const secondIndex = massageServiceOrder.indexOf(getName(second));
+    return (firstIndex === -1 ? Infinity : firstIndex) -
+      (secondIndex === -1 ? Infinity : secondIndex);
+  });
 }
 
 function appendDescription(description: string, additionalDescription: string): string {
@@ -217,15 +235,15 @@ function getServiceFromTree(
     ? getDescription(massageProcess)
     : "";
   const mainDescription = getDescription(tree);
-  const description = appendDescription(mainDescription, processDescription);
 
   return {
     ...service,
     name: tree.name,
     title: tree.title,
-    description,
-    subcategories: subcategories.filter(
-      (subService) => getName(subService) !== "Massage Process"
+    description: mainDescription,
+    processDescription,
+    subcategories: sortMassageServices(
+      subcategories.filter((subService) => getName(subService) !== "Massage Process")
     ),
   };
 }
@@ -324,6 +342,7 @@ function ServicePanel({
     ? getName(selectedSubcategory)
     : "";
   const isMakeupService = service.id === "makeup";
+  const isMassageService = service.id === "massage";
 
   const MainIcon = iconMap[service.icon ?? ""] ?? Sparkles;
 
@@ -386,6 +405,24 @@ function ServicePanel({
           >
             Try again
           </button>
+        </div>
+      ) : isMassageService ? (
+        <div className="mt-5 max-w-[640px]">
+          <p className="text-base font-semibold leading-7 text-[#2f2629]">
+            The 6 main types of massage services offered by Ritas beauty parlour are mentioned below.
+          </p>
+          <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+            {subcategories.map((subService) => (
+              <li key={typeof subService === "string" ? subService : subService.id}>
+                {getName(subService)}
+              </li>
+            ))}
+          </ol>
+          {service.processDescription && (
+            <p className="mt-5 whitespace-pre-line text-base leading-[1.8] text-black">
+              {service.processDescription}
+            </p>
+          )}
         </div>
       ) : !isMakeupService ? (
         <>
