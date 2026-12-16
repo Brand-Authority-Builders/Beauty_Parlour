@@ -132,10 +132,13 @@ function NestedSubServices({
 export default function ServiceDetailsSection({
   service,
 }: ServiceDetailsSectionProps) {
-  const items = service.items ?? [];
+  const sourceItems = service.items ?? [];
+  const isMakeupService = service.id === "makeup";
+  const items = isMakeupService ? [] : sourceItems;
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [serviceTree, setServiceTree] = useState<SubService[] | null>(null);
+  const [treeDescription, setTreeDescription] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const requestInProgress = useRef(false);
@@ -143,6 +146,12 @@ export default function ServiceDetailsSection({
 
   const Icon = serviceIcons[service.icon ?? ""] ?? Gem;
   const activeItem = items[activeIndex];
+  const serviceDescription =
+    isMakeupService &&
+    typeof treeDescription === "string" &&
+    treeDescription.trim().length > 0
+      ? treeDescription
+      : service.description;
 
   const loadServiceTree = useCallback(async () => {
     if (
@@ -170,6 +179,9 @@ export default function ServiceDetailsSection({
       }
 
       setServiceTree(result.data.subServices ?? []);
+      if (isMakeupService) {
+        setTreeDescription(result.data.description);
+      }
     } catch (err) {
       console.error("Failed to load service hierarchy:", err);
 
@@ -186,6 +198,7 @@ export default function ServiceDetailsSection({
   useEffect(() => {
     setActiveIndex(0);
     setServiceTree(null);
+    setTreeDescription(null);
 
     requestInProgress.current = false;
     requestedServiceId.current = null;
@@ -193,12 +206,12 @@ export default function ServiceDetailsSection({
 
   // Automatically load the hierarchy for the selected service.
   useEffect(() => {
-    if (items.length > 0) {
+    if (sourceItems.length > 0) {
       void loadServiceTree();
     } else {
       setLoading(false);
     }
-  }, [loadServiceTree, items.length]);
+  }, [loadServiceTree, sourceItems.length]);
 
   function selectItem(index: number) {
     setActiveIndex(index);
@@ -237,18 +250,24 @@ export default function ServiceDetailsSection({
             <span className="h-[4px] w-[4px] rounded-full bg-[#a94c64]" />
           </div>
 
-          <p className="mx-auto mt-6 max-w-[640px] text-base leading-7 text-black">
-            {service.description}
+          <p
+            className={`mx-auto mt-6 max-w-[640px] text-base leading-7 text-black ${
+              isMakeupService ? "whitespace-pre-line" : ""
+            }`}
+          >
+            {serviceDescription}
           </p>
 
-          <p className="mx-auto mt-5 max-w-4xl text-base leading-7 text-black">
-            The {items.length} main types of {service.name.toLowerCase()}{" "}
-            services offered by Rita&apos;s Beauty World are mentioned below.
-          </p>
+          {!isMakeupService && (
+            <p className="mx-auto mt-5 max-w-4xl text-base leading-7 text-black">
+              The {items.length} main types of {service.name.toLowerCase()}{" "}
+              services offered by Rita&apos;s Beauty World are mentioned below.
+            </p>
+          )}
         </header>
 
         {/* Service Content */}
-        <div className="mt-10">
+        {!isMakeupService && <div className="mt-10">
           {items.length > 0 ? (
             <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
               {/* Subcategory Navigation */}
@@ -383,7 +402,7 @@ export default function ServiceDetailsSection({
               Sub-services are not available for this service yet.
             </p>
           )}
-        </div>
+        </div>}
       </div>
     </section>
   );
