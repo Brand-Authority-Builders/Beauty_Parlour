@@ -816,14 +816,22 @@ function HeaderContent() {
   }, [pathname]);
 
   function renderSubServices(service: Service, mobile = false) {
-    // Makeup's detailed content belongs to its main description, not to the
-    // legacy items array returned by /api/services.
-    const items =
-      service.id === "makeup"
-        ? []
-        : Array.isArray(service.items)
-          ? service.items
-          : [];
+    if (service.id === "makeup") {
+      return (
+        <div className={mobile ? "px-4 pb-4" : "pl-2"}>
+          <Link
+            href={getServiceHref(service)}
+            onClick={closeMenus}
+            className="inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
+          >
+            Explore services
+            <ChevronRight size={15} />
+          </Link>
+        </div>
+      );
+    }
+
+    const items = Array.isArray(service.items) ? service.items : [];
 
     return (
       <div className={mobile ? "px-4 pb-4" : "pl-2"}>
