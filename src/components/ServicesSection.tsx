@@ -1147,6 +1147,40 @@ function prepareSkinCategory(category: SubService): SubService {
   };
 }
 
+type HairProcessContent = {
+  title: string;
+  description: string;
+  steps: SubService[];
+};
+
+type HairCategoryWithProcess = SubService & {
+  hairProcess?: HairProcessContent;
+};
+
+function prepareHairCategory(category: SubService): SubService {
+  if (typeof category === "string") return category;
+
+  const children = getNestedItems(category);
+  const process = children.find((child) => {
+    const name = normalizeDisplayName(child);
+    return name === "process" || name.endsWith(" process");
+  });
+
+  if (!process) return category;
+
+  const preparedCategory: HairCategoryWithProcess = {
+    ...category,
+    subServices: children.filter((child) => child !== process),
+    hairProcess: {
+      title: getName(process),
+      description: getDescription(process),
+      steps: getNestedItems(process),
+    },
+  };
+
+  return preparedCategory;
+}
+
 function getServiceFromTree(
   service: Service,
   tree: NonNullable<ServiceTreeResponse["data"]>
@@ -1180,6 +1214,16 @@ function getServiceFromTree(
       title: tree.title,
       description: tree.description,
       subcategories: deduplicateByName(subcategories).map(prepareSkinCategory),
+    };
+  }
+
+  if (service.id === "hair") {
+    return {
+      ...service,
+      name: tree.name,
+      title: tree.title,
+      description: tree.description,
+      subcategories: subcategories.map(prepareHairCategory),
     };
   }
 
@@ -1401,6 +1445,7 @@ function ServicePanel({
   const isMassageService = service.id === "massage";
   const isNailCareService = service.id === "nails";
   const isSkinService = service.id === "skin";
+  const isHairService = service.id === "hair";
 
   const MainIcon = iconMap[service.icon ?? ""] ?? Sparkles;
 
@@ -1563,6 +1608,10 @@ function ServicePanel({
 
             const detailItems = getNestedItems(sub);
             const subDescription = getDescription(sub);
+            const hairProcess =
+              isHairService && typeof sub !== "string"
+                ? (sub as HairCategoryWithProcess).hairProcess
+                : undefined;
 
             // Skin treatments with multiple paragraphs (or their own nested
             // content) remain expandable. Single-paragraph Skin treatments
@@ -1612,6 +1661,32 @@ function ServicePanel({
                       </p>
                     )}
                   </div>
+                )}
+
+                {/* Hair process content stays within its parent service, not a separate card. */}
+                {hairProcess && (
+                  <section className="mt-6">
+                    <h5 className="text-lg font-bold leading-7 text-[#4a1a2c]">
+                      {hairProcess.title}
+                    </h5>
+
+                    {hairProcess.description && (
+                      <div className="mt-2">
+                        <DescriptionParagraphs description={hairProcess.description} />
+                      </div>
+                    )}
+
+                    {hairProcess.steps.length > 0 && (
+                      <ol className="mt-3 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
+                        {hairProcess.steps.map((step, index) => (
+                          <li key={`${getName(step)}-${index}`}>
+                            <span className="font-semibold">{getName(step)}:</span>{" "}
+                            {getDescription(step)}
+                          </li>
+                        ))}
+                      </ol>
+                    )}
+                  </section>
                 )}
 
                 {/* Simple sub-services: show as a normal numbered list. */}
