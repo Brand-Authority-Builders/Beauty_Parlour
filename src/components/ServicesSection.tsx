@@ -1706,21 +1706,29 @@ function ServicePanel({
             // Skin treatments with multiple paragraphs (or their own nested
             // content) remain expandable. Single-paragraph Skin treatments
             // are displayed as ordinary numbered pointers instead.
-            const accordionItems = isSkinService
-              ? detailItems.filter(
-                  (item) =>
-                    hasMultipleDescriptionParagraphs(item) ||
-                    getNestedItems(item).length > 0
-                )
-              : detailItems.filter(hasMeaningfulNestedContent);
+            // Hair sub-services (including Haircut) must show each child
+            // description and its nested Process description together. Do not
+            // put these records inside accordions: that previously hid Process
+            // copy for every item except the first expandable entry.
+            const accordionItems = isHairService
+              ? []
+              : isSkinService
+                ? detailItems.filter(
+                    (item) =>
+                      hasMultipleDescriptionParagraphs(item) ||
+                      getNestedItems(item).length > 0
+                  )
+                : detailItems.filter(hasMeaningfulNestedContent);
 
-            // Name-only items and short, single-paragraph Skin treatments
-            // are displayed as a normal list rather than dropdowns.
-            const pointerItems = detailItems.filter(
-              (item) =>
-                !accordionItems.includes(item) &&
-                getName(item).trim().length > 0
-            );
+            // Hair children are rendered by NestedSubserviceList below so
+            // their descriptions and Process paragraphs remain together.
+            const pointerItems = isHairService
+              ? []
+              : detailItems.filter(
+                  (item) =>
+                    !accordionItems.includes(item) &&
+                    getName(item).trim().length > 0
+                );
 
             return (
               <div key={`${subName}-${subIndex}`} hidden={!isSelectedSub}>
@@ -1764,6 +1772,18 @@ function ServicePanel({
                       </li>
                     ))}
                   </ol>
+                )}
+
+                {/* Hair children are always rendered directly. Each child shows
+                    its own description followed by its Process description as
+                    a second, left-aligned paragraph, without a Process heading. */}
+                {isHairService && detailItems.length > 0 && (
+                  <div className="mt-4">
+                    <NestedSubserviceList
+                      items={detailItems}
+                      isHairService
+                    />
+                  </div>
                 )}
 
                 {/* Simple sub-services: show as a normal numbered list. */}
