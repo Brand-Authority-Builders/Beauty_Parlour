@@ -108,7 +108,7 @@ export default function SalonHighlightsContent({ data }: Props) {
           <div className="mb-20">
             <div className="mb-8 text-center">
               <h2 className="bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]">
-                Meet Our Team
+                Team
               </h2>
 
               <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-black">
@@ -249,7 +249,7 @@ export default function SalonHighlightsContent({ data }: Props) {
           <div>
             <div className="mb-9 text-center">
               <h2 className="bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]">
-                Our Achievements
+                Achievements
               </h2>
 
               <p className="mt-3 text-base leading-7 text-black">

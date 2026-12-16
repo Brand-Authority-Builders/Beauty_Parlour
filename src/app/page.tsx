@@ -9,6 +9,7 @@ import ReviewsSection from "@/components/ReviewsSection";
 import HeroSection from "@/components/HeroSection";
 import AppointmentModal from "@/components/AppointmentModal";
 import WhoWeServeSection from "@/components/WhoWeServeSection";
+import PricingAndPaymentSection from "@/components/PricingAndPaymentSection";
 
 export default function HomePage() {
   return (
@@ -36,6 +37,11 @@ export default function HomePage() {
       >
         <ServicesLoader page="home" />
       </Suspense>
+
+        <Suspense fallback={<div className="min-h-40" />}>
+        <PricingAndPaymentSection />
+      </Suspense>
+
 
       {/* Employees / salon highlights */}
       <Suspense fallback={<div className="min-h-40" />}>
