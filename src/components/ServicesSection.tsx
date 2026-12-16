@@ -170,6 +170,16 @@ function getServiceFromTree(
 ): Service {
   const subcategories = tree.subServices ?? [];
 
+  if (service.id === "makeup") {
+    return {
+      ...service,
+      name: tree.name,
+      title: tree.title,
+      description: tree.description,
+      subcategories: [],
+    };
+  }
+
   if (service.id === "removal") {
     return {
       ...service,
@@ -313,6 +323,7 @@ function ServicePanel({
   const selectedSubName = selectedSubcategory
     ? getName(selectedSubcategory)
     : "";
+  const isMakeupService = service.id === "makeup";
 
   const MainIcon = iconMap[service.icon ?? ""] ?? Sparkles;
 
@@ -350,7 +361,11 @@ function ServicePanel({
 
       {/* Service Description */}
       {getDescription(service) && (
-        <p className="mt-5 max-w-[640px] text-base leading-[1.8] text-black">
+        <p
+          className={`mt-5 max-w-[640px] text-base leading-[1.8] text-black ${
+            isMakeupService ? "whitespace-pre-line" : ""
+          }`}
+        >
           {getDescription(service)}
         </p>
       )}
@@ -372,7 +387,7 @@ function ServicePanel({
             Try again
           </button>
         </div>
-      ) : (
+      ) : !isMakeupService ? (
         <>
           <p className="mt-3 max-w-[640px] text-base font-semibold leading-7 text-[#2f2629]">
             The {subcategories.length} main types of {service.name.toLowerCase()}{" "}
@@ -586,7 +601,7 @@ function ServicePanel({
         </div>
           </div>
         </>
-      )}
+      ) : null}
     </article>
   );
 }
