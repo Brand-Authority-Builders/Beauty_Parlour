@@ -523,10 +523,24 @@ function ServicePanel({
             const subName = getName(sub);
             const isSelectedSub = subName === selectedSubName;
 
+            // const detailItems = getNestedItems(sub);
+            // const accordionItems = isNailCareService
+            //   ? detailItems.filter(hasMeaningfulNestedContent)
+            //   : detailItems;
+
             const detailItems = getNestedItems(sub);
-            const accordionItems = isNailCareService
-              ? detailItems.filter(hasMeaningfulNestedContent)
-              : detailItems;
+
+// Items with descriptions or meaningful nested content
+const accordionItems = detailItems.filter(hasMeaningfulNestedContent);
+
+// Items with names but no descriptions
+const nameOnlyItems = detailItems.filter(
+  (item) =>
+    !hasMeaningfulNestedContent(item) &&
+    getName(item).trim().length > 0
+);
+
+
 
             const subDescription = getDescription(sub);
 
@@ -560,6 +574,25 @@ function ServicePanel({
                     )}
                   </div>
                 )}
+
+                {/* Name-only Subcategories: Display as a Normal Numbered List */}
+{nameOnlyItems.length > 0 && (
+  <div className="mt-4">
+    <p className="text-base font-semibold leading-7 text-[#2f2629]">
+      The {nameOnlyItems.length} main types of{" "}
+      {subName.toLowerCase()} services offered by Ritas Beauty Parlour
+      are mentioned below.
+    </p>
+
+    <ol className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+      {nameOnlyItems.map((item, index) => (
+        <li key={`${getName(item)}-${index}`}>
+          {getName(item)}
+        </li>
+      ))}
+    </ol>
+  </div>
+)}
 
                 {accordionItems.length > 0 && (
                   <>
