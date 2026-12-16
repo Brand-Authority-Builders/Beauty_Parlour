@@ -97,12 +97,24 @@ function appendDescription(description: string, additionalDescription: string): 
   return [description, additionalDescription].filter(Boolean).join("\n\n");
 }
 
-function deduplicateByName(items: SubService[]): SubService[] {
+function normalizeDisplayName(item: SubService): string {
+  return getName(item).trim().replace(/\s+/g, " ").toLocaleLowerCase();
+}
+
+function deduplicateByName(
+  items: SubService[],
+  preserveDistinctRecords: (item: SubService) => boolean = () => false
+): SubService[] {
+  const seenIds = new Set<string>();
   const seenNames = new Set<string>();
 
   return items.filter((item) => {
-    const name = getName(item).trim().toLocaleLowerCase();
+    const id = typeof item === "string" ? undefined : item.id;
+    const name = normalizeDisplayName(item);
 
+    if (id && seenIds.has(id)) return false;
+    if (id) seenIds.add(id);
+    if (preserveDistinctRecords(item)) return true;
     if (seenNames.has(name)) return false;
     seenNames.add(name);
     return true;
@@ -127,6 +139,31 @@ function prepareRemovalCategory(category: SubService): SubService {
   };
 }
 
+function isSkinProcessRecord(item: SubService): boolean {
+  const name = normalizeDisplayName(item);
+  return name === "process" || name.endsWith(" process");
+}
+
+function prepareSkinCategory(category: SubService): SubService {
+  if (typeof category === "string") return category;
+
+  const children = getNestedItems(category);
+  const process = children.find(isSkinProcessRecord);
+  const processDescription = process ? getDescription(process) : "";
+  const isFacial = normalizeDisplayName(category) === "facial";
+
+  return {
+    ...category,
+    description: appendDescription(getDescription(category), processDescription),
+    subServices: deduplicateByName(
+      children.filter((child) => !isSkinProcessRecord(child)),
+      // These are explicitly retained when the API supplies distinct records.
+      (child) =>
+        isFacial && normalizeDisplayName(child) === "anti-aging facial"
+    ),
+  };
+}
+
 function getServiceFromTree(
   service: Service,
   tree: NonNullable<ServiceTreeResponse["data"]>
@@ -140,6 +177,16 @@ function getServiceFromTree(
       title: tree.title,
       description: tree.description,
       subcategories: subcategories.map(prepareRemovalCategory),
+    };
+  }
+
+  if (service.id === "skin") {
+    return {
+      ...service,
+      name: tree.name,
+      title: tree.title,
+      description: tree.description,
+      subcategories: deduplicateByName(subcategories).map(prepareSkinCategory),
     };
   }
 
