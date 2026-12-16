@@ -82,10 +82,10 @@ export default function SalonHighlightsContent({ data }: Props) {
   };
 
   return (
-    <section className="bg-white px-4 pt-0 pb-10 text-black sm:px-6 sm:pt-0 sm:pb-16 lg:px-12 lg:pt-0 lg:pb-20">
+    <section className="bg-white px-4 pb-10 pt-12 text-black sm:px-6 sm:pb-16 sm:pt-16 lg:px-12 lg:pb-20">
       <div className="mx-auto max-w-7xl">
         {/* Main Heading */}
-        <div className="mx-auto mb-16 max-w-5xl pt-4 text-center sm:mb-20 sm:pt-6">
+        <div className="mx-auto mb-16 max-w-5xl text-center sm:mb-20">
           <h2 className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]">
   {data.headingFirstLine} {data.headingSecondLine}
 </h2>

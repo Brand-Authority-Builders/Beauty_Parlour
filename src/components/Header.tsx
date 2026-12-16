@@ -748,7 +748,7 @@ function HeaderContent() {
     allServices[0];
 
   useEffect(() => {
-    if (!servicesOpen && !(mobileMenuOpen && mobileServicesOpen)) return;
+    if (!servicesOpen && !mobileServicesOpen) return;
 
     const controller = new AbortController();
 

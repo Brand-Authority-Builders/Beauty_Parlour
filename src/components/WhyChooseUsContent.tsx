@@ -72,11 +72,11 @@ export default function WhyChooseUsContent({ data }: Props) {
     <section
       id="why-choose-us"
       aria-labelledby="why-choose-us-heading"
-      className="overflow-hidden bg-white px-4 pt-0 pb-10 text-black sm:px-6 sm:pt-0 sm:pb-16 lg:px-12 lg:pt-0 lg:pb-20"
+      className="overflow-hidden bg-white px-4 pb-10 pt-12 text-black sm:px-6 sm:pb-16 sm:pt-16 lg:px-12 lg:pb-20"
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
-<header className="mx-auto max-w-4xl pt-4 text-center sm:pt-6">
+<header className="mx-auto max-w-4xl text-center">
   <h2
     id="why-choose-us-heading"
     className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"

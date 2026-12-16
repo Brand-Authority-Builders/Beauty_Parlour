@@ -168,12 +168,12 @@ export default function ReviewsContent({ data }: Props) {
     <section
       id="reviews"
       aria-labelledby="reviews-heading"
-      className="scroll-mt-24 bg-white px-4 pt-0 pb-0 text-black sm:px-6 sm:pt-0 sm:pb-0 lg:px-12 lg:pt-0 lg:pb-0"
+      className="scroll-mt-24 bg-white px-4 pb-0 pt-12 text-black sm:px-6 sm:pb-0 sm:pt-16 lg:px-12 lg:pb-0"
     >
       <div className="mx-auto max-w-[1370px]">
 
         {/* Section Heading */}
-        <header className="pt-4 text-center sm:pt-6">
+        <header className="text-center">
 <h2
   id="reviews-heading"
   className="bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"

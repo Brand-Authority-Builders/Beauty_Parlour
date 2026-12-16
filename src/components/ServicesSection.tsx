@@ -693,7 +693,7 @@ export default function ServicesSection({
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="bg-[#fffafa] px-4 py-8 font-sans sm:px-7 sm:py-10 lg:px-10 lg:py-12"
+      className="bg-[#fffafa] px-4 pb-8 pt-12 font-sans sm:px-7 sm:pb-10 sm:pt-16 lg:px-10 lg:pb-12"
     >
       <div className="mx-auto max-w-[1280px]">
 

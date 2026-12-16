@@ -79,7 +79,7 @@ export default function WhoWeServeSection() {
     <section
       id="who-we-serve"
       aria-labelledby="who-we-serve-heading"
-      className="bg-white px-4 py-0 sm:px-6"
+      className="bg-white px-4 pb-0 pt-12 sm:px-6 sm:pt-16"
     >
       <div className="mx-auto max-w-[1200px]">
 
@@ -166,10 +166,7 @@ export default function WhoWeServeSection() {
             </div>
           </div>
 
-          <p className="mt-3 text-sm leading-[1.6] text-black">
-            The above localities represent the areas served by
-            Ritas Beauty World in and around Raipur.
-          </p>
+          
         </div>
 
         {/* Customers from outside Raipur */}
@@ -192,7 +189,7 @@ export default function WhoWeServeSection() {
             className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#8f3d59] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#713047]"
           >
             View Our Google Business Profile
-            <span aria-hidden="true">↗</span>
+            
           </a>
         </div>
 

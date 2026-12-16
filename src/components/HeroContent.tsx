@@ -196,9 +196,7 @@ export default function HeroContent({ data }: Props) {
                     </table>
                   </div>
 
-                  <p className="border-t border-stone-100 bg-[#fff8f6] px-4 py-2 text-base text-stone-500">
-                    Scroll horizontally to view the complete table on smaller screens.
-                  </p>
+                  
 
                 </div>
               )}
