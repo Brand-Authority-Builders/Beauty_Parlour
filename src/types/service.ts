@@ -1,14 +1,16 @@
-export type SubService =
-  | string
-  | {
-      id?: string;
-      name?: string;
-      title?: string;
-      description?: string;
-      items?: Array<string | SubService>;
-      subservices?: Array<string | SubService>;
-      subServices?: Array<string | SubService>;
-    };
+export type ServiceSubService = {
+  id?: string;
+  service_id?: string;
+  parent_id?: string | null;
+  name?: string;
+  title?: string;
+  description?: string;
+  items?: SubService[];
+  subservices?: SubService[];
+  subServices?: SubService[];
+};
+
+export type SubService = string | ServiceSubService;
 
 export type Service = {
   id: string;
@@ -19,8 +21,8 @@ export type Service = {
   icon?: string;
   image?: string;
   alt?: string;
-  items?: Array<string | SubService>;
-  subcategories?: Array<string | SubService>;
-  subservices?: Array<string | SubService>;
-  subServices?: Array<string | SubService>;
+  items?: SubService[];
+  subcategories?: SubService[];
+  subservices?: SubService[];
+  subServices?: SubService[];
 };

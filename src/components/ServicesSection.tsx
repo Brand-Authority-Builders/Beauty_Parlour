@@ -17,7 +17,7 @@ import {
   Brush,
   CircleDot,
 } from "lucide-react";
-import type { Service, SubService } from "@/types/service";
+import type { Service, ServiceSubService, SubService } from "@/types/service";
 
 type ServicesSectionProps = {
   services?: Service[];
@@ -53,15 +53,95 @@ function getNestedItems(item: SubService): SubService[] {
   return item.subServices ?? item.subservices ?? item.items ?? [];
 }
 
+function isServiceSubService(item: SubService): item is ServiceSubService {
+  return typeof item !== "string";
+}
+
+/**
+ * The tree endpoint returns records with their original DynamoDB parent_id.
+ * Rebuild the tree from those IDs here so the homepage and its server-rendered
+ * HTML always use the immediate parent relationship, rather than an item's
+ * position in a response array.
+ */
+function buildHierarchy(items: SubService[], serviceId: string): SubService[] {
+  const records = new Map<string, ServiceSubService>();
+
+  const collect = (nodes: SubService[]) => {
+    nodes.forEach((node) => {
+      if (!isServiceSubService(node)) return;
+
+      if (node.id) records.set(node.id, node);
+      collect(getNestedItems(node));
+    });
+  };
+
+  collect(items);
+
+  // Preserve compatibility with legacy string-only content, which has no IDs
+  // from which a parent-child relationship can be constructed.
+  if (records.size === 0) return items;
+
+  const serviceRecords = [...records.values()].filter(
+    (record) => record.service_id === serviceId
+  );
+
+  const childrenOf = (parentId: string | null, ancestors: Set<string>): SubService[] =>
+    serviceRecords
+      .filter((record) => record.parent_id === parentId)
+      .map((record) => {
+        if (!record.id || ancestors.has(record.id)) {
+          return { ...record, subServices: [] };
+        }
+
+        const nextAncestors = new Set(ancestors);
+        nextAncestors.add(record.id);
+        return {
+          ...record,
+          subServices: childrenOf(record.id, nextAncestors),
+        };
+      });
+
+  return childrenOf(null, new Set());
+}
+
 function getSubcategories(service?: Service): SubService[] {
   if (!service) return [];
 
-  return (
+  const items =
     service.subcategories ??
     service.subServices ??
     service.subservices ??
     service.items ??
-    []
+    [];
+
+  return buildHierarchy(items, service.id);
+}
+
+function NestedSubserviceList({ items }: { items: SubService[] }) {
+  if (items.length === 0) return null;
+
+  return (
+    <ul className="mt-3 space-y-2">
+      {items.map((item, index) => {
+        const nestedItems = getNestedItems(item);
+
+        return (
+          <li
+            key={`${getName(item)}-${index}`}
+            className="text-base leading-7 text-[#66585d]"
+          >
+            <span className="flex items-start gap-2">
+              <CircleDot
+                size={16}
+                className="mt-1 shrink-0 text-[#b34a68]"
+              />
+              <span>{getName(item)}</span>
+            </span>
+            <NestedSubserviceList items={nestedItems} />
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -235,8 +315,7 @@ function ServicePanel({
             const isSelectedSub = subName === selectedSubName;
 
             const detailItems = getNestedItems(sub);
-            const accordionItems =
-              detailItems.length > 0 ? detailItems : subcategories;
+            const accordionItems = detailItems;
 
             const subDescription =
               getDescription(sub) ||
@@ -265,19 +344,15 @@ function ServicePanel({
                   {subDescription}
                 </p>
 
-                <p className="mt-4 text-base font-semibold leading-7 text-[#2f2629]">
-                  The {accordionItems.length} {subName.toLowerCase()} services
-                  offered by Rita's Beauty World are mentioned below.
-                </p>
-
-                {/* Treatment Accordion */}
-                <div className="mt-5">
-                  {accordionItems.length === 0 && (
-                    <p className="rounded-lg border border-[#f1e6e9] p-4 text-base leading-7 text-[#77686c]">
-                      Detailed treatment information is not available yet.
+                {accordionItems.length > 0 && (
+                  <>
+                    <p className="mt-4 text-base font-semibold leading-7 text-[#2f2629]">
+                      The {accordionItems.length} {subName.toLowerCase()} services
+                      offered by Rita's Beauty World are mentioned below.
                     </p>
-                  )}
 
+                    {/* Treatment Accordion */}
+                    <div className="mt-5">
                   {accordionItems.map((item, index) => {
                     const name = getName(item);
                     const key = `${subName}-${name}-${index}`;
@@ -349,24 +424,8 @@ function ServicePanel({
                             {itemDescription}
                           </p>
 
-                          {nestedItems.length > 0 && (
-                            <ul
-                              hidden={!isReadMore}
-                              className="mt-3 space-y-2"
-                            >
-                              {nestedItems.map((nested, nestedIndex) => (
-                                <li
-                                  key={`${getName(nested)}-${nestedIndex}`}
-                                  className="flex items-start gap-2 text-base leading-7 text-[#66585d]"
-                                >
-                                  <CircleDot
-                                    size={16}
-                                    className="mt-1 shrink-0 text-[#b34a68]"
-                                  />
-                                  <span>{getName(nested)}</span>
-                                </li>
-                              ))}
-                            </ul>
+                          {nestedItems.length > 0 && isReadMore && (
+                            <NestedSubserviceList items={nestedItems} />
                           )}
 
                           {canReadMore && (
@@ -391,7 +450,9 @@ function ServicePanel({
                       </section>
                     );
                   })}
-                </div>
+                    </div>
+                  </>
+                )}
               </div>
             );
           })}
