@@ -92,7 +92,7 @@ export default function WhoWeServeSection() {
             Who does Rita’s Beauty World serve?
           </h2>
 
-          <p className="mx-auto mt-4 max-w-3xl text-base leading-[1.6] text-[#71656a]">
+          <p className="mx-auto mt-4 max-w-3xl text-base leading-[1.6] text-black">
             Ritas Beauty World mainly serves women and girls in Raipur.
             Their customers include:
           </p>
@@ -104,7 +104,7 @@ export default function WhoWeServeSection() {
             {customerGroups.map((group) => (
               <li
                 key={group}
-                className="flex items-start gap-3 text-base leading-[1.6] text-[#49343d]"
+                className="flex items-start gap-3 text-base leading-[1.6] text-black"
               >
                 <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#a94c64]" />
                 {group}
@@ -120,7 +120,7 @@ export default function WhoWeServeSection() {
               What areas does Rita’s Beauty World serve?
             </h3>
 
-            <p className="mt-4 text-base leading-[1.6] text-[#71656a]">
+            <p className="mt-4 text-base leading-[1.6] text-black">
               Ritas Beauty World mainly serves all the areas of Raipur.
               Their customers mainly come from the below-mentioned
               localities and areas of Raipur.
@@ -152,11 +152,11 @@ export default function WhoWeServeSection() {
                           : "bg-[#fffafa]"
                       }
                     >
-                      <td className="border-b border-[#f0e8eb] px-5 py-4 align-top text-base font-semibold leading-[1.6] text-[#503642]">
+                      <td className="border-b border-[#f0e8eb] px-5 py-4 align-top text-base font-semibold leading-[1.6] text-black">
                         {area.locality}
                       </td>
 
-                      <td className="border-b border-[#f0e8eb] px-5 py-4 text-base leading-[1.6] text-[#71656a]">
+                      <td className="border-b border-[#f0e8eb] px-5 py-4 text-base leading-[1.6] text-black">
                         {area.mainAreas.join(", ")}
                       </td>
                     </tr>
@@ -166,7 +166,7 @@ export default function WhoWeServeSection() {
             </div>
           </div>
 
-          <p className="mt-3 text-sm leading-[1.6] text-[#92848a]">
+          <p className="mt-3 text-sm leading-[1.6] text-black">
             The above localities represent the areas served by
             Ritas Beauty World in and around Raipur.
           </p>
@@ -178,7 +178,7 @@ export default function WhoWeServeSection() {
             Do customers come to Rita’s Beauty World from outside Raipur?
           </h4>
 
-          <p className="mx-auto mt-4 max-w-4xl text-base leading-[1.6] text-[#71656a]">
+          <p className="mx-auto mt-4 max-w-4xl text-base leading-[1.6] text-black">
             Yes, customers also visit Ritas Beauty World from nearby
             towns and surrounding areas outside Raipur. Customers
             planning a visit can contact the salon to confirm
