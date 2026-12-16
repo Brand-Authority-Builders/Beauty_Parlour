@@ -1148,8 +1148,6 @@ function prepareSkinCategory(category: SubService): SubService {
 }
 
 type HairProcessContent = {
-  title: string;
-  description: string;
   steps: SubService[];
 };
 
@@ -1170,10 +1168,14 @@ function prepareHairCategory(category: SubService): SubService {
 
   const preparedCategory: HairCategoryWithProcess = {
     ...category,
+    // A process record is continuation text for its parent service, not a
+    // separate sub-service/card or heading.
+    description: appendDescription(
+      getDescription(category),
+      getDescription(process)
+    ),
     subServices: children.filter((child) => child !== process),
     hairProcess: {
-      title: getName(process),
-      description: getDescription(process),
       steps: getNestedItems(process),
     },
   };
@@ -1653,7 +1655,7 @@ function ServicePanel({
                 {/* Subcategory Description */}
                 {subDescription && (
                   <div className="mt-5">
-                    {isNailCareService || isSkinService ? (
+                    {isNailCareService || isSkinService || isHairService ? (
                       <DescriptionParagraphs description={subDescription} />
                     ) : (
                       <p className="text-base leading-[1.8] text-black">
@@ -1663,30 +1665,17 @@ function ServicePanel({
                   </div>
                 )}
 
-                {/* Hair process content stays within its parent service, not a separate card. */}
-                {hairProcess && (
-                  <section className="mt-6">
-                    <h5 className="text-lg font-bold leading-7 text-[#4a1a2c]">
-                      {hairProcess.title}
-                    </h5>
-
-                    {hairProcess.description && (
-                      <div className="mt-2">
-                        <DescriptionParagraphs description={hairProcess.description} />
-                      </div>
-                    )}
-
-                    {hairProcess.steps.length > 0 && (
-                      <ol className="mt-3 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
-                        {hairProcess.steps.map((step, index) => (
-                          <li key={`${getName(step)}-${index}`}>
-                            <span className="font-semibold">{getName(step)}:</span>{" "}
-                            {getDescription(step)}
-                          </li>
-                        ))}
-                      </ol>
-                    )}
-                  </section>
+                {/* Nested Hair process steps continue beneath the parent description.
+                    The process record itself is not given a heading or card. */}
+                {hairProcess && hairProcess.steps.length > 0 && (
+                  <ol className="mt-4 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
+                    {hairProcess.steps.map((step, index) => (
+                      <li key={`${getName(step)}-${index}`}>
+                        <span className="font-semibold">{getName(step)}:</span>{" "}
+                        {getDescription(step)}
+                      </li>
+                    ))}
+                  </ol>
                 )}
 
                 {/* Simple sub-services: show as a normal numbered list. */}
