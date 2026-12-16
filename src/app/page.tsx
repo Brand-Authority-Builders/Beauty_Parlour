@@ -8,6 +8,7 @@ import SalonHighlightsSection from "@/components/SalonHighlightsSection";
 import ReviewsSection from "@/components/ReviewsSection";
 import HeroSection from "@/components/HeroSection";
 import AppointmentModal from "@/components/AppointmentModal";
+import WhoWeServeSection from "@/components/WhoWeServeSection";
 
 export default function HomePage() {
   return (
@@ -45,6 +46,12 @@ export default function HomePage() {
       <Suspense fallback={<div className="min-h-40" />}>
         <WhyChooseUsSection page="home" />
       </Suspense>
+
+      <Suspense fallback={<div className="min-h-40" />}>
+        <WhoWeServeSection />
+      </Suspense>
+
+      
 
       {/* Frequently asked questions */}
       <Suspense fallback={<div className="min-h-40" />}>
