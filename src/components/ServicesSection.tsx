@@ -1259,13 +1259,34 @@ function getServiceFromTree(
   };
 }
 
-function NestedSubserviceList({ items }: { items: SubService[] }) {
+function NestedSubserviceList({
+  items,
+  isHairService = false,
+}: {
+  items: SubService[];
+  isHairService?: boolean;
+}) {
   if (items.length === 0) return null;
 
   return (
-    <ul className="mt-3 space-y-2">
+    <ul className="mt-3 space-y-3">
       {items.map((item, index) => {
-        const nestedItems = getNestedItems(item);
+        const rawNestedItems = getNestedItems(item);
+        const processRecord = isHairService
+          ? rawNestedItems.find((nestedItem) => {
+              const name = normalizeDisplayName(nestedItem);
+              return name === "process" || name.endsWith(" process");
+            })
+          : undefined;
+        const nestedItems = isHairService
+          ? rawNestedItems.filter((nestedItem) => nestedItem !== processRecord)
+          : rawNestedItems;
+        const itemDescription = isHairService
+          ? appendDescription(
+              getDescription(item),
+              processRecord ? getDescription(processRecord) : ""
+            )
+          : getDescription(item);
 
         return (
           <li
@@ -1277,9 +1298,23 @@ function NestedSubserviceList({ items }: { items: SubService[] }) {
                 size={16}
                 className="mt-1 shrink-0 text-[#b34a68]"
               />
-              <span>{getName(item)}</span>
+              <span className="font-medium">{getName(item)}</span>
             </span>
-            <NestedSubserviceList items={nestedItems} />
+
+            {itemDescription && (
+              <div className="ml-6 mt-2 text-black">
+                {isHairService ? (
+                  <DescriptionParagraphs description={itemDescription} />
+                ) : (
+                  <p>{itemDescription}</p>
+                )}
+              </div>
+            )}
+
+            <NestedSubserviceList
+              items={nestedItems}
+              isHairService={isHairService}
+            />
           </li>
         );
       })}
@@ -1799,7 +1834,7 @@ function ServicePanel({
                           ))}
 
                           {nestedItems.length > 0 && isReadMore && (
-                            <NestedSubserviceList items={nestedItems} />
+                            <NestedSubserviceList items={nestedItems} isHairService={isHairService} />
                           )}
 
                           {canReadMore && (
