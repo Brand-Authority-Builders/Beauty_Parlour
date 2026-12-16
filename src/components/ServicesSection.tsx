@@ -1312,7 +1312,7 @@ function NestedSubserviceList({
                 size={16}
                 className="mt-1 shrink-0 text-[#b34a68]"
               />
-              <span className="font-medium">{getName(item)}</span>
+              <span className="font-bold text-black">{getName(item)}</span>
             </span>
 
             {itemDescription && (
