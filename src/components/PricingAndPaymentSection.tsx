@@ -12,17 +12,17 @@ export default function PricingAndPaymentSection() {
     <section
       id="pricing-and-payment"
       aria-label="Pricing and payment information"
-      className="bg-white px-4 py-14 sm:px-7 sm:py-16 lg:px-10 lg:py-20"
+      className="bg-white px-4 py-0 sm:px-6"
     >
       <div className="mx-auto max-w-[1200px]">
 
         {/* Pricing */}
-        <div className="mb-12 text-center">
-          <h2 className="text-xl font-bold leading-snug text-[#4d1130] sm:text-2xl">
-            What Are Ritas Beauty World’s Prices?
-          </h2>
+        <div className="mb-8 text-center">
+          <h3 className="bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[22px] font-bold leading-[1.3] tracking-tight text-transparent sm:text-2xl">
+            What are Rita’s Beauty World’s prices?
+          </h3>
 
-          <p className="mx-auto mt-4 max-w-4xl text-sm leading-7 text-[#71656a] sm:text-base">
+          <p className="mx-auto mt-4 max-w-4xl text-base leading-[1.6] text-[#71656a]">
             Ritas Beauty World’s prices are not fixed; they differ for
             each service depending on the products, processes, and
             techniques used to provide that service.
@@ -31,21 +31,21 @@ export default function PricingAndPaymentSection() {
 
         {/* Payment methods */}
         <div className="text-center">
-          <h2 className="text-xl font-bold leading-snug text-[#4d1130] sm:text-2xl">
-            What Payment Methods Does Ritas Beauty World Accept?
-          </h2>
+          <h4 className="bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-xl font-bold leading-[1.4] tracking-tight text-transparent">
+            What payment methods does Rita’s Beauty World accept?
+          </h4>
 
-          <p className="mx-auto mt-4 max-w-4xl text-sm leading-7 text-[#71656a] sm:text-base">
+          <p className="mx-auto mt-4 max-w-4xl text-base leading-[1.6] text-[#71656a]">
             Ritas Beauty World accepts the following payment methods:
           </p>
 
-          <ul className="mx-auto mt-5 flex max-w-2xl flex-col items-center gap-3">
+          <ul className="mx-auto mt-4 flex max-w-2xl flex-col items-center gap-2">
             {paymentMethods.map((method) => (
               <li
                 key={method}
-                className="flex items-start gap-3 text-left text-sm leading-7 text-[#49343d] sm:text-base"
+                className="flex items-start gap-3 text-left text-base leading-[1.6] text-[#49343d]"
               >
-                <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-[#a94c64]" />
+                <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#a94c64]" />
                 {method}
               </li>
             ))}
