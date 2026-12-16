@@ -1268,9 +1268,20 @@ function NestedSubserviceList({
 }) {
   if (items.length === 0) return null;
 
+  // A Process record is continuation copy for the item immediately above it.
+  // Never render it as a separate bullet, label, or indented child.
+  const visibleItems = isHairService
+    ? items.filter((item) => {
+        const name = normalizeDisplayName(item);
+        return name !== "process" && !name.endsWith(" process");
+      })
+    : items;
+
+  if (visibleItems.length === 0) return null;
+
   return (
-    <ul className="mt-3 space-y-3">
-      {items.map((item, index) => {
+    <ul className="mt-3 space-y-4">
+      {visibleItems.map((item, index) => {
         const rawNestedItems = getNestedItems(item);
         const processRecord = isHairService
           ? rawNestedItems.find((nestedItem) => {
@@ -1287,6 +1298,9 @@ function NestedSubserviceList({
               processRecord ? getDescription(processRecord) : ""
             )
           : getDescription(item);
+        const processSteps = processRecord
+          ? getNestedItems(processRecord)
+          : [];
 
         return (
           <li
@@ -1302,13 +1316,30 @@ function NestedSubserviceList({
             </span>
 
             {itemDescription && (
-              <div className="ml-6 mt-2 text-black">
+              <div className="mt-2 text-black">
                 {isHairService ? (
                   <DescriptionParagraphs description={itemDescription} />
                 ) : (
                   <p>{itemDescription}</p>
                 )}
               </div>
+            )}
+
+            {isHairService && processSteps.length > 0 && (
+              <ol className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+                {processSteps.map((step, stepIndex) => (
+                  <li key={`${getName(step)}-${stepIndex}`}>
+                    {getName(step) && getName(step) !== "Treatment" ? (
+                      <>
+                        <span className="font-semibold">{getName(step)}:</span>{" "}
+                        {getDescription(step)}
+                      </>
+                    ) : (
+                      getDescription(step)
+                    )}
+                  </li>
+                ))}
+              </ol>
             )}
 
             <NestedSubserviceList
