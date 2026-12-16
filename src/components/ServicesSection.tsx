@@ -86,6 +86,33 @@ function getNestedItems(item: SubService): SubService[] {
   return item.subServices ?? item.subservices ?? item.items ?? [];
 }
 
+function DescriptionParagraphs({ description }: { description: string }) {
+  const paragraphs = description
+    .split(/\r?\n\s*\r?\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
+  return (
+    <>
+      {paragraphs.map((paragraph, index) => (
+        <p
+          key={`${paragraph.slice(0, 40)}-${index}`}
+          className={`text-base leading-[1.8] text-black ${
+            index === 0 ? "" : "mt-4"
+          }`}
+        >
+          {paragraph}
+        </p>
+      ))}
+    </>
+  );
+}
+
+function hasMeaningfulNestedContent(item: SubService): boolean {
+  if (getDescription(item)) return true;
+  return getNestedItems(item).some(hasMeaningfulNestedContent);
+}
+
 function getSubcategories(service?: Service): SubService[] {
   if (!service) return [];
 
@@ -343,6 +370,7 @@ function ServicePanel({
     : "";
   const isMakeupService = service.id === "makeup";
   const isMassageService = service.id === "massage";
+  const isNailCareService = service.id === "nails";
 
   const MainIcon = iconMap[service.icon ?? ""] ?? Sparkles;
 
@@ -496,7 +524,9 @@ function ServicePanel({
             const isSelectedSub = subName === selectedSubName;
 
             const detailItems = getNestedItems(sub);
-            const accordionItems = detailItems;
+            const accordionItems = isNailCareService
+              ? detailItems.filter(hasMeaningfulNestedContent)
+              : detailItems;
 
             const subDescription = getDescription(sub);
 
@@ -520,9 +550,15 @@ function ServicePanel({
 
                 {/* Subcategory Description */}
                 {subDescription && (
-                  <p className="mt-5 text-base leading-[1.8] text-black">
-                    {subDescription}
-                  </p>
+                  <div className="mt-5">
+                    {isNailCareService ? (
+                      <DescriptionParagraphs description={subDescription} />
+                    ) : (
+                      <p className="text-base leading-[1.8] text-black">
+                        {subDescription}
+                      </p>
+                    )}
+                  </div>
                 )}
 
                 {accordionItems.length > 0 && (
@@ -593,7 +629,9 @@ function ServicePanel({
                         </button>
 
                         <div hidden={!isExpanded} className="px-4 pb-4 sm:px-5">
-                          {itemDescription && (
+                          {itemDescription && (isNailCareService ? (
+                            <DescriptionParagraphs description={itemDescription} />
+                          ) : (
                             <p
                               className={`text-base leading-7 text-black ${
                                 shouldTruncate ? "line-clamp-3" : ""
@@ -601,7 +639,7 @@ function ServicePanel({
                             >
                               {itemDescription}
                             </p>
-                          )}
+                          ))}
 
                           {nestedItems.length > 0 && isReadMore && (
                             <NestedSubserviceList items={nestedItems} />
