@@ -111,9 +111,7 @@ export default function SalonHighlightsContent({ data }: Props) {
                 Team
               </h2>
 
-              <p className="mx-auto mt-3 max-w-2xl text-base leading-7 text-black">
-                Experienced professionals dedicated to your beauty and care.
-              </p>
+              
             </div>
 
             {/* Slider Arrows */}
@@ -238,9 +236,7 @@ export default function SalonHighlightsContent({ data }: Props) {
               </div>
             </div>
 
-            <p className="mt-2 text-center text-base text-black">
-              Scroll horizontally or use the arrows to explore our team.
-            </p>
+            
           </div>
         )}
 
@@ -252,9 +248,7 @@ export default function SalonHighlightsContent({ data }: Props) {
                 Achievements
               </h2>
 
-              <p className="mt-3 text-base leading-7 text-black">
-                The trust and experience behind every visit.
-              </p>
+              
             </div>
 
             <div className="mx-auto grid max-w-[920px] grid-cols-1 items-start gap-2 sm:grid-cols-2 lg:grid-cols-4">

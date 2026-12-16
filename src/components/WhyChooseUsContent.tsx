@@ -76,18 +76,26 @@ export default function WhyChooseUsContent({ data }: Props) {
     >
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
-        <header className="mx-auto max-w-4xl pt-4 text-center sm:pt-6">
-          <h2
-  id="why-choose-us-heading"
-  className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"
->
-  {data.heading}
-</h2>
+<header className="mx-auto max-w-4xl pt-4 text-center sm:pt-6">
+  <h2
+    id="why-choose-us-heading"
+    className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"
+  >
+    {data.heading}
+  </h2>
 
-          <p className="mx-auto mt-4 max-w-[780px] text-base leading-7 text-black">
-            {data.description}
-          </p>
-        </header>
+  <p className="mx-auto mt-4 max-w-[780px] text-base leading-7 text-black">
+    Customers get beauty services from Ritas Beauty World in Raipur for 5
+    main reasons: skilled &amp; experienced beauty professionals, maintains
+    hygiene &amp; sanitation, high-quality products, provides a range of
+    beauty services, and high customer reviews &amp; ratings.
+  </p>
+
+  <p className="mx-auto mt-2 max-w-[780px] text-base leading-7 text-black">
+    The 13 other reasons why customers get beauty services or treatments
+    from Ritas Beauty World are mentioned below.
+  </p>
+</header>
 
         {/* Two-column Content */}
         <div className="mt-8 grid items-start gap-6 lg:grid-cols-2 lg:gap-6">
