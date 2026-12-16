@@ -44,8 +44,15 @@ function getName(item: SubService): string {
 }
 
 function getDescription(item: SubService): string {
-  if (typeof item === "string") return "";
-  return item.description || "";
+  if (
+    typeof item === "string" ||
+    typeof item.description !== "string" ||
+    item.description.trim().length === 0
+  ) {
+    return "";
+  }
+
+  return item.description;
 }
 
 function getNestedItems(item: SubService): SubService[] {
@@ -317,9 +324,7 @@ function ServicePanel({
             const detailItems = getNestedItems(sub);
             const accordionItems = detailItems;
 
-            const subDescription =
-              getDescription(sub) ||
-              `${subName} is one of the popular ${service.name.toLowerCase()} services offered by Rita's Beauty World. Select a treatment below to learn more about the available options.`;
+            const subDescription = getDescription(sub);
 
             return (
               <div key={`${subName}-${subIndex}`} hidden={!isSelectedSub}>
@@ -340,9 +345,11 @@ function ServicePanel({
                 <span className="mt-2 block h-[2px] w-[170px] max-w-full bg-[#d98fa3]" />
 
                 {/* Subcategory Description */}
-                <p className="mt-5 text-base leading-[1.8] text-black">
-                  {subDescription}
-                </p>
+                {subDescription && (
+                  <p className="mt-5 text-base leading-[1.8] text-black">
+                    {subDescription}
+                  </p>
+                )}
 
                 {accordionItems.length > 0 && (
                   <>
@@ -360,11 +367,7 @@ function ServicePanel({
                     const isReadMore = readMoreKey === key;
                     const nestedItems = getNestedItems(item);
 
-                    const itemDescription =
-                      getDescription(item) ||
-                      (nestedItems.length > 0
-                        ? `Explore ${name.toLowerCase()} as part of our ${service.name.toLowerCase()} treatments.`
-                        : `${name} is one of the treatments available in our ${service.name.toLowerCase()} category. Contact Rita's Beauty World for details about the treatment and its suitability for your needs.`);
+                    const itemDescription = getDescription(item);
 
                     const canReadMore =
                       index === 0 &&
@@ -416,13 +419,15 @@ function ServicePanel({
                         </button>
 
                         <div hidden={!isExpanded} className="px-4 pb-4 sm:px-5">
-                          <p
-                            className={`text-base leading-7 text-black ${
-                              shouldTruncate ? "line-clamp-3" : ""
-                            }`}
-                          >
-                            {itemDescription}
-                          </p>
+                          {itemDescription && (
+                            <p
+                              className={`text-base leading-7 text-black ${
+                                shouldTruncate ? "line-clamp-3" : ""
+                              }`}
+                            >
+                              {itemDescription}
+                            </p>
+                          )}
 
                           {nestedItems.length > 0 && isReadMore && (
                             <NestedSubserviceList items={nestedItems} />

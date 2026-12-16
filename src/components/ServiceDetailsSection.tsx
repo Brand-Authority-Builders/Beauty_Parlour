@@ -26,7 +26,7 @@ type Service = {
 type SubService = {
   id: string;
   name: string;
-  description: string;
+  description?: string;
   subServices: SubService[];
 };
 
@@ -68,6 +68,15 @@ const cardTitleClasses =
 const bodyTextClasses =
   "text-base leading-7 text-black";
 
+function hasDescription(
+  subService: Pick<SubService, "description">
+): subService is Pick<SubService, "description"> & { description: string } {
+  return (
+    typeof subService.description === "string" &&
+    subService.description.trim().length > 0
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Nested sub-services                                                 */
 /* ------------------------------------------------------------------ */
@@ -95,7 +104,7 @@ function NestedSubServices({
           <div className="min-w-0 flex-1">
             <h4 className={cardTitleClasses}>{item.name}</h4>
 
-            {item.description && (
+            {hasDescription(item) && (
               <p
                 className={`mt-3 whitespace-pre-line break-words ${bodyTextClasses}`}
               >
@@ -321,7 +330,7 @@ export default function ServiceDetailsSection({
                   <>
                     {activeSubService ? (
                       <>
-                        {activeSubService.description && (
+                        {hasDescription(activeSubService) && (
                           <p
                             className={`mt-5 whitespace-pre-line break-words ${bodyTextClasses}`}
                           >
