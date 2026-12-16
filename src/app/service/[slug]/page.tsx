@@ -1,5 +1,7 @@
 
 import { Suspense } from "react";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { notFound } from "next/navigation";
 
 import HeroSection from "@/components/HeroSection";
@@ -65,6 +67,17 @@ async function getServiceBySlug(
   );
 }
 
+async function getHairCareReference(slug: string): Promise<string | undefined> {
+  if (slug !== "hair-care") return undefined;
+
+  try {
+    return await readFile(path.join(process.cwd(), "haircare.txt"), "utf8");
+  } catch (error) {
+    console.error("Failed to load Hair Care reference content:", error);
+    return undefined;
+  }
+}
+
 export function generateStaticParams() {
   return serviceData.map((service) => ({ slug: createSlug(service.name) }));
 }
@@ -84,6 +97,7 @@ function ServicePageFallback() {
 async function ServicePageContent({ params }: PageProps) {
   const { slug } = await params;
   const service = await getServiceBySlug(slug);
+  const hairCareReference = await getHairCareReference(slug);
 
   if (!service) {
     notFound();
@@ -99,7 +113,10 @@ async function ServicePageContent({ params }: PageProps) {
         <ReviewsSection />
       </Suspense>
 
-      <ServiceDetailsSection service={service} />
+      <ServiceDetailsSection
+        service={service}
+        hairCareReference={hairCareReference}
+      />
 
       <Suspense fallback={<div className="min-h-40" />}>
         <SalonHighlightsSection />

@@ -44,6 +44,7 @@ type ServiceTreeResponse = {
 
 type ServiceDetailsSectionProps = {
   service: Service;
+  hairCareReference?: string;
 };
 
 const serviceIcons: Record<string, typeof Gem> = {
@@ -80,6 +81,56 @@ function hasDescription(
 function isHairProcess(item: SubService): boolean {
   const name = item.name.trim().toLocaleLowerCase();
   return name === "process" || name.endsWith(" process");
+}
+
+const hairCareHeadings = new Set([
+  "Haircut", "Round Haircut", "Straight Haircut", "U-Cut", "Deep U-Cut",
+  "Front Cut", "Style Haircut", "Basic Children Haircut", "Hair Treatment",
+  "Anti-Dandruff Hair Treatment", "Hair Fall Stop Hair Treatment", "L'Oréal Hair Spa",
+  "Keratin Hair Spa", "Shea Hair Therapy", "SOS Hair Treatment",
+  "Enjoy Mask Hair Treatment", "Premium Hair Treatment (SK Professional)",
+  "Head Massage", "Normal Oil Head Massage", "Normal Oil Head Massage with Steam",
+  "Olive Oil Head Massage", "Ayurvedic Oil Head Massage", "Hair Colouring",
+  "Root Touch-Up", "Global Hair Colour", "Per Streak Highlight", "Global Highlight",
+  "Hair Keratin Treatment", "Hair Straightening", "Hair Smoothening",
+  "Hair Rebonding", "Hairdo",
+]);
+
+function HairCareReferenceContent({ reference }: { reference: string }) {
+  const headingPattern = [...hairCareHeadings]
+    .map((heading) => heading.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+    .join("|");
+  const withSeparatedHeadings = reference.trim().replace(
+    new RegExp(`^(${headingPattern})\\s*\\n`, "gm"),
+    "$1\n\n"
+  );
+  const blocks = withSeparatedHeadings
+    .split(/\n\s*\n/)
+    .map((block) => block.trim())
+    .filter(Boolean)
+    .filter((block) => block !== "Hair Care");
+
+  return (
+    <div className="mt-10 space-y-6">
+      {blocks.map((block, index) =>
+        hairCareHeadings.has(block) ? (
+          <h3
+            key={`${block}-${index}`}
+            className="text-xl font-bold text-[#4a1a2c] sm:text-2xl"
+          >
+            {block}
+          </h3>
+        ) : (
+          <p
+            key={`paragraph-${index}`}
+            className="whitespace-pre-line break-words text-base leading-7 text-black"
+          >
+            {block}
+          </p>
+        )
+      )}
+    </div>
+  );
 }
 
 /* ------------------------------------------------------------------ */
@@ -161,8 +212,10 @@ function NestedSubServices({
 
 export default function ServiceDetailsSection({
   service,
+  hairCareReference,
 }: ServiceDetailsSectionProps) {
-  const sourceItems = service.items ?? [];
+  const isHairReferenceService = service.id === "hair" && Boolean(hairCareReference);
+  const sourceItems = isHairReferenceService ? [] : service.items ?? [];
   const isMakeupService = service.id === "makeup";
   const items = isMakeupService ? [] : sourceItems;
 
@@ -176,6 +229,7 @@ export default function ServiceDetailsSection({
 
   const Icon = serviceIcons[service.icon ?? ""] ?? Gem;
   const activeItem = items[activeIndex];
+  const referenceTitle = hairCareReference?.trim().split(/\r?\n/, 1)[0];
   const serviceDescription =
     isMakeupService &&
     typeof treeDescription === "string" &&
@@ -272,7 +326,7 @@ export default function ServiceDetailsSection({
   id="service-details-heading"
   className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]"
 >
-  {service.title}
+  {isHairReferenceService ? referenceTitle : service.title}
 </h2>
 
           <div className="mx-auto mt-4 flex w-12 items-center justify-center gap-1">
@@ -288,7 +342,7 @@ export default function ServiceDetailsSection({
             {serviceDescription}
           </p>
 
-          {!isMakeupService && (
+          {!isMakeupService && !isHairReferenceService && (
             <p className="mx-auto mt-5 max-w-4xl text-base leading-7 text-black">
               The {items.length} main types of {service.name.toLowerCase()}{" "}
               services offered by Rita&apos;s Beauty World are mentioned below.
@@ -297,7 +351,9 @@ export default function ServiceDetailsSection({
         </header>
 
         {/* Service Content */}
-        {!isMakeupService && <div className="mt-10">
+        {isHairReferenceService ? (
+          <HairCareReferenceContent reference={hairCareReference!} />
+        ) : !isMakeupService && <div className="mt-10">
           {items.length > 0 ? (
             <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
               {/* Subcategory Navigation */}
