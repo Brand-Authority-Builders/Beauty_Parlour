@@ -89,8 +89,59 @@ function getSubcategories(service?: Service): SubService[] {
   );
 }
 
-function getServiceFromTree(service: Service, tree: NonNullable<ServiceTreeResponse["data"]>): Service {
+function appendDescription(description: string, additionalDescription: string): string {
+  if (!additionalDescription || description.includes(additionalDescription)) {
+    return description;
+  }
+
+  return [description, additionalDescription].filter(Boolean).join("\n\n");
+}
+
+function deduplicateByName(items: SubService[]): SubService[] {
+  const seenNames = new Set<string>();
+
+  return items.filter((item) => {
+    const name = getName(item).trim().toLocaleLowerCase();
+
+    if (seenNames.has(name)) return false;
+    seenNames.add(name);
+    return true;
+  });
+}
+
+function prepareRemovalCategory(category: SubService): SubService {
+  if (typeof category === "string") return category;
+
+  const children = getNestedItems(category);
+  const process = children.find((child) => getName(child) === "Process");
+  const processDescription = process ? getDescription(process) : "";
+
+  return {
+    ...category,
+    description: appendDescription(getDescription(category), processDescription),
+    // The API currently contains legacy duplicate child records with distinct
+    // IDs but identical display names. Keep the first API record for each name.
+    subServices: deduplicateByName(
+      children.filter((child) => getName(child) !== "Process")
+    ),
+  };
+}
+
+function getServiceFromTree(
+  service: Service,
+  tree: NonNullable<ServiceTreeResponse["data"]>
+): Service {
   const subcategories = tree.subServices ?? [];
+
+  if (service.id === "removal") {
+    return {
+      ...service,
+      name: tree.name,
+      title: tree.title,
+      description: tree.description,
+      subcategories: subcategories.map(prepareRemovalCategory),
+    };
+  }
 
   if (service.id !== "massage") {
     return {
@@ -109,10 +160,7 @@ function getServiceFromTree(service: Service, tree: NonNullable<ServiceTreeRespo
     ? getDescription(massageProcess)
     : "";
   const mainDescription = getDescription(tree);
-  const description =
-    processDescription && !mainDescription.includes(processDescription)
-      ? [mainDescription, processDescription].filter(Boolean).join("\n\n")
-      : mainDescription;
+  const description = appendDescription(mainDescription, processDescription);
 
   return {
     ...service,
