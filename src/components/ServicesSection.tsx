@@ -1529,25 +1529,12 @@ function ServicePanel({
                       offered by Ritas Beauty Parlour are mentioned below.
                     </p>
 
-                    <ol className="mt-3 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
-                      {pointerItems.map((item, index) => {
-                        const itemDescription = getDescription(item);
-
-                        return (
-                          <li key={`${getName(item)}-${index}`}>
-                            <span className="font-medium">{getName(item)}</span>
-                            {itemDescription && (
-                              <div className="mt-1 text-[#66585d]">
-                                {isSkinService ? (
-                                  <DescriptionParagraphs description={itemDescription} />
-                                ) : (
-                                  <span>{itemDescription}</span>
-                                )}
-                              </div>
-                            )}
-                          </li>
-                        );
-                      })}
+                    <ol className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+                      {pointerItems.map((item, index) => (
+                        <li key={`${getName(item)}-${index}`}>
+                          <span className="font-medium">{getName(item)}</span>
+                        </li>
+                      ))}
                     </ol>
                   </div>
                 )}
