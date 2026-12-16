@@ -1305,7 +1305,7 @@ function NestedSubserviceList({
         return (
           <li
             key={`${getName(item)}-${index}`}
-            className="text-base leading-7 text-[#66585d]"
+            className="overflow-hidden rounded-xl border border-[#f3eeee] bg-white p-4 text-base leading-7 text-[#66585d] shadow-[0_1px_6px_rgba(65,20,40,0.04)] transition-colors hover:border-[#ead5db]"
           >
             <span className="flex items-start gap-2">
               <CircleDot
