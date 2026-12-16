@@ -1608,12 +1608,34 @@ function ServicePanel({
             const subName = getName(sub);
             const isSelectedSub = subName === selectedSubName;
 
-            const detailItems = getNestedItems(sub);
-            const subDescription = getDescription(sub);
-            const hairProcess =
+            // Hair API records use a nested child named "Process" (or
+            // "Hair Colouring Process") for continuation copy. Treat that
+            // record as part of the parent description at render time too,
+            // so it cannot become a pointer or accordion card even if the
+            // tree has not passed through prepareHairCategory.
+            const rawDetailItems = getNestedItems(sub);
+            const hairProcessRecord = isHairService
+              ? rawDetailItems.find((item) => {
+                  const name = normalizeDisplayName(item);
+                  return name === "process" || name.endsWith(" process");
+                })
+              : undefined;
+            const detailItems = isHairService
+              ? rawDetailItems.filter((item) => item !== hairProcessRecord)
+              : rawDetailItems;
+            const subDescription = isHairService
+              ? appendDescription(
+                  getDescription(sub),
+                  hairProcessRecord ? getDescription(hairProcessRecord) : ""
+                )
+              : getDescription(sub);
+            const storedHairProcess =
               isHairService && typeof sub !== "string"
                 ? (sub as HairCategoryWithProcess).hairProcess
                 : undefined;
+            const hairProcess = hairProcessRecord
+              ? { steps: getNestedItems(hairProcessRecord) }
+              : storedHairProcess;
 
             // Skin treatments with multiple paragraphs (or their own nested
             // content) remain expandable. Single-paragraph Skin treatments
