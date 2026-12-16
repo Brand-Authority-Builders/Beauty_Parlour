@@ -101,22 +101,19 @@ export default function WhoWeServeSection() {
         </div>
 
         {/* Customer groups */}
-        <div className="mb-16 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {customerGroups.map((group, index) => (
-            <div
-              key={group}
-              className="flex min-h-[90px] items-center gap-4 rounded-xl border border-[#f0e5e9] bg-[#fffafa] p-5 transition-colors hover:border-[#d9a6b4]"
-            >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f7e9ee] text-sm font-semibold text-[#98455f]">
-                {index + 1}
-              </span>
-
-              <p className="text-sm font-semibold leading-6 text-[#49343d] sm:text-base">
-                {group}
-              </p>
-            </div>
-          ))}
-        </div>
+<div className="mb-16">
+  <ul className="mx-auto grid max-w-4xl grid-cols-1 gap-x-10 gap-y-3 sm:grid-cols-2">
+    {customerGroups.map((group) => (
+      <li
+        key={group}
+        className="flex items-start gap-3 text-sm leading-7 text-[#49343d] sm:text-base"
+      >
+        <span className="mt-3 h-2 w-2 shrink-0 rounded-full bg-[#a94c64]" />
+        {group}
+      </li>
+    ))}
+  </ul>
+</div>
 
         {/* Areas served */}
         <div>
