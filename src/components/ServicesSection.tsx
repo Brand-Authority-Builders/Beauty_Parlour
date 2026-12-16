@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronRight,
   ChevronUp,
@@ -17,7 +17,7 @@ import {
   Brush,
   CircleDot,
 } from "lucide-react";
-import type { Service, ServiceSubService, SubService } from "@/types/service";
+import type { Service, SubService } from "@/types/service";
 
 type ServicesSectionProps = {
   services?: Service[];
@@ -36,6 +36,23 @@ const iconMap: Record<string, typeof Scissors> = {
   Droplet,
   Droplets,
   Brush,
+};
+
+const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_URL ||
+  "https://p377pdgqaa.execute-api.ap-southeast-2.amazonaws.com"
+).replace(/\/+$/, "");
+
+type ServiceTreeResponse = {
+  success: boolean;
+  data?: {
+    id: string;
+    name: string;
+    title: string;
+    description?: string;
+    subServices?: SubService[];
+  };
+  message?: string;
 };
 
 function getName(item: SubService): string {
@@ -60,68 +77,16 @@ function getNestedItems(item: SubService): SubService[] {
   return item.subServices ?? item.subservices ?? item.items ?? [];
 }
 
-function isServiceSubService(item: SubService): item is ServiceSubService {
-  return typeof item !== "string";
-}
-
-/**
- * The tree endpoint returns records with their original DynamoDB parent_id.
- * Rebuild the tree from those IDs here so the homepage and its server-rendered
- * HTML always use the immediate parent relationship, rather than an item's
- * position in a response array.
- */
-function buildHierarchy(items: SubService[], serviceId: string): SubService[] {
-  const records = new Map<string, ServiceSubService>();
-
-  const collect = (nodes: SubService[]) => {
-    nodes.forEach((node) => {
-      if (!isServiceSubService(node)) return;
-
-      if (node.id) records.set(node.id, node);
-      collect(getNestedItems(node));
-    });
-  };
-
-  collect(items);
-
-  // Preserve compatibility with legacy string-only content, which has no IDs
-  // from which a parent-child relationship can be constructed.
-  if (records.size === 0) return items;
-
-  const serviceRecords = [...records.values()].filter(
-    (record) => record.service_id === serviceId
-  );
-
-  const childrenOf = (parentId: string | null, ancestors: Set<string>): SubService[] =>
-    serviceRecords
-      .filter((record) => record.parent_id === parentId)
-      .map((record) => {
-        if (!record.id || ancestors.has(record.id)) {
-          return { ...record, subServices: [] };
-        }
-
-        const nextAncestors = new Set(ancestors);
-        nextAncestors.add(record.id);
-        return {
-          ...record,
-          subServices: childrenOf(record.id, nextAncestors),
-        };
-      });
-
-  return childrenOf(null, new Set());
-}
-
 function getSubcategories(service?: Service): SubService[] {
   if (!service) return [];
 
-  const items =
+  return (
     service.subcategories ??
     service.subServices ??
     service.subservices ??
     service.items ??
-    [];
-
-  return buildHierarchy(items, service.id);
+    []
+  );
 }
 
 function NestedSubserviceList({ items }: { items: SubService[] }) {
@@ -183,12 +148,16 @@ type ServicePanelProps = {
   service: Service;
   serviceNumber: number;
   isActive: boolean;
+  isLoading: boolean;
+  error?: string;
 };
 
 function ServicePanel({
   service,
   serviceNumber,
   isActive,
+  isLoading,
+  error,
 }: ServicePanelProps) {
   const [activeSubService, setActiveSubService] = useState("");
   const [expandedIndex, setExpandedIndex] = useState<number>(0);
@@ -247,17 +216,28 @@ function ServicePanel({
       </div>
 
       {/* Service Description */}
-      <p className="mt-5 max-w-[640px] text-base leading-[1.8] text-black">
-        {service.description ||
-          `Explore the ${service.name.toLowerCase()} services offered by Rita's Beauty World. Select a treatment to learn more about the available options.`}
-      </p>
+      {getDescription(service) && (
+        <p className="mt-5 max-w-[640px] text-base leading-[1.8] text-black">
+          {getDescription(service)}
+        </p>
+      )}
 
-      <p className="mt-3 max-w-[640px] text-base font-semibold leading-7 text-[#2f2629]">
-        The {subcategories.length} main types of {service.name.toLowerCase()}{" "}
-        services that Rita's Beauty World offers are mentioned below.
-      </p>
+      {isLoading ? (
+        <p role="status" className="mt-6 text-base leading-7 text-[#77686c]">
+          Loading {service.name.toLowerCase()} services...
+        </p>
+      ) : error ? (
+        <p role="alert" className="mt-6 text-base leading-7 text-[#9b1f4a]">
+          Unable to load {service.name.toLowerCase()} services. {error}
+        </p>
+      ) : (
+        <>
+          <p className="mt-3 max-w-[640px] text-base font-semibold leading-7 text-[#2f2629]">
+            The {subcategories.length} main types of {service.name.toLowerCase()}{" "}
+            services that Rita's Beauty World offers are mentioned below.
+          </p>
 
-      <div className="mt-8 grid grid-cols-1 items-start gap-5 md:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
+          <div className="mt-8 grid grid-cols-1 items-start gap-5 md:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
 
         {/* Subcategories Navigation */}
         <nav
@@ -462,7 +442,9 @@ function ServicePanel({
             );
           })}
         </div>
-      </div>
+          </div>
+        </>
+      )}
     </article>
   );
 }
@@ -479,14 +461,75 @@ export default function ServicesSection({
   const [activeServiceId, setActiveServiceId] = useState(
     services[0]?.id ?? ""
   );
+  const [serviceTrees, setServiceTrees] = useState<Record<string, Service>>({});
+  const [loadingServiceId, setLoadingServiceId] = useState<string | null>(null);
+  const [treeErrors, setTreeErrors] = useState<Record<string, string>>({});
+  const requestsInFlight = useRef(new Set<string>());
 
-  const activeService =
+  const activeBaseService =
     services.find((service) => service.id === activeServiceId) ?? services[0];
+  const activeService = activeBaseService
+    ? serviceTrees[activeBaseService.id] ?? activeBaseService
+    : undefined;
+
+  const loadServiceTree = useCallback(async (service: Service) => {
+    if (serviceTrees[service.id]) return;
+
+    if (requestsInFlight.current.has(service.id)) {
+      setLoadingServiceId(service.id);
+      return;
+    }
+
+    const endpoint = `${API_BASE_URL}/api/services/${encodeURIComponent(service.id)}/tree`;
+    requestsInFlight.current.add(service.id);
+    setLoadingServiceId(service.id);
+    setTreeErrors((current) => {
+      const next = { ...current };
+      delete next[service.id];
+      return next;
+    });
+
+    try {
+      const response = await fetch(endpoint, { cache: "no-store" });
+      const result = (await response.json()) as ServiceTreeResponse;
+      const tree = result.data;
+
+      if (!response.ok || !result.success || !tree || tree.id !== service.id) {
+        throw new Error(
+          result.message ||
+            `Request to ${endpoint} returned an invalid service tree with status ${response.status}.`
+        );
+      }
+
+      setServiceTrees((current) => ({
+        ...current,
+        [service.id]: {
+          ...service,
+          name: tree.name,
+          title: tree.title,
+          description: tree.description,
+          subcategories: tree.subServices ?? [],
+        },
+      }));
+    } catch (cause) {
+      const message =
+        cause instanceof Error ? cause.message : `Request to ${endpoint} failed.`;
+      console.error(`[Services] ${message}`);
+      setTreeErrors((current) => ({ ...current, [service.id]: message }));
+    } finally {
+      requestsInFlight.current.delete(service.id);
+      setLoadingServiceId((current) =>
+        current === service.id ? null : current
+      );
+    }
+  }, [serviceTrees]);
 
   const selectService = (service: Service) => {
     if (service.id !== activeServiceId) {
       setActiveServiceId(service.id);
     }
+
+    void loadServiceTree(service);
 
     scrollToElementTop("services");
   };
@@ -593,9 +636,11 @@ export default function ServicesSection({
               {services.map((service, index) => (
                 <ServicePanel
                   key={service.id}
-                  service={service}
+                  service={serviceTrees[service.id] ?? service}
                   serviceNumber={index + 1}
                   isActive={service.id === activeService?.id}
+                  isLoading={loadingServiceId === service.id}
+                  error={treeErrors[service.id]}
                 />
               ))}
             </div>
