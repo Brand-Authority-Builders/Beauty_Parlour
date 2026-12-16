@@ -89,6 +89,42 @@ function getSubcategories(service?: Service): SubService[] {
   );
 }
 
+function getServiceFromTree(service: Service, tree: NonNullable<ServiceTreeResponse["data"]>): Service {
+  const subcategories = tree.subServices ?? [];
+
+  if (service.id !== "massage") {
+    return {
+      ...service,
+      name: tree.name,
+      title: tree.title,
+      description: tree.description,
+      subcategories,
+    };
+  }
+
+  const massageProcess = subcategories.find(
+    (subService) => getName(subService) === "Massage Process"
+  );
+  const processDescription = massageProcess
+    ? getDescription(massageProcess)
+    : "";
+  const mainDescription = getDescription(tree);
+  const description =
+    processDescription && !mainDescription.includes(processDescription)
+      ? [mainDescription, processDescription].filter(Boolean).join("\n\n")
+      : mainDescription;
+
+  return {
+    ...service,
+    name: tree.name,
+    title: tree.title,
+    description,
+    subcategories: subcategories.filter(
+      (subService) => getName(subService) !== "Massage Process"
+    ),
+  };
+}
+
 function NestedSubserviceList({ items }: { items: SubService[] }) {
   if (items.length === 0) return null;
 
@@ -514,13 +550,7 @@ export default function ServicesSection({
 
       setServiceTrees((current) => ({
         ...current,
-        [service.id]: {
-          ...service,
-          name: tree.name,
-          title: tree.title,
-          description: tree.description,
-          subcategories: tree.subServices ?? [],
-        },
+        [service.id]: getServiceFromTree(service, tree),
       }));
     } catch (cause) {
       const message =
