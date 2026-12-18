@@ -3,7 +3,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { type RefObject, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ChevronRight,
   ChevronUp,
@@ -609,6 +609,49 @@ function scrollToElementTop(elementId: string) {
   });
 }
 
+function MobileScrollProgress({
+  scrollContainerRef,
+  className,
+}: {
+  scrollContainerRef: RefObject<HTMLElement | null>;
+  className: string;
+}) {
+  const [progress, setProgress] = useState(0);
+  const [isScrollable, setIsScrollable] = useState(false);
+
+  useEffect(() => {
+    const element = scrollContainerRef.current;
+    if (!element) return;
+
+    const updateProgress = () => {
+      const maxScroll = element.scrollWidth - element.clientWidth;
+      setIsScrollable(maxScroll > 0);
+      setProgress(maxScroll > 0 ? (element.scrollLeft / maxScroll) * 100 : 0);
+    };
+
+    updateProgress();
+    element.addEventListener("scroll", updateProgress, { passive: true });
+    const resizeObserver = new ResizeObserver(updateProgress);
+    resizeObserver.observe(element);
+
+    return () => {
+      element.removeEventListener("scroll", updateProgress);
+      resizeObserver.disconnect();
+    };
+  }, [scrollContainerRef]);
+
+  if (!isScrollable) return null;
+
+  return (
+    <div aria-hidden="true" className={`${className} mt-1 h-1 overflow-hidden rounded-full bg-[#f3d3dc] md:hidden`}>
+      <div
+        className="h-full rounded-full bg-[#a94c64]"
+        style={{ width: `${progress}%` }}
+      />
+    </div>
+  );
+}
+
 function MakeupStaticContent() {
   return (
     <div className="mt-5 max-w-[760px] space-y-5 text-base leading-[1.8] text-black">
@@ -730,6 +773,7 @@ function ServicePanel({
   const [activeSubService, setActiveSubService] = useState("");
   const [expandedIndex, setExpandedIndex] = useState<number>(0);
   const [readMoreKey, setReadMoreKey] = useState("");
+  const subcategoryNavigationRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (isActive) {
@@ -878,6 +922,7 @@ function ServicePanel({
 
         {/* Subcategories Navigation */}
         <nav
+          ref={subcategoryNavigationRef}
           aria-label={`${service.name} subcategories`}
           className="sticky top-[164px] z-20 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start min-w-0 flex-row gap-2 overflow-x-auto bg-white px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:w-full sm:px-0 md:static md:z-auto md:mx-0 md:h-auto md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:py-0 md:shadow-none"
         >
@@ -925,6 +970,10 @@ function ServicePanel({
             );
           })}
         </nav>
+        <MobileScrollProgress
+          scrollContainerRef={subcategoryNavigationRef}
+          className="mx-4 sm:mx-0"
+        />
 
         {/* Subcategory Details */}
         <div className="min-w-0 rounded-xl border border-[#f5eeee] bg-white p-4 shadow-[0_3px_15px_rgba(65,20,40,0.035)] sm:p-6">
@@ -1288,6 +1337,7 @@ export default function ServicesSection({
   } | null>(null);
   const [renderedAnchorId, setRenderedAnchorId] = useState<string | null>(null);
   const requestsInFlight = useRef(new Set<string>());
+  const mainServiceNavigationRef = useRef<HTMLElement | null>(null);
 
   const activeBaseService =
     services.find((service) => service.id === activeServiceId) ?? services[0];
@@ -1509,6 +1559,7 @@ export default function ServicesSection({
 
             {/* Main Service Navigation */}
             <nav
+              ref={mainServiceNavigationRef}
               aria-label="Main service categories"
               className="sticky top-[80px] z-30 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start flex-row gap-3 overflow-x-auto bg-[#fffafa] px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:-mx-7 sm:w-[calc(100%+3.5rem)] sm:px-7 md:static md:z-auto md:mx-0 md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:p-0 md:shadow-none"
             >
@@ -1556,6 +1607,10 @@ export default function ServicesSection({
                 );
               })}
             </nav>
+            <MobileScrollProgress
+              scrollContainerRef={mainServiceNavigationRef}
+              className="mx-4 sm:mx-7"
+            />
 
             {/* All Service Panels */}
             <div className="min-w-0">
