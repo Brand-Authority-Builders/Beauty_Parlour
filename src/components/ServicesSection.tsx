@@ -1259,6 +1259,148 @@ function getServiceFromTree(
   };
 }
 
+// function NestedSubserviceList({
+//   items,
+//   isHairService = false,
+// }: {
+//   items: SubService[];
+//   isHairService?: boolean;
+// }) {
+//   if (items.length === 0) return null;
+
+//   // A Process record is continuation copy for the item immediately above it.
+//   // Never render it as a separate bullet, label, or indented child.
+//   const visibleItems = isHairService
+//     ? items.filter((item) => {
+//         const name = normalizeDisplayName(item);
+//         return name !== "process" && !name.endsWith(" process");
+//       })
+//     : items;
+
+//   if (visibleItems.length === 0) return null;
+
+//   return (
+//     <ul className="mt-3 space-y-4">
+//       {visibleItems.map((item, index) => {
+//         const rawNestedItems = getNestedItems(item);
+//         const processRecord = isHairService
+//           ? rawNestedItems.find((nestedItem) => {
+//               const name = normalizeDisplayName(nestedItem);
+//               return name === "process" || name.endsWith(" process");
+//             })
+//           : undefined;
+//         const nestedItems = isHairService
+//           ? rawNestedItems.filter((nestedItem) => nestedItem !== processRecord)
+//           : rawNestedItems;
+//         const itemDescription = isHairService
+//           ? appendDescription(
+//               getDescription(item),
+//               processRecord ? getDescription(processRecord) : ""
+//             )
+//           : getDescription(item);
+//         const processSteps = processRecord
+//           ? getNestedItems(processRecord)
+//           : [];
+
+//         return (
+//           <li
+//             key={`${getName(item)}-${index}`}
+//             className="overflow-hidden rounded-xl border border-[#f3eeee] bg-white p-4 text-base leading-7 text-[#66585d] shadow-[0_1px_6px_rgba(65,20,40,0.04)] transition-colors hover:border-[#ead5db]"
+//           >
+//             <span className="flex items-start gap-2">
+//               <CircleDot
+//                 size={16}
+//                 className="mt-1 shrink-0 text-[#b34a68]"
+//               />
+//               <span className="font-bold text-black">{getName(item)}</span>
+//             </span>
+
+//             {itemDescription && (
+//               <div className="mt-2 text-black">
+//                 {isHairService ? (
+//                   <DescriptionParagraphs description={itemDescription} />
+//                 ) : (
+//                   <p>{itemDescription}</p>
+//                 )}
+//               </div>
+//             )}
+
+//             {isHairService && processSteps.length > 0 && (
+//               <ol className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+//                 {processSteps.map((step, stepIndex) => (
+//                   <li key={`${getName(step)}-${stepIndex}`}>
+//                     {getName(step) && getName(step) !== "Treatment" ? (
+//                       <>
+//                         <span className="font-semibold">{getName(step)}:</span>{" "}
+//                         {getDescription(step)}
+//                       </>
+//                     ) : (
+//                       getDescription(step)
+//                     )}
+//                   </li>
+//                 ))}
+//               </ol>
+//             )}
+
+//             <NestedSubserviceList
+//               items={nestedItems}
+//               isHairService={isHairService}
+//             />
+//           </li>
+//         );
+//       })}
+//     </ul>
+//   );
+// }
+
+function ExpandableHairDescription({ description }: { description: string }) {
+  const [isReadMore, setIsReadMore] = useState(false);
+  const [canReadMore, setCanReadMore] = useState(false);
+  const descriptionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isReadMore) return;
+
+    const element = descriptionRef.current;
+    if (!element) return;
+
+    const checkOverflow = () => {
+      setCanReadMore(element.scrollHeight > element.clientHeight + 1);
+    };
+
+    checkOverflow();
+    window.addEventListener("resize", checkOverflow);
+
+    return () => window.removeEventListener("resize", checkOverflow);
+  }, [description, isReadMore]);
+
+  return (
+    <div className="mt-2 text-black">
+      <div
+        ref={descriptionRef}
+        className={isReadMore ? "" : "line-clamp-3"}
+      >
+        <DescriptionParagraphs description={description} />
+      </div>
+
+      {canReadMore && (
+        <button
+          type="button"
+          onClick={() => setIsReadMore((current) => !current)}
+          className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[#8f1f48] hover:underline"
+        >
+          {isReadMore ? "Read less" : "Read more"}
+          {isReadMore ? (
+            <ChevronUp size={15} />
+          ) : (
+            <ChevronDown size={15} />
+          )}
+        </button>
+      )}
+    </div>
+  );
+}
+
 function NestedSubserviceList({
   items,
   isHairService = false,
@@ -1266,10 +1408,12 @@ function NestedSubserviceList({
   items: SubService[];
   isHairService?: boolean;
 }) {
+  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>(
+    {}
+  );
+
   if (items.length === 0) return null;
 
-  // A Process record is continuation copy for the item immediately above it.
-  // Never render it as a separate bullet, label, or indented child.
   const visibleItems = isHairService
     ? items.filter((item) => {
         const name = normalizeDisplayName(item);
@@ -1283,55 +1427,124 @@ function NestedSubserviceList({
     <ul className="mt-3 space-y-4">
       {visibleItems.map((item, index) => {
         const rawNestedItems = getNestedItems(item);
+
         const processRecord = isHairService
           ? rawNestedItems.find((nestedItem) => {
               const name = normalizeDisplayName(nestedItem);
               return name === "process" || name.endsWith(" process");
             })
           : undefined;
+
         const nestedItems = isHairService
-          ? rawNestedItems.filter((nestedItem) => nestedItem !== processRecord)
+          ? rawNestedItems.filter(
+              (nestedItem) => nestedItem !== processRecord
+            )
           : rawNestedItems;
+
         const itemDescription = isHairService
           ? appendDescription(
               getDescription(item),
               processRecord ? getDescription(processRecord) : ""
             )
           : getDescription(item);
+
         const processSteps = processRecord
           ? getNestedItems(processRecord)
           : [];
 
+        const itemKey = `${getName(item)}-${index}`;
+        const isExpanded = expandedItems[itemKey] ?? false;
+
+        const hasExpandableHairDescription =
+          isHairService && Boolean(itemDescription);
+
         return (
           <li
-            key={`${getName(item)}-${index}`}
+            key={itemKey}
             className="overflow-hidden rounded-xl border border-[#f3eeee] bg-white p-4 text-base leading-7 text-[#66585d] shadow-[0_1px_6px_rgba(65,20,40,0.04)] transition-colors hover:border-[#ead5db]"
           >
-            <span className="flex items-start gap-2">
-              <CircleDot
-                size={16}
-                className="mt-1 shrink-0 text-[#b34a68]"
-              />
-              <span className="font-bold text-black">{getName(item)}</span>
-            </span>
+            {hasExpandableHairDescription ? (
+              <button
+                type="button"
+                aria-expanded={isExpanded}
+                onClick={() =>
+                  setExpandedItems((current) => ({
+                    ...current,
+                    [itemKey]: !isExpanded,
+                  }))
+                }
+                className="flex w-full items-center justify-between gap-3 text-left"
+              >
+                <span className="flex min-w-0 items-start gap-2">
+                  <CircleDot
+                    size={16}
+                    className="mt-1 shrink-0 text-[#b34a68]"
+                  />
+                  <span className="font-bold text-black">
+                    {getName(item)}
+                  </span>
+                </span>
 
-            {itemDescription && (
-              <div className="mt-2 text-black">
-                {isHairService ? (
-                  <DescriptionParagraphs description={itemDescription} />
-                ) : (
-                  <p>{itemDescription}</p>
-                )}
-              </div>
+                <span
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                    isExpanded
+                      ? "border-[#b34a68] text-[#b34a68]"
+                      : "border-[#cbb8be] text-[#b9a3aa]"
+                  }`}
+                >
+                  {isExpanded ? (
+                    <ChevronUp size={16} />
+                  ) : (
+                    <ChevronDown size={16} />
+                  )}
+                </span>
+              </button>
+            ) : (
+              <span className="flex items-start gap-2">
+                <CircleDot
+                  size={16}
+                  className="mt-1 shrink-0 text-[#b34a68]"
+                />
+                <span className="font-bold text-black">
+                  {getName(item)}
+                </span>
+              </span>
+            )}
+
+            {hasExpandableHairDescription ? (
+              isExpanded && (
+                <div className="pt-1">
+                  <ExpandableHairDescription
+                    description={itemDescription}
+                  />
+                </div>
+              )
+            ) : (
+              itemDescription && (
+                <div className="mt-2 text-black">
+                  {isHairService ? (
+                    <DescriptionParagraphs
+                      description={itemDescription}
+                    />
+                  ) : (
+                    <p>{itemDescription}</p>
+                  )}
+                </div>
+              )
             )}
 
             {isHairService && processSteps.length > 0 && (
-              <ol className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+              <ol
+                hidden={hasExpandableHairDescription && !isExpanded}
+                className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black"
+              >
                 {processSteps.map((step, stepIndex) => (
                   <li key={`${getName(step)}-${stepIndex}`}>
                     {getName(step) && getName(step) !== "Treatment" ? (
                       <>
-                        <span className="font-semibold">{getName(step)}:</span>{" "}
+                        <span className="font-semibold">
+                          {getName(step)}:
+                        </span>{" "}
                         {getDescription(step)}
                       </>
                     ) : (
@@ -1342,10 +1555,12 @@ function NestedSubserviceList({
               </ol>
             )}
 
-            <NestedSubserviceList
-              items={nestedItems}
-              isHairService={isHairService}
-            />
+            <div hidden={hasExpandableHairDescription && !isExpanded}>
+              <NestedSubserviceList
+                items={nestedItems}
+                isHairService={isHairService}
+              />
+            </div>
           </li>
         );
       })}
