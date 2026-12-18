@@ -1109,7 +1109,12 @@ const subDescription = isHairTreatment
 
                 {/* Subcategory Heading */}
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xl font-bold text-[#4a1a2c]">
+                  <h4
+                    data-active-subservice-heading={
+                      isSelectedSub ? "true" : undefined
+                    }
+                    className="text-xl font-bold text-[#4a1a2c]"
+                  >
                     {subIndex + 1}. {subName}
                   </h4>
 
@@ -1465,10 +1470,25 @@ export default function ServicesSection({
     let attempts = 0;
     let cancelled = false;
 
+    const getScrollTarget = () => {
+      const target = document.getElementById(anchorTarget.id);
+      if (!target) return null;
+
+      if (window.innerWidth >= 768 || anchorTarget.subserviceSlug) {
+        return target;
+      }
+
+      return (
+        target.querySelector<HTMLElement>(
+          '[data-active-subservice-heading="true"]'
+        ) ?? target
+      );
+    };
+
     const scrollAndVerify = () => {
       if (cancelled) return;
 
-      const target = document.getElementById(anchorTarget.id);
+      const target = getScrollTarget();
       if (!target || target.hidden || target.getClientRects().length === 0) return;
 
       const targetPosition = target.getBoundingClientRect().top + window.scrollY;
@@ -1480,7 +1500,7 @@ export default function ServicesSection({
       animationFrame = requestAnimationFrame(() => {
         if (cancelled) return;
 
-        const currentTarget = document.getElementById(anchorTarget.id);
+        const currentTarget = getScrollTarget();
         if (!currentTarget || currentTarget.getClientRects().length === 0) return;
 
         const offsetError = Math.abs(
@@ -1500,7 +1520,7 @@ export default function ServicesSection({
       cancelled = true;
       cancelAnimationFrame(animationFrame);
     };
-  }, [anchorTarget, renderedAnchorId]);
+  }, [activeService, anchorTarget, renderedAnchorId]);
 
   const loadServiceTree = useCallback(async (service: Service) => {
     // Makeup uses the static content in this component and must never call the API.
