@@ -652,6 +652,29 @@ function MobileScrollProgress({
   );
 }
 
+function scrollActiveCardIntoView(
+  container: HTMLElement | null,
+  card: HTMLElement | null
+) {
+  if (!container || !card || window.innerWidth >= 768) return;
+
+  const containerRect = container.getBoundingClientRect();
+  const cardRect = card.getBoundingClientRect();
+
+  if (cardRect.left >= containerRect.left && cardRect.right <= containerRect.right) {
+    return;
+  }
+
+  container.scrollTo({
+    left:
+      container.scrollLeft +
+      cardRect.left -
+      containerRect.left -
+      (container.clientWidth - card.clientWidth) / 2,
+    behavior: "smooth",
+  });
+}
+
 function MakeupStaticContent() {
   return (
     <div className="mt-5 max-w-[760px] space-y-5 text-base leading-[1.8] text-black">
@@ -804,6 +827,20 @@ function ServicePanel({
   const isHairService = service.id === "hair";
 
   const MainIcon = iconMap[service.icon ?? ""] ?? Sparkles;
+
+  useEffect(() => {
+    if (!isActive || !selectedSubName) return;
+
+    const animationFrame = requestAnimationFrame(() => {
+      const container = subcategoryNavigationRef.current;
+      const activeCard = container?.querySelector<HTMLElement>(
+        '[aria-pressed="true"]'
+      );
+      scrollActiveCardIntoView(container, activeCard ?? null);
+    });
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [isActive, selectedSubName, service]);
 
   useLayoutEffect(() => {
     if (!isActive || !anchorTargetId) return;
@@ -1350,6 +1387,18 @@ export default function ServicesSection({
   const handleAnchorTargetRendered = useCallback((anchorId: string) => {
     setRenderedAnchorId(anchorId);
   }, []);
+
+  useEffect(() => {
+    const animationFrame = requestAnimationFrame(() => {
+      const container = mainServiceNavigationRef.current;
+      const activeCard = container?.querySelector<HTMLElement>(
+        '[aria-pressed="true"]'
+      );
+      scrollActiveCardIntoView(container, activeCard ?? null);
+    });
+
+    return () => cancelAnimationFrame(animationFrame);
+  }, [activeService?.id]);
 
   useEffect(() => {
     const applyHashTarget = (anchorId = window.location.hash.slice(1)) => {
