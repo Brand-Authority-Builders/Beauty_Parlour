@@ -12,7 +12,7 @@ export default function PricingAndPaymentSection() {
     <section
       id="pricing-and-payment"
       aria-label="Pricing and payment information"
-      className="bg-white px-4 py-0 sm:px-6"
+      className="bg-white px-4 pt-12 pb-12 sm:px-6"
     >
       <div className="mx-auto max-w-[1200px]">
         {/* Pricing */}
