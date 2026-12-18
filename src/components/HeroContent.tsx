@@ -110,7 +110,7 @@ export default function HeroContent({ data }: Props) {
           </Link>
 
           {/* H1 Hero Heading */}
-          <h1 className="mx-auto max-w-[780px] bg-gradient-to-r from-white via-[#ffe0eb] to-[#f7a8c4] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)] sm:text-[32px]">
+          <h1 className="mr-auto max-w-[780px] bg-gradient-to-r from-white via-[#ffe0eb] to-[#f7a8c4] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)] sm:text-[32px]">
             {data.headingLines.map((line, index) => (
               <span key={`${line}-${index}`}>
                 {index > 0 && <br />}
