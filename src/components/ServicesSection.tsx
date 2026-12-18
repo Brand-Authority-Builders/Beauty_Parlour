@@ -935,8 +935,12 @@ function ServicePanel({
           )}
 
           {subcategories.map((sub, subIndex) => {
+            // const subName = getName(sub);
+            // const isSelectedSub = subName === selectedSubName;
             const subName = getName(sub);
-            const isSelectedSub = subName === selectedSubName;
+const isSelectedSub = subName === selectedSubName;
+const isHairTreatment =
+  isHairService && normalizeDisplayName(sub) === "hair treatment";
 
             // Hair API records use a nested child named "Process" (or
             // "Hair Colouring Process") for continuation copy. Treat that
@@ -1032,7 +1036,7 @@ function ServicePanel({
 
                 {/* Nested Hair process steps continue beneath the parent description.
                     The process record itself is not given a heading or card. */}
-                {hairProcess && hairProcess.steps.length > 0 && (
+                {/* {hairProcess && hairProcess.steps.length > 0 && (
                   <ol className="mt-4 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
                     {hairProcess.steps.map((step, index) => (
                       <li key={`${getName(step)}-${index}`}>
@@ -1041,7 +1045,20 @@ function ServicePanel({
                       </li>
                     ))}
                   </ol>
-                )}
+                )} */}
+
+                {!isHairTreatment &&
+  hairProcess &&
+  hairProcess.steps.length > 0 && (
+    <ol className="mt-4 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
+      {hairProcess.steps.map((step, index) => (
+        <li key={`${getName(step)}-${index}`}>
+          <span className="font-semibold">{getName(step)}:</span>{" "}
+          {getDescription(step)}
+        </li>
+      ))}
+    </ol>
+  )}
 
                 {/* Hair children are always rendered directly. Each child shows
                     its own description followed by its Process description as
@@ -1056,6 +1073,21 @@ function ServicePanel({
                     />
                   </div>
                 )}
+
+
+                {/* Hair Treatment process appears after all treatment cards */}
+{isHairTreatment &&
+  hairProcess &&
+  hairProcess.steps.length > 0 && (
+    <ol className="mt-5 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
+      {hairProcess.steps.map((step, index) => (
+        <li key={`${getName(step)}-${index}`}>
+          <span className="font-semibold">{getName(step)}:</span>{" "}
+          {getDescription(step)}
+        </li>
+      ))}
+    </ol>
+  )}
 
                 {/* Simple sub-services: show as a normal numbered list. */}
                 {pointerItems.length > 0 && (
