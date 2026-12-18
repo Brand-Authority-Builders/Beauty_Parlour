@@ -351,9 +351,13 @@ const iconMap = {
 // Employee images stored in public/employee
 const employeeImages = [
   "/employee/Rita_Singh_Owner.jpg",
-
-  // Add the remaining employee image paths here,
-  // using their actual filenames and extensions.
+  "/employee/01_headshot.jpg",
+  "/employee/02_headshot.jpg",
+  "/employee/03_headshot.jpg",
+  "/employee/05_headshot.jpg",
+  "/employee/06_headshot.jpg",
+  "/employee/07_headshot.jpg",
+  "/employee/08_headshot.jpg",
 ];
 
 export default function SalonHighlightsContent({ data }: Props) {
