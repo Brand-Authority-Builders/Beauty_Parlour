@@ -182,14 +182,18 @@ export default function WhoWeServeSection() {
             appointment availability.
           </p>
 
-          <a
-  href="https://maps.app.goo.gl/HEX5uocPXTV8DtmV6"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#8f3d59] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#713047]"
->
-  View Our Google Business Profile
-</a>
+          <div className="mt-6 overflow-hidden rounded-xl border border-[#eee3e7] shadow-sm">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8171067.051473955!2d72.99144123155787!3d26.87723342836546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28ddc2f6373d43%3A0x4df1d98c044b48c6!2sRitas%20Beauty%20World!5e1!3m2!1sen!2sin!4v1797589282731!5m2!1sen!2sin"
+    width="100%"
+    height="350"
+    style={{ border: 0 }}
+    allowFullScreen
+    loading="lazy"
+    referrerPolicy="strict-origin-when-cross-origin"
+    title="Ritas Beauty World Google Maps Location"
+  />
+</div>
         </div>
 
       </div>
