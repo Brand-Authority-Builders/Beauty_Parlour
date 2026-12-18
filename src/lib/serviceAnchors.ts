@@ -1,4 +1,6 @@
 /** Keeps public service fragment URLs and home-page element IDs in sync. */
+export const SERVICE_ANCHOR_NAVIGATION_EVENT = "service-anchor-navigation";
+
 export function createServiceAnchorSegment(value: string): string {
   return value
     .toLowerCase()

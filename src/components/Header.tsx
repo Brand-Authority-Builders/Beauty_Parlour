@@ -9,6 +9,7 @@ import {
   createServiceAnchorSegment,
   getServiceHref,
   getSubserviceHref,
+  SERVICE_ANCHOR_NAVIGATION_EVENT,
 } from "@/lib/serviceAnchors";
 import {
   ChevronDown,
@@ -150,6 +151,15 @@ function HeaderContent() {
     setMobileActiveServiceId("");
   }
 
+  function handleServiceAnchorNavigation(anchorId: string) {
+    closeMenus();
+    window.dispatchEvent(
+      new CustomEvent(SERVICE_ANCHOR_NAVIGATION_EVENT, {
+        detail: anchorId,
+      })
+    );
+  }
+
   // Close dropdowns whenever the route changes.
   useEffect(() => {
     closeMenus();
@@ -216,7 +226,10 @@ function HeaderContent() {
         <div className={mobile ? "px-4 pb-4" : "pl-2"}>
           <Link
             href={getServiceHref(service.id)}
-            onClick={closeMenus}
+            scroll={false}
+            onClick={() =>
+              handleServiceAnchorNavigation(`service-${service.id}`)
+            }
             className="inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
           >
             Explore services
@@ -247,7 +260,12 @@ function HeaderContent() {
               <Link
                 key={`${service.id}-${item}-${index}`}
                 href={getSubserviceHref(service.id, item)}
-                onClick={closeMenus}
+                scroll={false}
+                onClick={() =>
+                  handleServiceAnchorNavigation(
+                    `service-${service.id}-${createServiceAnchorSegment(item)}`
+                  )
+                }
                 className="flex items-center gap-2 rounded-xl p-2.5 text-[#3B1C28] transition-colors duration-150 hover:bg-[#FDF2F5] hover:text-[#791F44]"
               >
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#791F44]/40" />
@@ -264,7 +282,10 @@ function HeaderContent() {
 
             <Link
               href={getServiceHref(service.id)}
-              onClick={closeMenus}
+              scroll={false}
+              onClick={() =>
+                handleServiceAnchorNavigation(`service-${service.id}`)
+              }
               className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
             >
               Explore services
@@ -391,7 +412,10 @@ function HeaderContent() {
                             setActiveServiceId(service.id)
                           }
                           onFocus={() => setActiveServiceId(service.id)}
-                          onClick={closeMenus}
+                          scroll={false}
+                          onClick={() =>
+                            handleServiceAnchorNavigation(`service-${service.id}`)
+                          }
                           className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left text-sm transition-all duration-150 ${
                             isActive
                               ? "border-[#F9DDE5] bg-[#FDF2F5] font-semibold text-[#791F44]"
@@ -538,7 +562,10 @@ function HeaderContent() {
                           >
                             <Link
                               href={getServiceHref(service.id)}
-                              onClick={closeMenus}
+                              scroll={false}
+                              onClick={() =>
+                                handleServiceAnchorNavigation(`service-${service.id}`)
+                              }
                               className="min-w-0 flex-1 text-left"
                             >
                               {service.name}

@@ -919,7 +919,7 @@
 
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   ChevronRight,
   ChevronUp,
@@ -941,6 +941,7 @@ import {
   createServiceAnchorSegment,
   getServiceAnchorId,
   getSubserviceAnchorId,
+  SERVICE_ANCHOR_NAVIGATION_EVENT,
 } from "@/lib/serviceAnchors";
 
 type ServicesSectionProps = {
@@ -1766,20 +1767,24 @@ type ServicePanelProps = {
   service: Service;
   serviceNumber: number;
   isActive: boolean;
+  anchorTargetId?: string;
   anchorSubserviceSlug?: string;
   isLoading: boolean;
   error?: string;
   onRetry: () => void;
+  onAnchorTargetRendered: (anchorId: string) => void;
 };
 
 function ServicePanel({
   service,
   serviceNumber,
   isActive,
+  anchorTargetId,
   anchorSubserviceSlug,
   isLoading,
   error,
   onRetry,
+  onAnchorTargetRendered,
 }: ServicePanelProps) {
   const [activeSubService, setActiveSubService] = useState("");
   const [expandedIndex, setExpandedIndex] = useState<number>(0);
@@ -1814,6 +1819,22 @@ function ServicePanel({
   const isHairService = service.id === "hair";
 
   const MainIcon = iconMap[service.icon ?? ""] ?? Sparkles;
+
+  useLayoutEffect(() => {
+    if (!isActive || !anchorTargetId) return;
+
+    const target = document.getElementById(anchorTargetId);
+    if (!target || target.hidden || target.getClientRects().length === 0) return;
+
+    onAnchorTargetRendered(anchorTargetId);
+  }, [
+    anchorTargetId,
+    anchorSubserviceSlug,
+    isActive,
+    onAnchorTargetRendered,
+    selectedSubName,
+    service,
+  ]);
 
   const selectSubcategory = (item: SubService) => {
     const name = getName(item);
@@ -2267,6 +2288,7 @@ export default function ServicesSection({
     serviceId: string;
     subserviceSlug?: string;
   } | null>(null);
+  const [renderedAnchorId, setRenderedAnchorId] = useState<string | null>(null);
   const requestsInFlight = useRef(new Set<string>());
 
   const activeBaseService =
@@ -2275,9 +2297,19 @@ export default function ServicesSection({
     ? serviceTrees[activeBaseService.id] ?? activeBaseService
     : undefined;
 
+  const handleAnchorTargetRendered = useCallback((anchorId: string) => {
+    setRenderedAnchorId(anchorId);
+  }, []);
+
   useEffect(() => {
-    const applyHashTarget = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
+    const applyHashTarget = (anchorId = window.location.hash.slice(1)) => {
+      let id: string;
+
+      try {
+        id = decodeURIComponent(anchorId);
+      } catch {
+        return;
+      }
 
       if (!id.startsWith("service-")) return;
 
@@ -2302,51 +2334,74 @@ export default function ServicesSection({
       });
     };
 
-    applyHashTarget();
-    window.addEventListener("hashchange", applyHashTarget);
-    window.addEventListener("popstate", applyHashTarget);
+    const applyCurrentHashTarget = () => applyHashTarget();
+
+    applyCurrentHashTarget();
+    window.addEventListener("hashchange", applyCurrentHashTarget);
+    window.addEventListener("popstate", applyCurrentHashTarget);
+    const handleServiceAnchorNavigation = (event: Event) => {
+      const anchorId = (event as CustomEvent<string>).detail;
+      if (typeof anchorId === "string") applyHashTarget(anchorId);
+    };
+    window.addEventListener(
+      SERVICE_ANCHOR_NAVIGATION_EVENT,
+      handleServiceAnchorNavigation
+    );
 
     return () => {
-      window.removeEventListener("hashchange", applyHashTarget);
-      window.removeEventListener("popstate", applyHashTarget);
+      window.removeEventListener("hashchange", applyCurrentHashTarget);
+      window.removeEventListener("popstate", applyCurrentHashTarget);
+      window.removeEventListener(
+        SERVICE_ANCHOR_NAVIGATION_EVENT,
+        handleServiceAnchorNavigation
+      );
     };
   }, [services]);
 
   useEffect(() => {
-    if (!anchorTarget || activeService?.id !== anchorTarget.serviceId) return;
+    if (!anchorTarget || renderedAnchorId !== anchorTarget.id) return;
 
+    const headerOffset = 112;
     let animationFrame = 0;
-    let observer: MutationObserver | null = null;
+    let attempts = 0;
+    let cancelled = false;
 
-    const scrollWhenVisible = () => {
+    const scrollAndVerify = () => {
+      if (cancelled) return;
+
       const target = document.getElementById(anchorTarget.id);
+      if (!target || target.hidden || target.getClientRects().length === 0) return;
 
-      if (!target || target.hidden || target.getClientRects().length === 0) {
-        return;
-      }
-
-      cancelAnimationFrame(animationFrame);
-      animationFrame = requestAnimationFrame(() => {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const targetPosition = target.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({
+        top: Math.max(0, targetPosition - headerOffset),
+        behavior: "auto",
       });
-      observer?.disconnect();
+
+      animationFrame = requestAnimationFrame(() => {
+        if (cancelled) return;
+
+        const currentTarget = document.getElementById(anchorTarget.id);
+        if (!currentTarget || currentTarget.getClientRects().length === 0) return;
+
+        const offsetError = Math.abs(
+          currentTarget.getBoundingClientRect().top - headerOffset
+        );
+
+        if (offsetError > 2 && attempts < 6) {
+          attempts += 1;
+          scrollAndVerify();
+        }
+      });
     };
 
-    observer = new MutationObserver(scrollWhenVisible);
-
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["hidden"],
-    });
-    scrollWhenVisible();
+    animationFrame = requestAnimationFrame(scrollAndVerify);
 
     return () => {
+      cancelled = true;
       cancelAnimationFrame(animationFrame);
-      observer?.disconnect();
     };
-  }, [anchorTarget, activeService?.id]);
+  }, [anchorTarget, renderedAnchorId]);
 
   const loadServiceTree = useCallback(async (service: Service) => {
     // Makeup uses the static content in this component and must never call the API.
@@ -2512,6 +2567,11 @@ export default function ServicesSection({
                   service={serviceTrees[service.id] ?? service}
                   serviceNumber={index + 1}
                   isActive={service.id === activeService?.id}
+                  anchorTargetId={
+                    anchorTarget?.serviceId === service.id
+                      ? anchorTarget.id
+                      : undefined
+                  }
                   anchorSubserviceSlug={
                     anchorTarget?.serviceId === service.id
                       ? anchorTarget.subserviceSlug
@@ -2520,6 +2580,7 @@ export default function ServicesSection({
                   isLoading={loadingServiceId === service.id}
                   error={treeErrors[service.id]}
                   onRetry={() => void loadServiceTree(service)}
+                  onAnchorTargetRendered={handleAnchorTargetRendered}
                 />
               ))}
             </div>
