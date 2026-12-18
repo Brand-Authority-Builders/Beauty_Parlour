@@ -1404,15 +1404,15 @@ function ExpandableHairDescription({ description }: { description: string }) {
 function NestedSubserviceList({
   items,
   isHairService = false,
+  defaultExpandFirst = false,
 }: {
   items: SubService[];
   isHairService?: boolean;
+  defaultExpandFirst?: boolean;
 }) {
   const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>(
     {}
   );
-
-  if (items.length === 0) return null;
 
   const visibleItems = isHairService
     ? items.filter((item) => {
@@ -1420,6 +1420,23 @@ function NestedSubserviceList({
         return name !== "process" && !name.endsWith(" process");
       })
     : items;
+
+  const firstItemKey = visibleItems[0]
+    ? `${getName(visibleItems[0])}-0`
+    : "";
+
+  useEffect(() => {
+    if (!defaultExpandFirst || !firstItemKey) return;
+
+    setExpandedItems((current) => {
+      if (current[firstItemKey] !== undefined) return current;
+
+      return {
+        ...current,
+        [firstItemKey]: true,
+      };
+    });
+  }, [defaultExpandFirst, firstItemKey]);
 
   if (visibleItems.length === 0) return null;
 
@@ -1458,6 +1475,8 @@ function NestedSubserviceList({
         const hasExpandableHairDescription =
           isHairService && Boolean(itemDescription);
 
+        const isFirstHairCard = isHairService && index === 0;
+
         return (
           <li
             key={itemKey}
@@ -1480,6 +1499,7 @@ function NestedSubserviceList({
                     size={16}
                     className="mt-1 shrink-0 text-[#b34a68]"
                   />
+
                   <span className="font-bold text-black">
                     {getName(item)}
                   </span>
@@ -1505,32 +1525,39 @@ function NestedSubserviceList({
                   size={16}
                   className="mt-1 shrink-0 text-[#b34a68]"
                 />
+
                 <span className="font-bold text-black">
                   {getName(item)}
                 </span>
               </span>
             )}
 
-            {hasExpandableHairDescription ? (
-              isExpanded && (
-                <div className="pt-1">
+            {hasExpandableHairDescription && isExpanded && (
+              <div className="pt-1">
+                {isFirstHairCard ? (
                   <ExpandableHairDescription
                     description={itemDescription}
                   />
-                </div>
-              )
-            ) : (
-              itemDescription && (
-                <div className="mt-2 text-black">
-                  {isHairService ? (
+                ) : (
+                  <div className="mt-2 text-black">
                     <DescriptionParagraphs
                       description={itemDescription}
                     />
-                  ) : (
-                    <p>{itemDescription}</p>
-                  )}
-                </div>
-              )
+                  </div>
+                )}
+              </div>
+            )}
+
+            {!hasExpandableHairDescription && itemDescription && (
+              <div className="mt-2 text-black">
+                {isHairService ? (
+                  <DescriptionParagraphs
+                    description={itemDescription}
+                  />
+                ) : (
+                  <p>{itemDescription}</p>
+                )}
+              </div>
             )}
 
             {isHairService && processSteps.length > 0 && (
@@ -1995,9 +2022,10 @@ function ServicePanel({
                 {isHairService && detailItems.length > 0 && (
                   <div className="mt-4">
                     <NestedSubserviceList
-                      items={detailItems}
-                      isHairService
-                    />
+  items={detailItems}
+  isHairService
+  defaultExpandFirst
+/>
                   </div>
                 )}
 
