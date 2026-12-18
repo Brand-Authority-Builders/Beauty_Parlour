@@ -921,11 +921,12 @@ function ServicePanel({
           <div className="mt-8 grid grid-cols-1 items-start gap-5 md:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
 
         {/* Subcategories Navigation */}
-        <nav
-          ref={subcategoryNavigationRef}
-          aria-label={`${service.name} subcategories`}
-          className="sticky top-[164px] z-20 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start min-w-0 flex-row gap-2 overflow-x-auto bg-white px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:w-full sm:px-0 md:static md:z-auto md:mx-0 md:h-auto md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:py-0 md:shadow-none"
-        >
+        <div className="sticky top-[164px] z-20 -mx-4 h-fit w-[calc(100%+2rem)] self-start min-w-0 sm:mx-0 sm:w-full md:static md:z-auto md:mx-0 md:h-auto md:w-auto">
+          <nav
+            ref={subcategoryNavigationRef}
+            aria-label={`${service.name} subcategories`}
+            className="flex flex-row gap-2 overflow-x-auto bg-white px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:px-0 md:flex-col md:overflow-visible md:bg-transparent md:py-0 md:shadow-none"
+          >
           {subcategories.length === 0 && (
             <p className="px-2 py-4 text-base leading-6 text-gray-500">
               No subcategories available.
@@ -969,11 +970,12 @@ function ServicePanel({
               </button>
             );
           })}
-        </nav>
-        <MobileScrollProgress
-          scrollContainerRef={subcategoryNavigationRef}
-          className="mx-4 sm:mx-0"
-        />
+          </nav>
+          <MobileScrollProgress
+            scrollContainerRef={subcategoryNavigationRef}
+            className="mx-4 sm:mx-0"
+          />
+        </div>
 
         {/* Subcategory Details */}
         <div className="min-w-0 rounded-xl border border-[#f5eeee] bg-white p-4 shadow-[0_3px_15px_rgba(65,20,40,0.035)] sm:p-6">
@@ -1558,11 +1560,12 @@ export default function ServicesSection({
           <div className="mt-6 grid grid-cols-1 items-start gap-5 md:grid-cols-[210px_minmax(0,1fr)] lg:grid-cols-[230px_minmax(0,1fr)] lg:gap-6">
 
             {/* Main Service Navigation */}
-            <nav
-              ref={mainServiceNavigationRef}
-              aria-label="Main service categories"
-              className="sticky top-[80px] z-30 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start flex-row gap-3 overflow-x-auto bg-[#fffafa] px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:-mx-7 sm:w-[calc(100%+3.5rem)] sm:px-7 md:static md:z-auto md:mx-0 md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:p-0 md:shadow-none"
-            >
+            <div className="sticky top-[80px] z-30 -mx-4 h-fit w-[calc(100%+2rem)] self-start sm:-mx-7 sm:w-[calc(100%+3.5rem)] md:static md:z-auto md:mx-0 md:w-auto">
+              <nav
+                ref={mainServiceNavigationRef}
+                aria-label="Main service categories"
+                className="flex flex-row gap-3 overflow-x-auto bg-[#fffafa] px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:px-7 md:flex-col md:overflow-visible md:bg-transparent md:p-0 md:shadow-none"
+              >
               {services.map((service) => {
                 const Icon = iconMap[service.icon ?? ""] ?? Sparkles;
                 const isActive = activeService?.id === service.id;
@@ -1606,11 +1609,12 @@ export default function ServicesSection({
                   </button>
                 );
               })}
-            </nav>
-            <MobileScrollProgress
-              scrollContainerRef={mainServiceNavigationRef}
-              className="mx-4 sm:mx-7"
-            />
+              </nav>
+              <MobileScrollProgress
+                scrollContainerRef={mainServiceNavigationRef}
+                className="mx-4 sm:mx-7"
+              />
+            </div>
 
             {/* All Service Panels */}
             <div className="min-w-0">
