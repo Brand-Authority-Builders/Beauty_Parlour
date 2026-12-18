@@ -4,6 +4,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ChevronRight,
+  ChevronDown,
+  ChevronUp,
+  CircleDot,
   Flower2,
   Gem,
   Heart,
@@ -69,9 +72,6 @@ const API_BASE_URL = (
 const cardClasses =
   "rounded-xl border border-[#f5eeee] bg-white shadow-[0_3px_15px_rgba(65,20,40,0.035)] sm:rounded-2xl";
 
-const cardTitleClasses =
-  "break-words text-xl font-bold text-[#4a1a2c]";
-
 const bodyTextClasses =
   "text-base leading-[1.8] text-black";
 
@@ -86,9 +86,134 @@ function hasDescription(
   );
 }
 
+function getDescription(item: SubService): string {
+  return hasDescription(item) ? item.description : "";
+}
+
+function getNestedItems(item: SubService): SubService[] {
+  return item.subServices ?? [];
+}
+
+function normalizeDescriptionNewlines(description: string): string {
+  return description.replace(/\\r\\n|\\n|\\r/g, "\n");
+}
+
+function DescriptionParagraphs({ description }: { description: string }) {
+  const paragraphs = normalizeDescriptionNewlines(description)
+    .split(/\r?\n\s*\r?\n/)
+    .map((paragraph) => paragraph.trim())
+    .filter(Boolean);
+
+  return (
+    <>
+      {paragraphs.map((paragraph, index) => (
+        <p
+          key={`${paragraph.slice(0, 40)}-${index}`}
+          className={`text-base leading-[1.8] text-black ${
+            index === 0 ? "" : "mt-4"
+          }`}
+        >
+          {paragraph}
+        </p>
+      ))}
+    </>
+  );
+}
+
+function hasMultipleDescriptionParagraphs(item: SubService): boolean {
+  return (
+    normalizeDescriptionNewlines(getDescription(item))
+      .split(/\r?\n\s*\r?\n/)
+      .map((paragraph) => paragraph.trim())
+      .filter(Boolean).length > 1
+  );
+}
+
+function hasMeaningfulNestedContent(item: SubService): boolean {
+  return Boolean(getDescription(item)) || getNestedItems(item).some(hasMeaningfulNestedContent);
+}
+
+function normalizeDisplayName(item: SubService): string {
+  return item.name.trim().replace(/\s+/g, " ").toLocaleLowerCase();
+}
+
+function appendDescription(description: string, additionalDescription: string): string {
+  if (!additionalDescription || description.includes(additionalDescription)) {
+    return description;
+  }
+
+  return [description, additionalDescription].filter(Boolean).join("\n\n");
+}
+
+function deduplicateByName(
+  items: SubService[],
+  preserveDistinctRecords: (item: SubService) => boolean = () => false
+): SubService[] {
+  const seenIds = new Set<string>();
+  const seenNames = new Set<string>();
+
+  return items.filter((item) => {
+    const name = normalizeDisplayName(item);
+
+    if (seenIds.has(item.id)) return false;
+    seenIds.add(item.id);
+    if (preserveDistinctRecords(item)) return true;
+    if (seenNames.has(name)) return false;
+    seenNames.add(name);
+    return true;
+  });
+}
+
 function isHairProcess(item: SubService): boolean {
-  const name = item.name.trim().toLocaleLowerCase();
+  const name = normalizeDisplayName(item);
   return name === "process" || name.endsWith(" process");
+}
+
+function prepareRemovalCategory(category: SubService): SubService {
+  const children = getNestedItems(category);
+  const process = children.find((child) => child.name === "Process");
+
+  return {
+    ...category,
+    description: appendDescription(
+      getDescription(category),
+      process ? getDescription(process) : ""
+    ),
+    subServices: deduplicateByName(
+      children.filter((child) => child.name !== "Process")
+    ),
+  };
+}
+
+function prepareSkinCategory(category: SubService): SubService {
+  const children = getNestedItems(category);
+  const process = children.find(isHairProcess);
+  const isFacial = normalizeDisplayName(category) === "facial";
+
+  return {
+    ...category,
+    description: appendDescription(
+      getDescription(category),
+      process ? getDescription(process) : ""
+    ),
+    subServices: deduplicateByName(
+      children.filter((child) => !isHairProcess(child)),
+      (child) =>
+        isFacial && normalizeDisplayName(child) === "anti-aging facial"
+    ),
+  };
+}
+
+function prepareServiceTree(serviceId: string, subServices: SubService[]): SubService[] {
+  if (serviceId === "removal") {
+    return subServices.map(prepareRemovalCategory);
+  }
+
+  if (serviceId === "skin") {
+    return deduplicateByName(subServices).map(prepareSkinCategory);
+  }
+
+  return subServices;
 }
 
 const hairCareHeadings = new Set([
@@ -147,81 +272,144 @@ function HairCareReferenceContent({
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Nested sub-services                                                 */
-/* ------------------------------------------------------------------ */
-
-function NestedSubServices({
-  services,
-  depth = 0,
-  combineHairProcessDescriptions = false,
+function NestedSubserviceList({
+  items,
+  isHairService = false,
 }: {
-  services: SubService[];
-  depth?: number;
-  combineHairProcessDescriptions?: boolean;
+  items: SubService[];
+  isHairService?: boolean;
 }) {
-  if (!services.length) return null;
+  const visibleItems = isHairService
+    ? items.filter((item) => !isHairProcess(item))
+    : items;
+
+  if (!visibleItems.length) return null;
 
   return (
-    <div className={depth === 0 ? "mt-4 space-y-4 sm:mt-6" : "mt-3 space-y-3"}>
-      {services.map((item) => {
-        const nestedServices = item.subServices ?? [];
-
-        const processServices = combineHairProcessDescriptions
-          ? nestedServices.filter(isHairProcess)
-          : [];
-
-        const visibleNestedServices = combineHairProcessDescriptions
-          ? nestedServices.filter(
-              (nestedService) => !isHairProcess(nestedService)
+    <ul className="mt-3 space-y-4">
+      {visibleItems.map((item, index) => {
+        const rawNestedItems = getNestedItems(item);
+        const processRecord = isHairService
+          ? rawNestedItems.find(isHairProcess)
+          : undefined;
+        const nestedItems = isHairService
+          ? rawNestedItems.filter((nestedItem) => nestedItem !== processRecord)
+          : rawNestedItems;
+        const itemDescription = isHairService
+          ? appendDescription(
+              getDescription(item),
+              processRecord ? getDescription(processRecord) : ""
             )
-          : nestedServices;
+          : getDescription(item);
+        const processSteps = processRecord ? getNestedItems(processRecord) : [];
 
         return (
-          <div
-            key={item.id}
-            className={
-              depth === 0
-                ? `${cardClasses} p-4 sm:p-6`
-                : "rounded-xl border border-[#f3eeee] bg-white p-4 shadow-[0_1px_6px_rgba(65,20,40,0.04)] sm:p-5"
-            }
+          <li
+            key={`${item.id}-${index}`}
+            className="overflow-hidden rounded-xl border border-[#f3eeee] bg-white p-4 text-base leading-7 text-[#66585d] shadow-[0_1px_6px_rgba(65,20,40,0.04)] transition-colors hover:border-[#ead5db]"
           >
-            <div className="min-w-0 flex-1">
-              <h4 className={cardTitleClasses}>{item.name}</h4>
+            <span className="flex items-start gap-2">
+              <CircleDot size={16} className="mt-1 shrink-0 text-[#b34a68]" />
+              <span className="font-bold text-black">{item.name}</span>
+            </span>
 
-              {hasDescription(item) && (
-                <p
-                  className={`mt-3 whitespace-pre-line break-words ${bodyTextClasses}`}
-                >
-                  {item.description}
-                </p>
-              )}
+            {itemDescription && (
+              <div className="mt-2 text-black">
+                {isHairService ? (
+                  <DescriptionParagraphs description={itemDescription} />
+                ) : (
+                  <p>{itemDescription}</p>
+                )}
+              </div>
+            )}
 
-              {processServices.map(
-                (processService) =>
-                  hasDescription(processService) && (
-                    <p
-                      key={processService.id}
-                      className={`mt-3 whitespace-pre-line break-words ${bodyTextClasses}`}
-                    >
-                      {processService.description}
-                    </p>
-                  )
-              )}
+            {isHairService && processSteps.length > 0 && (
+              <ol className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+                {processSteps.map((step, stepIndex) => (
+                  <li key={`${step.id}-${stepIndex}`}>
+                    {step.name ? (
+                      <>
+                        <span className="font-semibold">{step.name}:</span>{" "}
+                        {getDescription(step)}
+                      </>
+                    ) : (
+                      getDescription(step)
+                    )}
+                  </li>
+                ))}
+              </ol>
+            )}
 
-              {visibleNestedServices.length > 0 && (
-                <NestedSubServices
-                  services={visibleNestedServices}
-                  depth={depth + 1}
-                  combineHairProcessDescriptions={
-                    combineHairProcessDescriptions
-                  }
-                />
-              )}
-            </div>
-          </div>
+            <NestedSubserviceList items={nestedItems} isHairService={isHairService} />
+          </li>
         );
       })}
+    </ul>
+  );
+}
+
+function MakeupStaticContent() {
+  return (
+    <div className="mt-5 max-w-[760px] space-y-5 text-base leading-[1.8] text-black">
+      <p>
+        Makeup refers to substances and products that are applied to the face
+        and body to enhance, highlight, or alter a person&apos;s physical appearance.
+        Women who want to get their makeup done on the face, eyes, and lips for
+        different occasions visit Ritas Beauty World.
+      </p>
+
+      <section>
+        <h4 className="font-bold text-[#4a1a2c]">
+          What are the different types of occasions for which Ritas Beauty World offers makeup?
+        </h4>
+        <p className="mt-2">
+          Makeup artists at Ritas Beauty World provide makeup services mainly
+          for the below-mentioned occasions.
+        </p>
+        <ol className="mt-3 list-decimal space-y-1 pl-6">
+          <li>Daily Wear</li>
+          <li>Social Events</li>
+          <li>Pre-Wedding Events</li>
+          <li>The Wedding Day</li>
+        </ol>
+      </section>
+
+      <section>
+        <h4 className="font-bold text-[#4a1a2c]">
+          What are the different types of makeup that Ritas Beauty World offers?
+        </h4>
+        <p className="mt-2">
+          The main types of makeup that Ritas Beauty World offers are mentioned
+          in the list below.
+        </p>
+        <ol className="mt-3 list-decimal space-y-1 pl-6">
+          <li>Basic or natural makeup</li>
+          <li>Party makeup</li>
+          <li>Bridal makeup</li>
+          <li>Engagement makeup</li>
+          <li>Reception makeup</li>
+          <li>HD makeup</li>
+          <li>Airbrush makeup</li>
+        </ol>
+      </section>
+
+      <section>
+        <h4 className="font-bold text-[#4a1a2c]">
+          What is the process of makeup at Ritas Beauty World?
+        </h4>
+        <p className="mt-2">
+          The process of makeup at Ritas Beauty World involves the
+          below-mentioned steps.
+        </p>
+        <ol className="mt-3 list-decimal space-y-3 pl-6">
+          <li><strong>Step 1:</strong> The Ritas Beauty World owner, Rita Singh, who is a certified makeup artist, consults the customer herself to understand the occasion, outfit, preferred look, coverage, and any reference photographs.</li>
+          <li><strong>Step 2:</strong> Now, a makeup artist is assigned, and they do a skin assessment and consider the customer&apos;s skin type, sensitivity, dryness, oiliness, and visible concerns.</li>
+          <li><strong>Step 3:</strong> Then, the makeup artist cleanses and moisturises the skin appropriately before applying makeup.</li>
+          <li><strong>Step 4:</strong> After skin cleansing, the makeup artist proceeds to apply suitable base products and concealer to create the desired coverage.</li>
+          <li><strong>Step 5:</strong> At this step, the makeup artist applies eye makeup, brow products, blush, contour, highlighter, lip colour, etc., as chosen by the customer.</li>
+          <li><strong>Step 6:</strong> At last, Ritas Beauty World’s makeup artist blends products evenly and checks the makeup in suitable lighting. The artist also confirms with customers if they’re comfortable with the look or need any changes.</li>
+        </ol>
+      </section>
     </div>
   );
 }
@@ -247,6 +435,8 @@ export default function ServiceDetailsSection({
   const items = isMakeupService ? [] : sourceItems;
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [expandedIndex, setExpandedIndex] = useState(0);
+  const [readMoreKey, setReadMoreKey] = useState("");
   const [serviceTree, setServiceTree] = useState<SubService[] | null>(null);
   const [treeDescription, setTreeDescription] = useState<string | null>(null);
   const [massageContent, setMassageContent] =
@@ -257,12 +447,12 @@ export default function ServiceDetailsSection({
   const requestedServiceId = useRef<string | null>(null);
 
   const Icon = serviceIcons[service.icon ?? ""] ?? Gem;
-  const activeItem = items[activeIndex];
+  const displayItems = serviceTree?.map((subService) => subService.name) ?? items;
+  const activeItem = displayItems[activeIndex];
 
   const referenceTitle = hairCareReference?.trim().split(/\r?\n/, 1)[0];
 
   const serviceDescription =
-    (isMakeupService || isMassageService) &&
     typeof treeDescription === "string" &&
     treeDescription.trim().length > 0
       ? treeDescription
@@ -300,11 +490,8 @@ export default function ServiceDetailsSection({
 
       const subServices = result.data.subServices ?? [];
 
-      setServiceTree(subServices);
-
-      if (isMakeupService || isMassageService) {
-        setTreeDescription(result.data.description);
-      }
+      setServiceTree(prepareServiceTree(service.id, subServices));
+      setTreeDescription(result.data.description);
 
       if (isMassageService) {
         const massageServiceOrder = [
@@ -346,11 +533,13 @@ export default function ServiceDetailsSection({
       requestInProgress.current = false;
       setLoading(false);
     }
-  }, [service.id, isMakeupService, isMassageService]);
+  }, [service.id, isMassageService]);
 
   // Reset when the parent service changes.
   useEffect(() => {
     setActiveIndex(0);
+    setExpandedIndex(0);
+    setReadMoreKey("");
     setServiceTree(null);
     setTreeDescription(null);
     setMassageContent(null);
@@ -361,19 +550,17 @@ export default function ServiceDetailsSection({
 
   // Automatically load the hierarchy for the selected service.
   useEffect(() => {
-    if (sourceItems.length > 0 || isMassageService) {
+    if (!isHairReferenceService) {
       void loadServiceTree();
     } else {
       setLoading(false);
     }
-  }, [
-    loadServiceTree,
-    sourceItems.length,
-    isMassageService,
-  ]);
+  }, [loadServiceTree, isHairReferenceService]);
 
   function selectItem(index: number) {
     setActiveIndex(index);
+    setExpandedIndex(0);
+    setReadMoreKey("");
 
     if (serviceTree === null) {
       void loadServiceTree();
@@ -409,21 +596,21 @@ export default function ServiceDetailsSection({
             <span className="h-[4px] w-[4px] rounded-full bg-[#a94c64]" />
           </div>
 
-          <p
-            className={`mx-auto mt-4 max-w-[780px] text-base leading-7 text-black ${
-              isMakeupService || isMassageService
-                ? "whitespace-pre-line"
-                : ""
-            }`}
-          >
-            {serviceDescription}
-          </p>
+          {!isMakeupService && (
+            <p
+              className={`mx-auto mt-4 max-w-[780px] text-base leading-7 text-black ${
+                isMassageService ? "whitespace-pre-line" : ""
+              }`}
+            >
+              {serviceDescription}
+            </p>
+          )}
 
           {!isMakeupService &&
             !isMassageService &&
             !isHairReferenceService && (
               <p className="mx-auto mt-3 max-w-[780px] text-base leading-7 text-black">
-                The {items.length} main types of{" "}
+                The {displayItems.length} main types of{" "}
                 {service.name.toLowerCase()} services offered by Rita&apos;s
                 Beauty World are mentioned below.
               </p>
@@ -472,14 +659,14 @@ export default function ServiceDetailsSection({
           <HairCareReferenceContent reference={hairCareReference!} />
         ) : !isMakeupService ? (
           <div className="mt-6">
-            {items.length > 0 ? (
+            {displayItems.length > 0 ? (
               <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
                 {/* Subcategory Navigation */}
                 <nav
                   aria-label={`${service.title} sub-services`}
                   className="sticky top-[164px] z-20 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start min-w-0 flex-row gap-2 overflow-x-auto bg-white px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:w-full sm:px-0 md:static md:z-auto md:mx-0 md:h-auto md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:py-0 md:shadow-none"
                 >
-                  {items.map((item, index) => {
+                  {displayItems.map((item, index) => {
                     const isActive = activeIndex === index;
 
                     return (
@@ -523,22 +710,18 @@ export default function ServiceDetailsSection({
                   className="min-w-0 rounded-xl border border-[#f5eeee] bg-white p-4 shadow-[0_3px_15px_rgba(65,20,40,0.035)] sm:p-6"
                   aria-live="polite"
                 >
-                  <div className="flex items-start gap-4">
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fdf0f3] text-[#a94c64] sm:h-14 sm:w-14">
-                      <Icon
-                        className="h-5 w-5 sm:h-6 sm:w-6"
-                        strokeWidth={1.7}
-                        aria-hidden="true"
-                      />
-                    </span>
-
-                    <div className="min-w-0">
-                      <h3 className="break-words text-[22px] font-bold leading-tight text-[#4a1a2c] sm:text-2xl">
-                        {activeItem}
-                      </h3>
-                      <span className="mt-2 block h-[3px] w-14 bg-[#a94c64]" />
-                    </div>
+                  <div className="flex items-center gap-2">
+                    <h4 className="text-xl font-bold text-[#4a1a2c]">
+                      {activeIndex + 1}. {activeItem}
+                    </h4>
+                    <Icon
+                      size={20}
+                      strokeWidth={1.8}
+                      className="text-[#a94c64]"
+                      aria-hidden="true"
+                    />
                   </div>
+                  <span className="mt-2 block h-[2px] w-[170px] max-w-full bg-[#d98fa3]" />
 
                   {loading && (
                     <p
@@ -552,39 +735,166 @@ export default function ServiceDetailsSection({
                   {!loading && serviceTree !== null && (
                     <>
                       {activeSubService ? (
-                        <>
-                          {hasDescription(activeSubService) && (
-                            <p
-                              className={`mt-5 whitespace-pre-line break-words ${bodyTextClasses}`}
-                            >
-                              {activeSubService.description}
-                            </p>
-                          )}
+                        (() => {
+                          const isNailCareService = service.id === "nails";
+                          const isSkinService = service.id === "skin";
+                          const isHairService = service.id === "hair";
+                          const rawDetailItems = getNestedItems(activeSubService);
+                          const hairProcessRecord = isHairService
+                            ? rawDetailItems.find(isHairProcess)
+                            : undefined;
+                          const detailItems = isHairService
+                            ? rawDetailItems.filter((item) => item !== hairProcessRecord)
+                            : rawDetailItems;
+                          const subDescription = isHairService
+                            ? appendDescription(
+                                getDescription(activeSubService),
+                                hairProcessRecord ? getDescription(hairProcessRecord) : ""
+                              )
+                            : getDescription(activeSubService);
+                          const hairProcessSteps = hairProcessRecord
+                            ? getNestedItems(hairProcessRecord)
+                            : [];
+                          const accordionItems = isHairService
+                            ? []
+                            : isSkinService
+                              ? detailItems.filter(
+                                  (item) =>
+                                    hasMultipleDescriptionParagraphs(item) ||
+                                    getNestedItems(item).length > 0
+                                )
+                              : detailItems.filter(hasMeaningfulNestedContent);
+                          const pointerItems = isHairService
+                            ? []
+                            : detailItems.filter(
+                                (item) =>
+                                  !accordionItems.includes(item) &&
+                                  item.name.trim().length > 0
+                              );
 
-                          {activeSubService.subServices?.length > 0 ? (
-                            <div className="mt-6 sm:mt-8">
-                              <h4 className="text-xl font-bold text-[#4a1a2c]">
-                                Explore {activeItem}
-                              </h4>
+                          return (
+                            <>
+                              {subDescription && (
+                                <div className="mt-5">
+                                  {isNailCareService || isSkinService || isHairService ? (
+                                    <DescriptionParagraphs description={subDescription} />
+                                  ) : (
+                                    <p className="text-base leading-[1.8] text-black">
+                                      {subDescription}
+                                    </p>
+                                  )}
+                                </div>
+                              )}
 
-                              <span className="mt-2 block h-[2px] w-[170px] max-w-full bg-[#d98fa3]" />
+                              {hairProcessSteps.length > 0 && (
+                                <ol className="mt-4 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
+                                  {hairProcessSteps.map((step, index) => (
+                                    <li key={`${step.id}-${index}`}>
+                                      <span className="font-semibold">{step.name}:</span>{" "}
+                                      {getDescription(step)}
+                                    </li>
+                                  ))}
+                                </ol>
+                              )}
 
-                              <NestedSubServices
-                                services={activeSubService.subServices}
-                                combineHairProcessDescriptions={
-                                  service.id === "hair"
-                                }
-                              />
-                            </div>
-                          ) : (
-                            <p
-                              className={`mt-5 rounded-lg border border-[#f1e6e9] bg-[#fffafb] p-4 ${bodyTextClasses}`}
-                            >
-                              There are no further sub-services in this
-                              category yet.
-                            </p>
-                          )}
-                        </>
+                              {isHairService && detailItems.length > 0 && (
+                                <div className="mt-4">
+                                  <NestedSubserviceList items={detailItems} isHairService />
+                                </div>
+                              )}
+
+                              {pointerItems.length > 0 && (
+                                <div className="mt-4">
+                                  <p className="text-base font-semibold leading-7 text-[#2f2629]">
+                                    The {pointerItems.length} main types of {activeItem?.toLowerCase()} services
+                                    offered by Ritas Beauty Parlour are mentioned below.
+                                  </p>
+                                  <ol className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+                                    {pointerItems.map((item, index) => (
+                                      <li key={`${item.id}-${index}`}>
+                                        <span className="font-medium">{item.name}</span>
+                                      </li>
+                                    ))}
+                                  </ol>
+                                </div>
+                              )}
+
+                              {accordionItems.length > 0 && (
+                                <>
+                                  <p className="mt-4 text-base font-semibold leading-7 text-[#2f2629]">
+                                    The {accordionItems.length} {activeItem?.toLowerCase()} services
+                                    offered by Rita&apos;s Beauty World are mentioned below.
+                                  </p>
+                                  <div className="mt-5">
+                                    {accordionItems.map((item, index) => {
+                                      const key = `${activeItem}-${item.name}-${index}`;
+                                      const isExpanded = expandedIndex === index;
+                                      const isReadMore = readMoreKey === key;
+                                      const nestedItems = getNestedItems(item);
+                                      const itemDescription = getDescription(item);
+                                      const canReadMore =
+                                        index === 0 &&
+                                        (itemDescription.length > 150 || nestedItems.length > 0);
+                                      const shouldTruncate = index === 0 && !isReadMore;
+
+                                      return (
+                                        <section
+                                          key={key}
+                                          className={`mb-3 overflow-hidden rounded-xl border transition-colors ${
+                                            isExpanded
+                                              ? "border-[#f3cdd8] bg-[#fffafb] shadow-[0_3px_12px_rgba(165,46,83,0.07)]"
+                                              : "border-[#f3eeee] bg-white shadow-[0_1px_6px_rgba(65,20,40,0.04)] hover:border-[#ead5db]"
+                                          }`}
+                                        >
+                                          <button
+                                            type="button"
+                                            aria-expanded={isExpanded}
+                                            onClick={() => {
+                                              setExpandedIndex((current) =>
+                                                current === index ? -1 : index
+                                              );
+                                              setReadMoreKey("");
+                                            }}
+                                            className="flex min-h-[52px] w-full items-center justify-between gap-3 px-4 py-3 text-left text-base sm:px-5"
+                                          >
+                                            <span className={`text-base font-bold leading-6 ${isExpanded ? "text-[#8f1f48]" : "text-[#3d3135]"}`}>
+                                              {index + 1}. {item.name}
+                                            </span>
+                                            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${isExpanded ? "border-[#b34a68] text-[#b34a68]" : "border-[#cbb8be] text-[#b9a3aa]"}`}>
+                                              {isExpanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                                            </span>
+                                          </button>
+                                          <div hidden={!isExpanded} className="px-4 pb-4 sm:px-5">
+                                            {itemDescription && (isNailCareService || isSkinService ? (
+                                              <DescriptionParagraphs description={itemDescription} />
+                                            ) : (
+                                              <p className={`text-base leading-7 text-black ${shouldTruncate ? "line-clamp-3" : ""}`}>
+                                                {itemDescription}
+                                              </p>
+                                            ))}
+                                            {nestedItems.length > 0 && isReadMore && (
+                                              <NestedSubserviceList items={nestedItems} isHairService={isHairService} />
+                                            )}
+                                            {canReadMore && (
+                                              <button
+                                                type="button"
+                                                onClick={() => setReadMoreKey((current) => current === key ? "" : key)}
+                                                className="mt-2 inline-flex items-center gap-1 text-base font-bold text-[#8f1f48] hover:underline"
+                                              >
+                                                {isReadMore ? "Read less" : "Read more"}
+                                                {isReadMore ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                                              </button>
+                                            )}
+                                          </div>
+                                        </section>
+                                      );
+                                    })}
+                                  </div>
+                                </>
+                              )}
+                            </>
+                          );
+                        })()
                       ) : (
                         <p
                           className={`mt-5 rounded-lg border border-[#f1e6e9] bg-[#fffafb] p-4 ${bodyTextClasses}`}
@@ -605,12 +915,28 @@ export default function ServiceDetailsSection({
                 </div>
               </div>
             ) : (
-              <p className={`${cardClasses} p-4 sm:p-6 ${bodyTextClasses}`}>
-                Sub-services are not available for this service yet.
-              </p>
+              <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
+                <nav
+                  aria-label={`${service.title} sub-services`}
+                  className="sticky top-[164px] z-20 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start min-w-0 flex-row gap-2 overflow-x-auto bg-white px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:w-full sm:px-0 md:static md:z-auto md:mx-0 md:h-auto md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:py-0 md:shadow-none"
+                >
+                  <p className="px-2 py-4 text-base leading-6 text-gray-500">
+                    No subcategories available.
+                  </p>
+                </nav>
+                <div className="min-w-0 rounded-xl border border-[#f5eeee] bg-white p-4 shadow-[0_3px_15px_rgba(65,20,40,0.035)] sm:p-6">
+                  <p className="rounded-lg border border-[#f1e6e9] p-4 text-base leading-7 text-[#77686c]">
+                    Detailed treatment information is not available yet.
+                  </p>
+                </div>
+              </div>
             )}
           </div>
-        ) : null}
+        ) : (
+          <div className="mx-auto mt-6 max-w-[760px]">
+            <MakeupStaticContent />
+          </div>
+        )}
       </div>
     </section>
   );
