@@ -937,6 +937,11 @@ import {
   CircleDot,
 } from "lucide-react";
 import type { Service, SubService } from "@/types/service";
+import {
+  createServiceAnchorSegment,
+  getServiceAnchorId,
+  getSubserviceAnchorId,
+} from "@/lib/serviceAnchors";
 
 type ServicesSectionProps = {
   services?: Service[];
@@ -986,15 +991,6 @@ const massageServiceOrder = [
 function getName(item: SubService): string {
   if (typeof item === "string") return item;
   return item.name || item.title || "Treatment";
-}
-
-function createAnchorSegment(value: string): string {
-  return value
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
 }
 
 function getDescription(item: SubService): string {
@@ -1069,6 +1065,31 @@ function getSubcategories(service?: Service): SubService[] {
     service.subservices ??
     service.items ??
     []
+  );
+}
+
+function findSubservicePath(
+  items: SubService[],
+  targetSlug: string
+): SubService[] | undefined {
+  for (const item of items) {
+    if (createServiceAnchorSegment(getName(item)) === targetSlug) {
+      return [item];
+    }
+
+    const nestedPath = findSubservicePath(getNestedItems(item), targetSlug);
+    if (nestedPath) return [item, ...nestedPath];
+  }
+}
+
+function containsSubserviceSlug(item: SubService, targetSlug?: string): boolean {
+  if (!targetSlug) return false;
+
+  return (
+    createServiceAnchorSegment(getName(item)) === targetSlug ||
+    getNestedItems(item).some((child) =>
+      containsSubserviceSlug(child, targetSlug)
+    )
   );
 }
 
@@ -1467,10 +1488,14 @@ function ExpandableHairDescription({
 
 function NestedSubserviceList({
   items,
+  serviceId,
+  anchorSubserviceSlug,
   isHairService = false,
   isFirstLevel = true,
 }: {
   items: SubService[];
+  serviceId: string;
+  anchorSubserviceSlug?: string;
   isHairService?: boolean;
   isFirstLevel?: boolean;
 }) {
@@ -1516,7 +1541,9 @@ function NestedSubserviceList({
           ? getNestedItems(processRecord)
           : [];
 
-        const isExpanded = expandedItems[index] ?? false;
+        const isExpanded =
+          containsSubserviceSlug(item, anchorSubserviceSlug) ||
+          (expandedItems[index] ?? false);
 
         const isFirstCard =
           isHairService && isFirstLevel && index === 0;
@@ -1524,7 +1551,8 @@ function NestedSubserviceList({
         return (
           <li
             key={`${getName(item)}-${index}`}
-            className="overflow-hidden rounded-xl border border-[#f3eeee] bg-white p-4 text-base leading-7 text-[#66585d] shadow-[0_1px_6px_rgba(65,20,40,0.04)] transition-colors hover:border-[#ead5db]"
+            id={getSubserviceAnchorId(serviceId, getName(item))}
+            className="scroll-mt-28 overflow-hidden rounded-xl border border-[#f3eeee] bg-white p-4 text-base leading-7 text-[#66585d] shadow-[0_1px_6px_rgba(65,20,40,0.04)] transition-colors hover:border-[#ead5db]"
           >
             {/* Dropdown heading */}
             <button
@@ -1603,6 +1631,8 @@ function NestedSubserviceList({
                 {/* Nested subservices */}
                 <NestedSubserviceList
                   items={nestedItems}
+                  serviceId={serviceId}
+                  anchorSubserviceSlug={anchorSubserviceSlug}
                   isHairService={isHairService}
                   isFirstLevel={false}
                 />
@@ -1757,12 +1787,10 @@ function ServicePanel({
 
   useEffect(() => {
     if (isActive) {
-      const anchoredSubservice = anchorSubserviceSlug
-        ? getSubcategories(service).find(
-            (item) =>
-              createAnchorSegment(getName(item)) === anchorSubserviceSlug
-          )
+      const anchoredPath = anchorSubserviceSlug
+        ? findSubservicePath(getSubcategories(service), anchorSubserviceSlug)
         : undefined;
+      const anchoredSubservice = anchoredPath?.[0];
 
       setActiveSubService(anchoredSubservice ? getName(anchoredSubservice) : "");
       setExpandedIndex(0);
@@ -1801,7 +1829,7 @@ function ServicePanel({
 
   return (
     <article
-      id={`service-${service.id}`}
+      id={getServiceAnchorId(service.id)}
       hidden={!isActive}
       className="scroll-mt-28 min-w-0 rounded-2xl bg-white p-5 shadow-[0_6px_30px_rgba(65,20,40,0.06)] sm:p-7 lg:p-9"
     >
@@ -1862,7 +1890,11 @@ function ServicePanel({
           </p>
           <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
             {subcategories.map((subService) => (
-              <li key={typeof subService === "string" ? subService : subService.id}>
+              <li
+                key={typeof subService === "string" ? subService : subService.id}
+                id={getSubserviceAnchorId(service.id, getName(subService))}
+                className="scroll-mt-28"
+              >
                 {getName(subService)}
               </li>
             ))}
@@ -2003,7 +2035,7 @@ function ServicePanel({
             return (
               <div
                 key={`${subName}-${subIndex}`}
-                id={`service-${service.id}-${createAnchorSegment(subName)}`}
+                id={getSubserviceAnchorId(service.id, subName)}
                 hidden={!isSelectedSub}
                 className="scroll-mt-28"
               >
@@ -2055,9 +2087,11 @@ function ServicePanel({
                 {isHairService && detailItems.length > 0 && (
                   <div className="mt-4">
                     <NestedSubserviceList
-  items={detailItems}
-  isHairService
-/>
+                      items={detailItems}
+                      serviceId={service.id}
+                      anchorSubserviceSlug={anchorSubserviceSlug}
+                      isHairService
+                    />
                   </div>
                 )}
 
@@ -2071,7 +2105,11 @@ function ServicePanel({
 
                     <ol className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
                       {pointerItems.map((item, index) => (
-                        <li key={`${getName(item)}-${index}`}>
+                        <li
+                          key={`${getName(item)}-${index}`}
+                          id={getSubserviceAnchorId(service.id, getName(item))}
+                          className="scroll-mt-28"
+                        >
                           <span className="font-medium">{getName(item)}</span>
                         </li>
                       ))}
@@ -2091,8 +2129,12 @@ function ServicePanel({
                   {accordionItems.map((item, index) => {
                     const name = getName(item);
                     const key = `${subName}-${name}-${index}`;
-                    const isExpanded = expandedIndex === index;
-                    const isReadMore = readMoreKey === key;
+                    const isExpanded =
+                      expandedIndex === index ||
+                      containsSubserviceSlug(item, anchorSubserviceSlug);
+                    const isReadMore =
+                      readMoreKey === key ||
+                      containsSubserviceSlug(item, anchorSubserviceSlug);
                     const nestedItems = getNestedItems(item);
 
                     const itemDescription = getDescription(item);
@@ -2106,7 +2148,8 @@ function ServicePanel({
                     return (
                       <section
                         key={key}
-                        className={`mb-3 overflow-hidden rounded-xl border transition-colors ${
+                        id={getSubserviceAnchorId(service.id, name)}
+                        className={`scroll-mt-28 mb-3 overflow-hidden rounded-xl border transition-colors ${
                           isExpanded
                             ? "border-[#f3cdd8] bg-[#fffafb] shadow-[0_3px_12px_rgba(165,46,83,0.07)]"
                             : "border-[#f3eeee] bg-white shadow-[0_1px_6px_rgba(65,20,40,0.04)] hover:border-[#ead5db]"
@@ -2160,7 +2203,12 @@ function ServicePanel({
                           ))}
 
                           {nestedItems.length > 0 && isReadMore && (
-                            <NestedSubserviceList items={nestedItems} isHairService={isHairService} />
+                            <NestedSubserviceList
+                              items={nestedItems}
+                              serviceId={service.id}
+                              anchorSubserviceSlug={anchorSubserviceSlug}
+                              isHairService={isHairService}
+                            />
                           )}
 
                           {canReadMore && (
@@ -2256,32 +2304,35 @@ export default function ServicesSection({
 
     applyHashTarget();
     window.addEventListener("hashchange", applyHashTarget);
+    window.addEventListener("popstate", applyHashTarget);
 
-    return () => window.removeEventListener("hashchange", applyHashTarget);
+    return () => {
+      window.removeEventListener("hashchange", applyHashTarget);
+      window.removeEventListener("popstate", applyHashTarget);
+    };
   }, [services]);
 
   useEffect(() => {
     if (!anchorTarget || activeService?.id !== anchorTarget.serviceId) return;
 
+    let animationFrame = 0;
     let observer: MutationObserver | null = null;
-    const animationFrame = requestAnimationFrame(() => {
+
+    const scrollWhenVisible = () => {
       const target = document.getElementById(anchorTarget.id);
 
-      if (target && !target.hidden) {
-        target.scrollIntoView({ behavior: "smooth", block: "start" });
-        observer?.disconnect();
+      if (!target || target.hidden || target.getClientRects().length === 0) {
+        return;
       }
-    });
-
-    observer = new MutationObserver(() => {
-      const target = document.getElementById(anchorTarget.id);
-
-      if (!target || target.hidden) return;
 
       cancelAnimationFrame(animationFrame);
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      animationFrame = requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
       observer?.disconnect();
-    });
+    };
+
+    observer = new MutationObserver(scrollWhenVisible);
 
     observer.observe(document.body, {
       childList: true,
@@ -2289,6 +2340,7 @@ export default function ServicesSection({
       attributes: true,
       attributeFilter: ["hidden"],
     });
+    scrollWhenVisible();
 
     return () => {
       cancelAnimationFrame(animationFrame);

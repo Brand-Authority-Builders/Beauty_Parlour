@@ -6,6 +6,11 @@ import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import {
+  createServiceAnchorSegment,
+  getServiceHref,
+  getSubserviceHref,
+} from "@/lib/serviceAnchors";
+import {
   ChevronDown,
   ChevronRight,
   Phone,
@@ -35,23 +40,6 @@ type ServicesResponse = {
 const API_URL = (
   process.env.NEXT_PUBLIC_API_URL || ""
 ).replace(/\/+$/, "");
-
-function createSlug(name: string) {
-  return name
-    .toLowerCase()
-    .trim()
-    .replace(/&/g, "and")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-function getServiceHref(service: Service) {
-  return `/#service-${service.id}`;
-}
-
-function getSubserviceHref(service: Service, subservice: string) {
-  return `/#service-${service.id}-${createSlug(subservice)}`;
-}
 
 export default function Header() {
   return (
@@ -227,7 +215,7 @@ function HeaderContent() {
       return (
         <div className={mobile ? "px-4 pb-4" : "pl-2"}>
           <Link
-            href={getServiceHref(service)}
+            href={getServiceHref(service.id)}
             onClick={closeMenus}
             className="inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
           >
@@ -258,7 +246,7 @@ function HeaderContent() {
             {items.map((item, index) => (
               <Link
                 key={`${service.id}-${item}-${index}`}
-                href={getSubserviceHref(service, item)}
+                href={getSubserviceHref(service.id, item)}
                 onClick={closeMenus}
                 className="flex items-center gap-2 rounded-xl p-2.5 text-[#3B1C28] transition-colors duration-150 hover:bg-[#FDF2F5] hover:text-[#791F44]"
               >
@@ -275,7 +263,7 @@ function HeaderContent() {
             </p>
 
             <Link
-              href={getServiceHref(service)}
+              href={getServiceHref(service.id)}
               onClick={closeMenus}
               className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
             >
@@ -393,12 +381,12 @@ function HeaderContent() {
                     {allServices.map((service) => {
                       const isActive = activeService?.id === service.id;
                       const isCurrent =
-                        currentServiceSlug === createSlug(service.name);
+                        currentServiceSlug === createServiceAnchorSegment(service.name);
 
                       return (
                         <Link
                           key={service.id}
-                          href={getServiceHref(service)}
+                          href={getServiceHref(service.id)}
                           onMouseEnter={() =>
                             setActiveServiceId(service.id)
                           }
@@ -534,7 +522,7 @@ function HeaderContent() {
                         mobileActiveServiceId === service.id;
 
                       const isCurrent =
-                        currentServiceSlug === createSlug(service.name);
+                        currentServiceSlug === createServiceAnchorSegment(service.name);
 
                       return (
                         <div
@@ -549,7 +537,7 @@ function HeaderContent() {
                             }`}
                           >
                             <Link
-                              href={getServiceHref(service)}
+                              href={getServiceHref(service.id)}
                               onClick={closeMenus}
                               className="min-w-0 flex-1 text-left"
                             >
