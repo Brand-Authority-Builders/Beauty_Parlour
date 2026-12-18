@@ -220,82 +220,158 @@ function HeaderContent() {
     };
   }, [pathname]);
 
-  function renderSubServices(service: Service, mobile = false) {
-    if (service.id === "makeup") {
-      return (
-        <div className={mobile ? "px-4 pb-4" : "pl-2"}>
+//   function renderSubServices(service: Service, mobile = false) {
+//     if (service.id === "makeup") {
+//       return (
+//         <div className={mobile ? "px-4 pb-4" : "pl-2"}>
+//           <Link
+//             href={getServiceHref(service.id)}
+//             scroll={false}
+//             onClick={() =>
+//               handleServiceAnchorNavigation(`service-${service.id}`)
+//             }
+//             className="inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
+//           >
+//             Explore services
+//             <ChevronRight size={15} />
+//           </Link>
+//         </div>
+//       );
+//     }
+
+//     const items = Array.isArray(service.items) ? service.items : [];
+
+//     return (
+//       <div className={mobile ? "px-4 pb-4" : "pl-2"}>
+//         <div className="mb-3 flex items-center justify-between border-b border-[#F4E9ED] pb-3">
+//           {!mobile && (
+//   <div className="mb-3 flex items-center justify-between border-b border-[#F4E9ED] pb-3">
+//     <h4 className="flex items-center gap-2 text-sm font-bold tracking-wide text-[#6E2A44]">
+//       <span className="h-2 w-2 rounded-full bg-[#791F44]" />
+//       {service.name} Services
+//     </h4>
+//   </div>
+// )}
+//         </div>
+
+//         {items.length > 0 ? (
+//           <div className="grid grid-cols-1 gap-1 text-sm sm:grid-cols-2">
+//             {items.map((item, index) => (
+//               <Link
+//                 key={`${service.id}-${item}-${index}`}
+//                 href={getSubserviceHref(service.id, item)}
+//                 scroll={false}
+//                 onClick={() =>
+//                   handleServiceAnchorNavigation(
+//                     `service-${service.id}-${createServiceAnchorSegment(item)}`
+//                   )
+//                 }
+//                 className="flex items-center gap-2 rounded-xl p-2.5 text-[#3B1C28] transition-colors duration-150 hover:bg-[#FDF2F5] hover:text-[#791F44]"
+//               >
+//                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#791F44]/40" />
+//                 <span className="font-medium">{item}</span>
+//               </Link>
+//             ))}
+//           </div>
+//         ) : (
+//           <div className="rounded-xl bg-[#FAF7F8] p-4">
+//             <p className="text-sm leading-6 text-[#966072]">
+//               {service.description ||
+//                 `Explore our ${service.name.toLowerCase()} services.`}
+//             </p>
+
+//             <Link
+//               href={getServiceHref(service.id)}
+//               scroll={false}
+//               onClick={() =>
+//                 handleServiceAnchorNavigation(`service-${service.id}`)
+//               }
+//               className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
+//             >
+//               Explore services
+//               <ChevronRight size={15} />
+//             </Link>
+//           </div>
+//         )}
+//       </div>
+//     );
+//   }
+
+function renderSubServices(service: Service, mobile = false) {
+  if (service.id === "makeup") {
+    return (
+      <div className={mobile ? "px-4 pb-4" : "pl-2"}>
+        <Link
+          href={getServiceHref(service.id)}
+          scroll={false}
+          onClick={() =>
+            handleServiceAnchorNavigation(`service-${service.id}`)
+          }
+          className="inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
+        >
+          Explore services
+          <ChevronRight size={15} />
+        </Link>
+      </div>
+    );
+  }
+
+  const items = Array.isArray(service.items) ? service.items : [];
+
+  return (
+    <div className={mobile ? "px-4 pb-4" : "pl-2"}>
+      {/* Service Heading - Single Divider */}
+      {!mobile && (
+        <div className="mb-2 border-b border-[#F4E9ED] pb-2">
+          <h4 className="text-sm font-bold tracking-wide text-[#6E2A44]">
+            {service.name} Services
+          </h4>
+        </div>
+      )}
+
+      {/* Sub-services - No Border */}
+      {items.length > 0 ? (
+        <div className="grid grid-cols-1 gap-1 text-sm sm:grid-cols-2">
+          {items.map((item, index) => (
+            <Link
+              key={`${service.id}-${item}-${index}`}
+              href={getSubserviceHref(service.id, item)}
+              scroll={false}
+              onClick={() =>
+                handleServiceAnchorNavigation(
+                  `service-${service.id}-${createServiceAnchorSegment(item)}`
+                )
+              }
+              className="flex items-center gap-2 rounded-xl p-2.5 text-[#3B1C28] transition-colors duration-150 hover:bg-[#FDF2F5] hover:text-[#791F44]"
+            >
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#791F44]/40" />
+              <span className="font-medium">{item}</span>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-xl bg-[#FAF7F8] p-4">
+          <p className="text-sm leading-6 text-[#966072]">
+            {service.description ||
+              `Explore our ${service.name.toLowerCase()} services.`}
+          </p>
+
           <Link
             href={getServiceHref(service.id)}
             scroll={false}
             onClick={() =>
               handleServiceAnchorNavigation(`service-${service.id}`)
             }
-            className="inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
+            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
           >
             Explore services
             <ChevronRight size={15} />
           </Link>
         </div>
-      );
-    }
-
-    const items = Array.isArray(service.items) ? service.items : [];
-
-    return (
-      <div className={mobile ? "px-4 pb-4" : "pl-2"}>
-        <div className="mb-3 flex items-center justify-between border-b border-[#F4E9ED] pb-3">
-          {!mobile && (
-  <div className="mb-3 flex items-center justify-between border-b border-[#F4E9ED] pb-3">
-    <h4 className="flex items-center gap-2 text-sm font-bold tracking-wide text-[#6E2A44]">
-      <span className="h-2 w-2 rounded-full bg-[#791F44]" />
-      {service.name} Services
-    </h4>
-  </div>
-)}
-        </div>
-
-        {items.length > 0 ? (
-          <div className="grid grid-cols-1 gap-1 text-sm sm:grid-cols-2">
-            {items.map((item, index) => (
-              <Link
-                key={`${service.id}-${item}-${index}`}
-                href={getSubserviceHref(service.id, item)}
-                scroll={false}
-                onClick={() =>
-                  handleServiceAnchorNavigation(
-                    `service-${service.id}-${createServiceAnchorSegment(item)}`
-                  )
-                }
-                className="flex items-center gap-2 rounded-xl p-2.5 text-[#3B1C28] transition-colors duration-150 hover:bg-[#FDF2F5] hover:text-[#791F44]"
-              >
-                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#791F44]/40" />
-                <span className="font-medium">{item}</span>
-              </Link>
-            ))}
-          </div>
-        ) : (
-          <div className="rounded-xl bg-[#FAF7F8] p-4">
-            <p className="text-sm leading-6 text-[#966072]">
-              {service.description ||
-                `Explore our ${service.name.toLowerCase()} services.`}
-            </p>
-
-            <Link
-              href={getServiceHref(service.id)}
-              scroll={false}
-              onClick={() =>
-                handleServiceAnchorNavigation(`service-${service.id}`)
-              }
-              className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#791F44] hover:underline"
-            >
-              Explore services
-              <ChevronRight size={15} />
-            </Link>
-          </div>
-        )}
-      </div>
-    );
-  }
+      )}
+    </div>
+  );
+}
 
   function ServicesLoadingState() {
     if (loading) {
