@@ -128,7 +128,8 @@ export default function WhoWeServeSection() {
           </div>
 
           
-<div className="max-h-[500px] w-full overflow-auto rounded-xl border border-[#eee3e7]">
+
+<div className="w-full overflow-x-auto overflow-y-visible rounded-xl border border-[#eee3e7]">
   <table className="w-full min-w-[650px] border-collapse text-left">
     <thead className="sticky top-0 z-20">
       <tr>
@@ -160,6 +161,7 @@ export default function WhoWeServeSection() {
     </tbody>
   </table>
 </div>
+
 
         </div>
 
