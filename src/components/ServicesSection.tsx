@@ -1530,14 +1530,13 @@ function NestedSubserviceList({
               className="flex w-full items-center justify-between gap-3 text-left"
             >
               <span className="flex min-w-0 items-start gap-2">
-                <CircleDot
-                  size={16}
-                  className="mt-1 shrink-0 text-[#b34a68]"
-                />
+                <span className="shrink-0 font-bold text-[#b34a68]">
+  {index + 1}.
+</span>
 
-                <span className="font-bold text-black">
-                  {getName(item)}
-                </span>
+                <span className="font-bold text-[#b34a68]">
+  {getName(item)}
+</span>
               </span>
 
               <span
