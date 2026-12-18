@@ -46,7 +46,11 @@ function createSlug(name: string) {
 }
 
 function getServiceHref(service: Service) {
-  return `/service/${createSlug(service.name)}#service-details`;
+  return `/#service-${service.id}`;
+}
+
+function getSubserviceHref(service: Service, subservice: string) {
+  return `/#service-${service.id}-${createSlug(subservice)}`;
 }
 
 export default function Header() {
@@ -254,7 +258,7 @@ function HeaderContent() {
             {items.map((item, index) => (
               <Link
                 key={`${service.id}-${item}-${index}`}
-                href={getServiceHref(service)}
+                href={getSubserviceHref(service, item)}
                 onClick={closeMenus}
                 className="flex items-center gap-2 rounded-xl p-2.5 text-[#3B1C28] transition-colors duration-150 hover:bg-[#FDF2F5] hover:text-[#791F44]"
               >
@@ -392,14 +396,14 @@ function HeaderContent() {
                         currentServiceSlug === createSlug(service.name);
 
                       return (
-                        <button
+                        <Link
                           key={service.id}
-                          type="button"
+                          href={getServiceHref(service)}
                           onMouseEnter={() =>
                             setActiveServiceId(service.id)
                           }
                           onFocus={() => setActiveServiceId(service.id)}
-                          onClick={() => setActiveServiceId(service.id)}
+                          onClick={closeMenus}
                           className={`flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left text-sm transition-all duration-150 ${
                             isActive
                               ? "border-[#F9DDE5] bg-[#FDF2F5] font-semibold text-[#791F44]"
@@ -417,7 +421,7 @@ function HeaderContent() {
                                 : "text-[#A2697E]"
                             }
                           />
-                        </button>
+                        </Link>
                       );
                     })}
                   </div>
@@ -537,28 +541,39 @@ function HeaderContent() {
                           key={service.id}
                           className="overflow-hidden rounded-xl"
                         >
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setMobileActiveServiceId((current) =>
-                                current === service.id ? "" : service.id
-                              )
-                            }
-                            aria-expanded={isActive}
-                            className={`flex w-full items-center justify-between px-4 py-3 text-left text-sm transition ${
+                          <div
+                            className={`flex items-center px-4 py-3 text-sm transition ${
                               isActive || isCurrent
                                 ? "bg-[#FDF2F5] font-semibold text-[#791F44]"
                                 : "text-[#4A2835] hover:bg-[#FAF7F8]"
                             }`}
                           >
-                            {service.name}
-                            <ChevronDown
-                              size={16}
-                              className={`transition-transform duration-200 ${
-                                isActive ? "rotate-180" : ""
-                              }`}
-                            />
-                          </button>
+                            <Link
+                              href={getServiceHref(service)}
+                              onClick={closeMenus}
+                              className="min-w-0 flex-1 text-left"
+                            >
+                              {service.name}
+                            </Link>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setMobileActiveServiceId((current) =>
+                                  current === service.id ? "" : service.id
+                                )
+                              }
+                              aria-label={`${isActive ? "Hide" : "Show"} ${service.name} sub-services`}
+                              aria-expanded={isActive}
+                              className="-mr-2 p-1"
+                            >
+                              <ChevronDown
+                                size={16}
+                                className={`transition-transform duration-200 ${
+                                  isActive ? "rotate-180" : ""
+                                }`}
+                              />
+                            </button>
+                          </div>
 
                           {isActive && (
                             <div className="border-t border-[#F4E9ED] bg-white pt-3">

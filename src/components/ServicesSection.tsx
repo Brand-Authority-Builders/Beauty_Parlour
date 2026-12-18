@@ -988,6 +988,15 @@ function getName(item: SubService): string {
   return item.name || item.title || "Treatment";
 }
 
+function createAnchorSegment(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 function getDescription(item: SubService): string {
   if (
     typeof item === "string" ||
@@ -1727,6 +1736,7 @@ type ServicePanelProps = {
   service: Service;
   serviceNumber: number;
   isActive: boolean;
+  anchorSubserviceSlug?: string;
   isLoading: boolean;
   error?: string;
   onRetry: () => void;
@@ -1736,6 +1746,7 @@ function ServicePanel({
   service,
   serviceNumber,
   isActive,
+  anchorSubserviceSlug,
   isLoading,
   error,
   onRetry,
@@ -1746,11 +1757,18 @@ function ServicePanel({
 
   useEffect(() => {
     if (isActive) {
-      setActiveSubService("");
+      const anchoredSubservice = anchorSubserviceSlug
+        ? getSubcategories(service).find(
+            (item) =>
+              createAnchorSegment(getName(item)) === anchorSubserviceSlug
+          )
+        : undefined;
+
+      setActiveSubService(anchoredSubservice ? getName(anchoredSubservice) : "");
       setExpandedIndex(0);
       setReadMoreKey("");
     }
-  }, [isActive]);
+  }, [isActive, anchorSubserviceSlug, service]);
 
   const subcategories = getSubcategories(service);
 
@@ -1785,7 +1803,7 @@ function ServicePanel({
     <article
       id={`service-${service.id}`}
       hidden={!isActive}
-      className="min-w-0 rounded-2xl bg-white p-5 shadow-[0_6px_30px_rgba(65,20,40,0.06)] sm:p-7 lg:p-9"
+      className="scroll-mt-28 min-w-0 rounded-2xl bg-white p-5 shadow-[0_6px_30px_rgba(65,20,40,0.06)] sm:p-7 lg:p-9"
     >
       {/* Service Heading */}
       <div className="flex items-start gap-4">
@@ -1983,7 +2001,12 @@ function ServicePanel({
                 );
 
             return (
-              <div key={`${subName}-${subIndex}`} hidden={!isSelectedSub}>
+              <div
+                key={`${subName}-${subIndex}`}
+                id={`service-${service.id}-${createAnchorSegment(subName)}`}
+                hidden={!isSelectedSub}
+                className="scroll-mt-28"
+              >
 
                 {/* Subcategory Heading */}
                 <div className="flex items-center gap-2">
@@ -2191,6 +2214,11 @@ export default function ServicesSection({
   const [serviceTrees, setServiceTrees] = useState<Record<string, Service>>({});
   const [loadingServiceId, setLoadingServiceId] = useState<string | null>(null);
   const [treeErrors, setTreeErrors] = useState<Record<string, string>>({});
+  const [anchorTarget, setAnchorTarget] = useState<{
+    id: string;
+    serviceId: string;
+    subserviceSlug?: string;
+  } | null>(null);
   const requestsInFlight = useRef(new Set<string>());
 
   const activeBaseService =
@@ -2198,6 +2226,75 @@ export default function ServicesSection({
   const activeService = activeBaseService
     ? serviceTrees[activeBaseService.id] ?? activeBaseService
     : undefined;
+
+  useEffect(() => {
+    const applyHashTarget = () => {
+      const id = decodeURIComponent(window.location.hash.slice(1));
+
+      if (!id.startsWith("service-")) return;
+
+      const match = services
+        .map((service) => ({
+          service,
+          prefix: `service-${service.id}`,
+        }))
+        .find(({ prefix }) => id === prefix || id.startsWith(`${prefix}-`));
+
+      if (!match) return;
+
+      const subserviceSlug = id
+        .slice(match.prefix.length)
+        .replace(/^-/, "") || undefined;
+
+      setActiveServiceId(match.service.id);
+      setAnchorTarget({
+        id,
+        serviceId: match.service.id,
+        subserviceSlug,
+      });
+    };
+
+    applyHashTarget();
+    window.addEventListener("hashchange", applyHashTarget);
+
+    return () => window.removeEventListener("hashchange", applyHashTarget);
+  }, [services]);
+
+  useEffect(() => {
+    if (!anchorTarget || activeService?.id !== anchorTarget.serviceId) return;
+
+    let observer: MutationObserver | null = null;
+    const animationFrame = requestAnimationFrame(() => {
+      const target = document.getElementById(anchorTarget.id);
+
+      if (target && !target.hidden) {
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        observer?.disconnect();
+      }
+    });
+
+    observer = new MutationObserver(() => {
+      const target = document.getElementById(anchorTarget.id);
+
+      if (!target || target.hidden) return;
+
+      cancelAnimationFrame(animationFrame);
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      observer?.disconnect();
+    });
+
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["hidden"],
+    });
+
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      observer?.disconnect();
+    };
+  }, [anchorTarget, activeService?.id]);
 
   const loadServiceTree = useCallback(async (service: Service) => {
     // Makeup uses the static content in this component and must never call the API.
@@ -2363,6 +2460,11 @@ export default function ServicesSection({
                   service={serviceTrees[service.id] ?? service}
                   serviceNumber={index + 1}
                   isActive={service.id === activeService?.id}
+                  anchorSubserviceSlug={
+                    anchorTarget?.serviceId === service.id
+                      ? anchorTarget.subserviceSlug
+                      : undefined
+                  }
                   isLoading={loadingServiceId === service.id}
                   error={treeErrors[service.id]}
                   onRetry={() => void loadServiceTree(service)}
