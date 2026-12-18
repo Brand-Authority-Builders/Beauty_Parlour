@@ -49,13 +49,13 @@ export default function HeroContent({ data }: Props) {
       {/* Dark Background Overlay */}
       <div
         aria-hidden="true"
-        className={`absolute left-0 top-0 z-[-1] w-full bg-black/55 ${heroBackgroundHeight}`}
+        className={`absolute left-0 top-0 z-[-1] w-full bg-black/25 ${heroBackgroundHeight}`}
       />
 
       {/* Gradient Overlay */}
       <div
         aria-hidden="true"
-        className={`absolute left-0 top-0 z-[-1] w-full bg-gradient-to-r from-black/85 via-black/60 to-black/25 ${heroBackgroundHeight}`}
+        className={`absolute left-0 top-0 z-[-1] w-full bg-gradient-to-r from-black/55 via-black/30 to-black/10 ${heroBackgroundHeight}`}
       />
 
       {/* Hero Content */}
