@@ -316,7 +316,16 @@ function renderSubServices(service: Service, mobile = false) {
     );
   }
 
-  const items = Array.isArray(service.items) ? service.items : [];
+  const items =
+  service.id === "hair-removal"
+    ? (Array.isArray(service.items)
+        ? service.items.filter((item) =>
+            ["Threading (epilation)", "Waxing"].includes(item)
+          )
+        : [])
+    : Array.isArray(service.items)
+      ? service.items
+      : [];
 
   return (
     <div className={mobile ? "px-4 pb-4" : "pl-2"}>
