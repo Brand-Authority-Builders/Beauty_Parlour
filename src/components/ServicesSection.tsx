@@ -797,6 +797,7 @@ function ServicePanel({
   const [expandedIndex, setExpandedIndex] = useState<number>(0);
   const [readMoreKey, setReadMoreKey] = useState("");
   const subcategoryNavigationRef = useRef<HTMLElement | null>(null);
+  const activeSubserviceHeadingRef = useRef<HTMLHeadingElement | null>(null);
 
   useEffect(() => {
     if (isActive) {
@@ -841,6 +842,32 @@ function ServicePanel({
 
     return () => cancelAnimationFrame(animationFrame);
   }, [isActive, selectedSubName, service]);
+
+  useLayoutEffect(() => {
+    if (
+      !isActive ||
+      anchorTargetId !== getServiceAnchorId(service.id) ||
+      window.innerWidth >= 768
+    ) {
+      return;
+    }
+
+    const heading = activeSubserviceHeadingRef.current;
+    if (!heading) return;
+
+    const header = document.querySelector<HTMLElement>(
+      'header[class*="sticky"][class*="top-0"]'
+    );
+    const headerHeight = header?.getBoundingClientRect().height ?? 0;
+
+    window.scrollTo({
+      top: Math.max(
+        0,
+        heading.getBoundingClientRect().top + window.scrollY - headerHeight
+      ),
+      behavior: "auto",
+    });
+  }, [anchorTargetId, isActive, selectedSubName, service]);
 
   useLayoutEffect(() => {
     if (!isActive || !anchorTargetId) return;
@@ -1110,9 +1137,7 @@ const subDescription = isHairTreatment
                 {/* Subcategory Heading */}
                 <div className="flex items-center gap-2">
                   <h4
-                    data-active-subservice-heading={
-                      isSelectedSub ? "true" : undefined
-                    }
+                    ref={isSelectedSub ? activeSubserviceHeadingRef : null}
                     className="text-xl font-bold text-[#4a1a2c]"
                   >
                     {subIndex + 1}. {subName}
@@ -1464,31 +1489,17 @@ export default function ServicesSection({
 
   useEffect(() => {
     if (!anchorTarget || renderedAnchorId !== anchorTarget.id) return;
+    if (window.innerWidth < 768 && !anchorTarget.subserviceSlug) return;
 
     const headerOffset = 112;
     let animationFrame = 0;
     let attempts = 0;
     let cancelled = false;
 
-    const getScrollTarget = () => {
-      const target = document.getElementById(anchorTarget.id);
-      if (!target) return null;
-
-      if (window.innerWidth >= 768 || anchorTarget.subserviceSlug) {
-        return target;
-      }
-
-      return (
-        target.querySelector<HTMLElement>(
-          '[data-active-subservice-heading="true"]'
-        ) ?? target
-      );
-    };
-
     const scrollAndVerify = () => {
       if (cancelled) return;
 
-      const target = getScrollTarget();
+      const target = document.getElementById(anchorTarget.id);
       if (!target || target.hidden || target.getClientRects().length === 0) return;
 
       const targetPosition = target.getBoundingClientRect().top + window.scrollY;
@@ -1500,7 +1511,7 @@ export default function ServicesSection({
       animationFrame = requestAnimationFrame(() => {
         if (cancelled) return;
 
-        const currentTarget = getScrollTarget();
+        const currentTarget = document.getElementById(anchorTarget.id);
         if (!currentTarget || currentTarget.getClientRects().length === 0) return;
 
         const offsetError = Math.abs(
