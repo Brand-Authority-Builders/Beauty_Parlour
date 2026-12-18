@@ -132,11 +132,11 @@ export default function WhoWeServeSection() {
               <table className="w-full min-w-[650px] border-collapse text-left">
                 <thead>
                   <tr>
-                    <th className="sticky top-0 z-20 w-[25%] border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
+                    <th className="w-[25%] border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
                       Locality
                     </th>
 
-                    <th className="sticky top-0 z-20 border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
+                    <th className="border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
                       Main Areas
                     </th>
                   </tr>
