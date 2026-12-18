@@ -127,44 +127,40 @@ export default function WhoWeServeSection() {
             </p>
           </div>
 
-          <div className="overflow-x-auto overflow-y-visible rounded-xl border border-[#eee3e7]">
-            <div>
-              <table className="w-full min-w-[650px] border-collapse text-left">
-                <thead>
-                  <tr>
-                    <th className="w-[25%] border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
-                      Locality
-                    </th>
+          
+<div className="max-h-[500px] w-full overflow-auto rounded-xl border border-[#eee3e7]">
+  <table className="w-full min-w-[650px] border-collapse text-left">
+    <thead className="sticky top-0 z-20">
+      <tr>
+        <th className="w-[25%] border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
+          Locality
+        </th>
 
-                    <th className="border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
-                      Main Areas
-                    </th>
-                  </tr>
-                </thead>
+        <th className="border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
+          Main Areas
+        </th>
+      </tr>
+    </thead>
 
-                <tbody>
-                  {areas.map((area, index) => (
-                    <tr
-                      key={area.locality}
-                      className={
-                        index % 2 === 0
-                          ? "bg-white"
-                          : "bg-[#fffafa]"
-                      }
-                    >
-                      <td className="border-b border-[#f0e8eb] px-5 py-4 align-top text-base font-semibold leading-[1.6] text-black">
-                        {area.locality}
-                      </td>
+    <tbody>
+      {areas.map((area, index) => (
+        <tr
+          key={area.locality}
+          className={index % 2 === 0 ? "bg-white" : "bg-[#fffafa]"}
+        >
+          <td className="border-b border-[#f0e8eb] px-5 py-4 align-top text-base font-semibold leading-[1.6] text-black">
+            {area.locality}
+          </td>
 
-                      <td className="border-b border-[#f0e8eb] px-5 py-4 text-base leading-[1.6] text-black">
-                        {area.mainAreas.join(", ")}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <td className="border-b border-[#f0e8eb] px-5 py-4 text-base leading-[1.6] text-black">
+            {area.mainAreas.join(", ")}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
         </div>
 
         {/* Customers from outside Raipur */}
