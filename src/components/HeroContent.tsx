@@ -42,7 +42,7 @@ export default function HeroContent({ data }: Props) {
         aria-hidden="true"
         className={`absolute left-0 top-0 z-[-2] w-full bg-cover bg-center bg-no-repeat ${heroBackgroundHeight}`}
         style={{
-          backgroundImage: `url("${data.imageUrl}")`,
+          backgroundImage: 'url("/hero_image.png")',
         }}
       />
 
