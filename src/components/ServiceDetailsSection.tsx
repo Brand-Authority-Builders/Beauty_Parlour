@@ -249,27 +249,59 @@ function HairCareReferenceContent({
     .filter(Boolean)
     .filter((block) => block !== "Hair Care");
 
+  const introBlocks: string[] = [];
+  const serviceCards: Array<{ heading: string; blocks: string[] }> = [];
+  let currentCard: { heading: string; blocks: string[] } | undefined;
+
+  blocks.forEach((block) => {
+    if (hairCareHeadings.has(block)) {
+      currentCard = { heading: block, blocks: [] };
+      serviceCards.push(currentCard);
+    } else if (currentCard) {
+      currentCard.blocks.push(block);
+    } else {
+      introBlocks.push(block);
+    }
+  });
+
   return (
     <div className="mt-6 min-w-0 rounded-xl border border-[#f5eeee] bg-white p-4 shadow-[0_3px_15px_rgba(65,20,40,0.035)] sm:p-6">
-      <div className="max-w-[760px] space-y-5">
-        {blocks.map((block, index) =>
-          hairCareHeadings.has(block) ? (
-            <h3
-              key={`${block}-${index}`}
-              className="text-xl font-bold text-[#4a1a2c]"
-            >
-              {block}
-            </h3>
-          ) : (
+      {introBlocks.length > 0 && (
+        <div className="max-w-[760px] space-y-4">
+          {introBlocks.map((block, index) => (
             <p
-              key={`paragraph-${index}`}
+              key={`intro-${index}`}
               className="whitespace-pre-line break-words text-base leading-[1.8] text-black"
             >
               {block}
             </p>
-          )
-        )}
-      </div>
+          ))}
+        </div>
+      )}
+
+      <ul className="mt-5 space-y-4">
+        {serviceCards.map((card) => (
+          <li
+            key={card.heading}
+            className="overflow-hidden rounded-xl border border-[#f3eeee] bg-white p-4 text-base leading-7 text-[#66585d] shadow-[0_1px_6px_rgba(65,20,40,0.04)] transition-colors hover:border-[#ead5db]"
+          >
+            <span className="flex items-start gap-2">
+              <CircleDot size={16} className="mt-1 shrink-0 text-[#b34a68]" />
+              <span className="font-bold text-black">{card.heading}</span>
+            </span>
+
+            {card.blocks.length > 0 && (
+              <div className="mt-2 space-y-4 text-black">
+                {card.blocks.map((block, index) => (
+                  <p key={`${card.heading}-${index}`} className="whitespace-pre-line">
+                    {block}
+                  </p>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
