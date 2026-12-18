@@ -99,19 +99,19 @@ export default function WhoWeServeSection() {
         </div>
 
         {/* Customer groups */}
-<div className="mb-10">
-  <ul className="mx-auto flex w-fit max-w-4xl flex-col gap-2">
-    {customerGroups.map((group) => (
-      <li
-        key={group}
-        className="flex items-start gap-3 text-left text-base leading-[1.6] text-black"
-      >
-        <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#a94c64]" />
-        {group}
-      </li>
-    ))}
-  </ul>
-</div>
+        <div className="mb-10">
+          <ul className="mx-auto flex w-fit max-w-4xl flex-col gap-2">
+            {customerGroups.map((group) => (
+              <li
+                key={group}
+                className="flex items-start gap-3 text-left text-base leading-[1.6] text-black"
+              >
+                <span className="mt-[9px] h-2 w-2 shrink-0 rounded-full bg-[#a94c64]" />
+                {group}
+              </li>
+            ))}
+          </ul>
+        </div>
 
         {/* Areas served */}
         <div>
@@ -127,16 +127,16 @@ export default function WhoWeServeSection() {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-xl border border-[#eee3e7]">
-            <div className="max-h-[500px] overflow-auto">
+          <div className="overflow-x-auto overflow-y-visible rounded-xl border border-[#eee3e7]">
+            <div>
               <table className="w-full min-w-[650px] border-collapse text-left">
                 <thead>
-                  <tr className="sticky top-0 z-20 bg-[#f8edf1]">
-                    <th className="w-[25%] border-b border-[#ead9df] px-5 py-4 text-base font-bold text-[#4d1130]">
+                  <tr>
+                    <th className="sticky top-0 z-20 w-[25%] border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
                       Locality
                     </th>
 
-                    <th className="border-b border-[#ead9df] px-5 py-4 text-base font-bold text-[#4d1130]">
+                    <th className="sticky top-0 z-20 border-b border-[#ead9df] bg-[#f8edf1] px-5 py-4 text-base font-bold text-[#4d1130] shadow-[0_3px_6px_rgba(0,0,0,0.08)]">
                       Main Areas
                     </th>
                   </tr>
@@ -165,8 +165,6 @@ export default function WhoWeServeSection() {
               </table>
             </div>
           </div>
-
-          
         </div>
 
         {/* Customers from outside Raipur */}
@@ -183,17 +181,17 @@ export default function WhoWeServeSection() {
           </p>
 
           <div className="mt-6 overflow-hidden rounded-xl border border-[#eee3e7] shadow-sm">
-  <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8171067.051473955!2d72.99144123155787!3d26.87723342836546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28ddc2f6373d43%3A0x4df1d98c044b48c6!2sRitas%20Beauty%20World!5e1!3m2!1sen!2sin!4v1797589282731!5m2!1sen!2sin"
-    width="100%"
-    height="350"
-    style={{ border: 0 }}
-    allowFullScreen
-    loading="lazy"
-    referrerPolicy="strict-origin-when-cross-origin"
-    title="Ritas Beauty World Google Maps Location"
-  />
-</div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8171067.051473955!2d72.99144123155787!3d26.87723342836546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28ddc2f6373d43%3A0x4df1d98c044b48c6!2sRitas%20Beauty%20World!5e1!3m2!1sen!2sin!4v1797589282731!5m2!1sen!2sin"
+              width="100%"
+              height="350"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              title="Ritas Beauty World Google Maps Location"
+            />
+          </div>
         </div>
 
       </div>
