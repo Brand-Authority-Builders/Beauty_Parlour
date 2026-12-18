@@ -12,9 +12,12 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Beauty Parlour & Salon in Raipur",
+  title: "Best Beauty Parlour in Raipur | Rita's Beauty World",
   description:
     "Discover beauty parlours and salons in Raipur for hair styling, skincare, bridal makeup, and beauty treatments.",
+  icons: {
+    icon: "/Rita's%20Beauty%20World%20Logo.png",
+  },
 };
 
 export default function RootLayout({
