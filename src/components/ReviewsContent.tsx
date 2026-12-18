@@ -596,7 +596,7 @@ export default function ReviewsContent({ data }: Props) {
         </div>
 
         {/* Progress Indicator */}
-        {reviews.length > reviewsPerPage && (
+        {/* {reviews.length > reviewsPerPage && (
           <div className="mt-0 flex items-center">
             <div
               className="h-1.5 w-full overflow-hidden rounded-full bg-gray-300"
@@ -612,7 +612,7 @@ export default function ReviewsContent({ data }: Props) {
               />
             </div>
           </div>
-        )}
+        )} */}
 
       </div>
     </section>
