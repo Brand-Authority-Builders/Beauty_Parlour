@@ -476,14 +476,14 @@ export default function SalonHighlightsContent({ data }: Props) {
               onMouseUp={stopDragging}
               onMouseLeave={stopDragging}
               onDragStart={(e) => e.preventDefault()}
-              className={`overflow-x-auto overflow-y-hidden overscroll-x-contain pb-6 select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 ${
-                isDragging.current ? "cursor-grabbing" : "cursor-grab"
-              }`}
+              className={`overflow-x-auto overflow-y-hidden overscroll-x-contain pb-6 select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-300 ${
+  isDragging.current ? "cursor-grabbing" : "cursor-grab"
+}`}
               style={{
-                scrollbarWidth: "auto",
-                scrollbarColor: "#ec4899 #fce7f3",
-                WebkitOverflowScrolling: "touch",
-              }}
+  scrollbarWidth: "none",
+  msOverflowStyle: "none",
+  WebkitOverflowScrolling: "touch",
+}}
             >
               <div className="flex w-max min-w-full snap-x snap-mandatory items-start justify-start gap-5 px-1">
 

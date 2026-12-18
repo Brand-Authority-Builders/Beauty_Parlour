@@ -183,14 +183,13 @@ export default function WhoWeServeSection() {
           </p>
 
           <a
-            href="https://maps.app.goo.gl/HEX5uocPXTV8DtmV6"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#8f3d59] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#713047]"
-          >
-            View Our Google Business Profile
-            
-          </a>
+  href="https://maps.app.goo.gl/HEX5uocPXTV8DtmV6"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="mt-5 inline-flex items-center gap-2 rounded-lg bg-[#8f3d59] px-5 py-3 text-base font-semibold text-white transition-colors hover:bg-[#713047]"
+>
+  View Our Google Business Profile
+</a>
         </div>
 
       </div>
