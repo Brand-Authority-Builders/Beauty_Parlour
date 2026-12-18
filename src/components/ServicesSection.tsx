@@ -1076,18 +1076,30 @@ const isHairTreatment =
 
 
                 {/* Hair Treatment process appears after all treatment cards */}
-{isHairTreatment &&
-  hairProcess &&
-  hairProcess.steps.length > 0 && (
-    <ol className="mt-5 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
-      {hairProcess.steps.map((step, index) => (
-        <li key={`${getName(step)}-${index}`}>
-          <span className="font-semibold">{getName(step)}:</span>{" "}
-          {getDescription(step)}
-        </li>
-      ))}
-    </ol>
-  )}
+{/* Hair Treatment process appears after all treatment cards */}
+{isHairTreatment && (
+  <div className="mt-6">
+    <h5 className="text-base font-bold leading-7 text-[#4a1a2c]">
+      What is the process of hair treatments at Ritas Beauty World?
+    </h5>
+
+    <p className="mt-2 text-base leading-7 text-black">
+      The process of hair treatments at Ritas Beauty World involves 5 steps
+      mentioned below.
+    </p>
+
+    {hairProcess && hairProcess.steps.length > 0 && (
+      <ol className="mt-4 list-decimal space-y-3 pl-6 text-base leading-7 text-black">
+        {hairProcess.steps.map((step, index) => (
+          <li key={`${getName(step)}-${index}`}>
+            <span className="font-semibold">{getName(step)}:</span>{" "}
+            {getDescription(step)}
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
+)}
 
                 {/* Simple sub-services: show as a normal numbered list. */}
                 {pointerItems.length > 0 && (
