@@ -1534,41 +1534,33 @@ export default function ServiceDetailsSection({
 
         {/* Service Content */}
         {isMassageService ? (
-          <div className="mx-auto mt-6 max-w-[640px]">
-            {loading ? (
-              <p className={bodyTextClasses}>
-                Loading massage details...
+          <div className="mx-auto mt-6 max-w-[640px] space-y-5">
+            <div>
+              <p className="text-base font-semibold leading-7 text-[#2f2629]">
+                The 6 main types of massage services offered by Ritas beauty
+                parlour are mentioned below.
               </p>
-            ) : massageContent ? (
-              <div className="space-y-5">
-                {/* Six Massage Services */}
-                <div>
-                  <p className="text-base font-semibold leading-7 text-[#2f2629]">
-                    The 6 main types of massage services offered by Ritas
-                    beauty parlour are mentioned below.
-                  </p>
 
-                  <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
-                    {massageContent.services.map((name) => (
-                      <li key={name}>{name}</li>
-                    ))}
-                  </ol>
-                </div>
+              <ol className="mt-4 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+                <li>Basic Body Massage</li>
+                <li>Olive Oil Massage</li>
+                <li>Cream Body Massage</li>
+                <li>Half Leg Massage</li>
+                <li>Full Leg Massage</li>
+                <li>Back Massage</li>
+              </ol>
+            </div>
 
-                {/* Massage Process */}
-                {massageContent.processDescription && (
-                  <div>
-                    <p className={bodyTextClasses}>
-                      {massageContent.processDescription}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <p className={`${cardClasses} p-5 ${bodyTextClasses}`}>
-                Massage details are currently unavailable.
-              </p>
-            )}
+            <p className={bodyTextClasses}>
+              The massage process at Rita’s Beauty World involves five main
+              steps. First, massage therapists ask about the customer’s goals,
+              pressure preference, areas of discomfort, and relevant health
+              concerns. The customer is then taken to an appropriate, clean,
+              and private area for the massage. The therapist discusses the
+              pressure level, uses suitable movements and the agreed pressure
+              for the selected massage, adjusts the pressure if requested, and
+              continues the massage according to the customer’s comfort.
+            </p>
           </div>
         ) : !isMakeupService ? (
           <div className="mt-6">
