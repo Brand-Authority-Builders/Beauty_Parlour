@@ -73,7 +73,7 @@ const cardTitleClasses =
   "break-words text-xl font-bold text-[#4a1a2c]";
 
 const bodyTextClasses =
-  "text-base leading-7 text-black";
+  "text-base leading-[1.8] text-black";
 
 function hasDescription(
   subService: Pick<SubService, "description">
@@ -125,19 +125,19 @@ function HairCareReferenceContent({
     .filter((block) => block !== "Hair Care");
 
   return (
-    <div className="mt-10 space-y-6">
+    <div className="mx-auto mt-6 max-w-[760px] space-y-5">
       {blocks.map((block, index) =>
         hairCareHeadings.has(block) ? (
           <h3
             key={`${block}-${index}`}
-            className="text-xl font-bold text-[#4a1a2c] sm:text-2xl"
+            className="text-xl font-bold text-[#4a1a2c]"
           >
             {block}
           </h3>
         ) : (
           <p
             key={`paragraph-${index}`}
-            className="whitespace-pre-line break-words text-base leading-7 text-black"
+            className="whitespace-pre-line break-words text-base leading-[1.8] text-black"
           >
             {block}
           </p>
@@ -392,7 +392,7 @@ export default function ServiceDetailsSection({
     <section
       id="service-details"
       aria-labelledby="service-details-heading"
-      className="scroll-mt-24 bg-[#fffafa] px-4 pb-14 pt-12 font-sans text-black sm:px-7 sm:pb-16 sm:pt-16 lg:px-10 lg:pb-20 lg:pt-16"
+      className="scroll-mt-24 bg-[#fffafa] px-4 pb-8 pt-12 font-sans text-black sm:px-7 sm:pb-10 sm:pt-16 lg:px-10 lg:pb-12"
     >
       <div className="mx-auto max-w-[1280px]">
         {/* Main Heading */}
@@ -404,13 +404,13 @@ export default function ServiceDetailsSection({
             {isHairReferenceService ? referenceTitle : service.title}
           </h2>
 
-          <div className="mx-auto mt-4 flex w-12 items-center justify-center gap-1">
+          <div className="mx-auto mt-3 flex w-12 items-center justify-center gap-1">
             <span className="h-[3px] flex-1 rounded-full bg-[#a94c64]" />
             <span className="h-[4px] w-[4px] rounded-full bg-[#a94c64]" />
           </div>
 
           <p
-            className={`mx-auto mt-6 max-w-[640px] text-base leading-7 text-black ${
+            className={`mx-auto mt-4 max-w-[780px] text-base leading-7 text-black ${
               isMakeupService || isMassageService
                 ? "whitespace-pre-line"
                 : ""
@@ -422,7 +422,7 @@ export default function ServiceDetailsSection({
           {!isMakeupService &&
             !isMassageService &&
             !isHairReferenceService && (
-              <p className="mx-auto mt-5 max-w-4xl text-base leading-7 text-black">
+              <p className="mx-auto mt-3 max-w-[780px] text-base leading-7 text-black">
                 The {items.length} main types of{" "}
                 {service.name.toLowerCase()} services offered by Rita&apos;s
                 Beauty World are mentioned below.
@@ -432,16 +432,16 @@ export default function ServiceDetailsSection({
 
         {/* Service Content */}
         {isMassageService ? (
-          <div className="mx-auto mt-10 max-w-4xl">
+          <div className="mx-auto mt-6 max-w-[640px]">
             {loading ? (
               <p className={bodyTextClasses}>
                 Loading massage details...
               </p>
             ) : massageContent ? (
-              <div className="space-y-7">
+              <div className="space-y-5">
                 {/* Six Massage Services */}
-                <div className={`${cardClasses} p-5 sm:p-7`}>
-                  <p className={bodyTextClasses}>
+                <div>
+                  <p className="text-base font-semibold leading-7 text-[#2f2629]">
                     The 6 main types of massage services offered by Ritas
                     beauty parlour are mentioned below.
                   </p>
@@ -455,7 +455,7 @@ export default function ServiceDetailsSection({
 
                 {/* Massage Process */}
                 {massageContent.processDescription && (
-                  <div className={`${cardClasses} p-5 sm:p-7`}>
+                  <div>
                     <p className={bodyTextClasses}>
                       {massageContent.processDescription}
                     </p>
@@ -471,13 +471,13 @@ export default function ServiceDetailsSection({
         ) : isHairReferenceService ? (
           <HairCareReferenceContent reference={hairCareReference!} />
         ) : !isMakeupService ? (
-          <div className="mt-10">
+          <div className="mt-6">
             {items.length > 0 ? (
               <div className="grid grid-cols-1 items-start gap-5 md:grid-cols-[150px_minmax(0,1fr)] lg:grid-cols-[160px_minmax(0,1fr)]">
                 {/* Subcategory Navigation */}
                 <nav
                   aria-label={`${service.title} sub-services`}
-                  className="sticky top-[80px] z-20 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start min-w-0 flex-row gap-2 overflow-x-auto bg-[#fffafa] px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:w-full sm:px-0 md:static md:z-auto md:mx-0 md:h-auto md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:py-0 md:shadow-none"
+                  className="sticky top-[164px] z-20 -mx-4 flex h-fit w-[calc(100%+2rem)] self-start min-w-0 flex-row gap-2 overflow-x-auto bg-white px-4 py-2 shadow-sm [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:w-full sm:px-0 md:static md:z-auto md:mx-0 md:h-auto md:w-auto md:flex-col md:overflow-visible md:bg-transparent md:py-0 md:shadow-none"
                 >
                   {items.map((item, index) => {
                     const isActive = activeIndex === index;
