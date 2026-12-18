@@ -128,10 +128,10 @@ export default function WhoWeServeSection() {
           </div>
 
           <div className="overflow-hidden rounded-xl border border-[#eee3e7]">
-            <div className="overflow-x-auto">
+            <div className="max-h-[500px] overflow-auto">
               <table className="w-full min-w-[650px] border-collapse text-left">
                 <thead>
-                  <tr className="bg-[#f8edf1]">
+                  <tr className="sticky top-0 z-20 bg-[#f8edf1]">
                     <th className="w-[25%] border-b border-[#ead9df] px-5 py-4 text-base font-bold text-[#4d1130]">
                       Locality
                     </th>

@@ -580,7 +580,7 @@ export default function ReviewsContent({ data }: Props) {
                 setActiveIndex(currentIndex);
               }
             }}
-            className={`flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-3 select-none sm:gap-6 lg:gap-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
+            className={`flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-1 select-none sm:gap-6 lg:gap-8 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ${
               isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
           >
@@ -597,7 +597,7 @@ export default function ReviewsContent({ data }: Props) {
 
         {/* Progress Indicator */}
         {reviews.length > reviewsPerPage && (
-          <div className="mt-3 flex items-center">
+          <div className="mt-0 flex items-center">
             <div
               className="h-1.5 w-full overflow-hidden rounded-full bg-gray-300"
               role="progressbar"
