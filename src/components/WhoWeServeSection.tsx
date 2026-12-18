@@ -181,16 +181,26 @@ export default function WhoWeServeSection() {
           </p>
 
           
+
 <div className="mt-6 w-full overflow-hidden rounded-xl border border-[#eee3e7] shadow-sm">
-  <iframe
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8171067.051473955!2d72.99144123155787!3d26.87723342836546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28ddc2f6373d43%3A0x4df1d98c044b48c6!2sRitas%20Beauty%20World!5e1!3m2!1sen!2sin!4v1797589282731!5m2!1sen!2sin"
-    className="block h-[260px] w-full sm:h-[320px] md:h-[350px] lg:h-[350px]"
-    allowFullScreen
-    loading="lazy"
-    referrerPolicy="strict-origin-when-cross-origin"
-    title="Ritas Beauty World Google Maps Location"
-  />
+  <div className="relative h-[300px] w-full sm:h-[350px] md:h-[350px]">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8171067.051473955!2d72.99144123155787!3d26.87723342836546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28ddc2f6373d43%3A0x4df1d98c044b48c6!2sRitas%20Beauty%20World!5e1!3m2!1sen!2sin!4v1797589282731!5m2!1sen!2sin"
+      className="absolute inset-0 block h-full w-full"
+      style={{
+        border: 0,
+        width: "100%",
+        height: "100%",
+        display: "block",
+      }}
+      allowFullScreen
+      loading="lazy"
+      referrerPolicy="strict-origin-when-cross-origin"
+      title="Ritas Beauty World Google Maps Location"
+    />
+  </div>
 </div>
+
 
 
         </div>
