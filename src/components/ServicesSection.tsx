@@ -957,12 +957,25 @@ const isHairTreatment =
             const detailItems = isHairService
               ? rawDetailItems.filter((item) => item !== hairProcessRecord)
               : rawDetailItems;
-            const subDescription = isHairService
-              ? appendDescription(
-                  getDescription(sub),
-                  hairProcessRecord ? getDescription(hairProcessRecord) : ""
-                )
-              : getDescription(sub);
+            const rawSubDescription = isHairService
+  ? appendDescription(
+      getDescription(sub),
+      hairProcessRecord ? getDescription(hairProcessRecord) : ""
+    )
+  : getDescription(sub);
+
+const subDescription = isHairTreatment
+  ? rawSubDescription
+      .replace(
+        /What is the process of hair treatments at Ritas Beauty World\?\s*/gi,
+        ""
+      )
+      .replace(
+        /The process of hair treatments at Ritas Beauty World involves 5 steps mentioned below\.?\s*/gi,
+        ""
+      )
+      .trim()
+  : rawSubDescription;
             const storedHairProcess =
               isHairService && typeof sub !== "string"
                 ? (sub as HairCategoryWithProcess).hairProcess
