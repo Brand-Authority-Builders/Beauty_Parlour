@@ -316,16 +316,21 @@ function renderSubServices(service: Service, mobile = false) {
     );
   }
 
-  const items =
-  service.id === "hair-removal"
-    ? (Array.isArray(service.items)
-        ? service.items.filter((item) =>
-            ["Threading (epilation)", "Waxing"].includes(item)
-          )
-        : [])
-    : Array.isArray(service.items)
-      ? service.items
-      : [];
+  const isHairRemoval =
+  `${service.id} ${service.name}`.toLowerCase().includes("hair removal") ||
+  `${service.id} ${service.name}`.toLowerCase().includes("hair-removal");
+
+const items = Array.isArray(service.items)
+  ? isHairRemoval
+    ? service.items.filter((item) => {
+        const normalized = item.trim().toLowerCase();
+        return (
+          normalized.includes("threading") ||
+          normalized === "waxing"
+        );
+      })
+    : service.items
+  : [];
 
   return (
     <div className={mobile ? "px-4 pb-4" : "pl-2"}>
