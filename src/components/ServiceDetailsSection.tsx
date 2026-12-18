@@ -250,24 +250,26 @@ function HairCareReferenceContent({
     .filter((block) => block !== "Hair Care");
 
   return (
-    <div className="mx-auto mt-6 max-w-[760px] space-y-5">
-      {blocks.map((block, index) =>
-        hairCareHeadings.has(block) ? (
-          <h3
-            key={`${block}-${index}`}
-            className="text-xl font-bold text-[#4a1a2c]"
-          >
-            {block}
-          </h3>
-        ) : (
-          <p
-            key={`paragraph-${index}`}
-            className="whitespace-pre-line break-words text-base leading-[1.8] text-black"
-          >
-            {block}
-          </p>
-        )
-      )}
+    <div className="mt-6 min-w-0 rounded-xl border border-[#f5eeee] bg-white p-4 shadow-[0_3px_15px_rgba(65,20,40,0.035)] sm:p-6">
+      <div className="max-w-[760px] space-y-5">
+        {blocks.map((block, index) =>
+          hairCareHeadings.has(block) ? (
+            <h3
+              key={`${block}-${index}`}
+              className="text-xl font-bold text-[#4a1a2c]"
+            >
+              {block}
+            </h3>
+          ) : (
+            <p
+              key={`paragraph-${index}`}
+              className="whitespace-pre-line break-words text-base leading-[1.8] text-black"
+            >
+              {block}
+            </p>
+          )
+        )}
+      </div>
     </div>
   );
 }
@@ -503,14 +505,19 @@ export default function ServiceDetailsSection({
           "Back Massage",
         ];
 
-        const orderedServices = massageServiceOrder.filter((name) =>
-          subServices.some(
-            (item) => item.name.trim() === name
-          )
-        );
+        const orderedServices = [...subServices]
+          .filter((item) => item.name.trim() !== "Massage Process")
+          .sort((first, second) => {
+            const firstIndex = massageServiceOrder.indexOf(first.name.trim());
+            const secondIndex = massageServiceOrder.indexOf(second.name.trim());
+
+            return (firstIndex === -1 ? Infinity : firstIndex) -
+              (secondIndex === -1 ? Infinity : secondIndex);
+          })
+          .map((item) => item.name);
 
         const process = subServices.find(
-          (item) => item.id === "massage-process"
+          (item) => item.name.trim() === "Massage Process"
         );
 
         setMassageContent({
