@@ -110,7 +110,7 @@ export default function HeroContent({ data }: Props) {
           </Link>
 
           {/* H1 Hero Heading */}
-          <h1 className="mx-auto max-w-[780px] bg-gradient-to-r from-[#d4145a] via-[#8e0754] to-[#35053f] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent sm:text-[32px]">
+          <h1 className="mx-auto max-w-[780px] bg-gradient-to-r from-white via-[#ffe0eb] to-[#f7a8c4] bg-clip-text text-[26px] font-bold leading-tight tracking-tight text-transparent drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)] sm:text-[32px]">
             {data.headingLines.map((line, index) => (
               <span key={`${line}-${index}`}>
                 {index > 0 && <br />}
@@ -121,7 +121,7 @@ export default function HeroContent({ data }: Props) {
 
           {/* Description and Service Table */}
           {!expanded ? (
-            <div className="mt-4 max-w-[840px] space-y-3 text-base leading-[1.75] text-black sm:mt-5 sm:space-y-4">
+            <div className="mt-4 max-w-[840px] space-y-3 text-base leading-[1.75] text-white drop-shadow-[0_1px_5px_rgba(0,0,0,0.5)] sm:mt-5 sm:space-y-4">
               {data.description.slice(0, 2).map((paragraph, index) => (
                 <p key={`${index}-${paragraph}`}>
                   {paragraph}
@@ -132,7 +132,7 @@ export default function HeroContent({ data }: Props) {
             <div className="mt-5 w-full max-w-[1000px] text-white sm:mt-6">
 
               {/* Expanded Description */}
-              <div className="space-y-4 text-base leading-[1.8] text-black">
+              <div className="space-y-4 bg-gradient-to-r from-white via-[#fff0f5] to-[#ffd5e5] bg-clip-text text-base leading-[1.8] text-transparent drop-shadow-[0_1px_5px_rgba(0,0,0,0.4)]">
                 {data.description.map((paragraph, index) => (
                   <p key={`${index}-${paragraph}`}>
                     {paragraph}
