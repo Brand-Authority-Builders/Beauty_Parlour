@@ -1379,9 +1379,13 @@ export default function ServiceDetailsSection({
   const displayItems = serviceTree?.map((subService) => subService.name) ?? items;
   const activeItem = displayItems[activeIndex];
 
-  const serviceDescription =
-    typeof treeDescription === "string" &&
-    treeDescription.trim().length > 0
+  const massageDescription =
+    "Massage is a form of manual therapy or mechanical technique that uses stretching and pressure on the body in a rhythmic flow to support wellness and relaxation. Rita’s Beauty World offers basic body massage, olive oil massage, cream body massage, half leg massage, full leg massage, and back massage.";
+
+  const serviceDescription = isMassageService
+    ? massageDescription
+    : typeof treeDescription === "string" &&
+        treeDescription.trim().length > 0
       ? treeDescription
       : service.description;
 
@@ -1421,34 +1425,18 @@ export default function ServiceDetailsSection({
       setTreeDescription(result.data.description);
 
       if (isMassageService) {
-        const massageServiceOrder = [
-          "Basic Body Massage",
-          "Olive Oil Massage",
-          "Cream Body Massage",
-          "Half Leg Massage",
-          "Full Leg Massage",
-          "Back Massage",
-        ];
-
-        const orderedServices = [...subServices]
-          .filter((item) => item.name.trim() !== "Massage Process")
-          .sort((first, second) => {
-            const firstIndex = massageServiceOrder.indexOf(first.name.trim());
-            const secondIndex = massageServiceOrder.indexOf(second.name.trim());
-
-            return (firstIndex === -1 ? Infinity : firstIndex) -
-              (secondIndex === -1 ? Infinity : secondIndex);
-          })
-          .map((item) => item.name);
-
-        const process = subServices.find(
-          (item) => item.name.trim() === "Massage Process"
-        );
-
         setMassageContent({
-          description: result.data.description,
-          services: orderedServices,
-          processDescription: process?.description ?? "",
+          description: massageDescription,
+          services: [
+            "Basic Body Massage",
+            "Olive Oil Massage",
+            "Cream Body Massage",
+            "Half Leg Massage",
+            "Full Leg Massage",
+            "Back Massage",
+          ],
+          processDescription:
+            "The massage process at Rita’s Beauty World involves five main steps. First, massage therapists ask about the customer’s goals, pressure preference, areas of discomfort, and relevant health concerns. The customer is then taken to an appropriate, clean, and private area for the massage. The therapist discusses the pressure level, uses suitable movements and the agreed pressure for the selected massage, adjusts the pressure if requested, and continues the massage according to the customer’s comfort.",
         });
       }
     } catch (err) {
