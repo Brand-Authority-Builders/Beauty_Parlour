@@ -1353,47 +1353,101 @@ function getServiceFromTree(
 //   );
 // }
 
-function ExpandableHairDescription({ description }: { description: string }) {
-  const [isReadMore, setIsReadMore] = useState(false);
-  const [canReadMore, setCanReadMore] = useState(false);
+// function ExpandableHairDescription({ description }: { description: string }) {
+//   const [isReadMore, setIsReadMore] = useState(false);
+//   const [canReadMore, setCanReadMore] = useState(false);
+//   const descriptionRef = useRef<HTMLDivElement>(null);
+
+//   useEffect(() => {
+//     if (isReadMore) return;
+
+//     const element = descriptionRef.current;
+//     if (!element) return;
+
+//     const checkOverflow = () => {
+//       setCanReadMore(element.scrollHeight > element.clientHeight + 1);
+//     };
+
+//     checkOverflow();
+//     window.addEventListener("resize", checkOverflow);
+
+//     return () => window.removeEventListener("resize", checkOverflow);
+//   }, [description, isReadMore]);
+
+//   return (
+//     <div className="mt-2 text-black">
+//       <div
+//         ref={descriptionRef}
+//         className={isReadMore ? "" : "line-clamp-3"}
+//       >
+//         <DescriptionParagraphs description={description} />
+//       </div>
+
+//       {canReadMore && (
+//         <button
+//           type="button"
+//           onClick={() => setIsReadMore((current) => !current)}
+//           className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[#8f1f48] hover:underline"
+//         >
+//           {isReadMore ? "Read less" : "Read more"}
+//           {isReadMore ? (
+//             <ChevronUp size={15} />
+//           ) : (
+//             <ChevronDown size={15} />
+//           )}
+//         </button>
+//       )}
+//     </div>
+//   );
+// }
+
+function ExpandableHairDescription({
+  description,
+}: {
+  description: string;
+}) {
+  const [expanded, setExpanded] = useState(false);
+  const [hasOverflow, setHasOverflow] = useState(false);
   const descriptionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (isReadMore) return;
-
     const element = descriptionRef.current;
     if (!element) return;
 
     const checkOverflow = () => {
-      setCanReadMore(element.scrollHeight > element.clientHeight + 1);
+      setHasOverflow(element.scrollHeight > element.clientHeight + 1);
     };
 
     checkOverflow();
-    window.addEventListener("resize", checkOverflow);
 
-    return () => window.removeEventListener("resize", checkOverflow);
-  }, [description, isReadMore]);
+    const observer = new ResizeObserver(checkOverflow);
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [description]);
 
   return (
-    <div className="mt-2 text-black">
+    <div className="mt-2">
       <div
         ref={descriptionRef}
-        className={isReadMore ? "" : "line-clamp-3"}
+        className={`text-base leading-7 text-black ${
+          expanded ? "" : "line-clamp-3"
+        }`}
       >
         <DescriptionParagraphs description={description} />
       </div>
 
-      {canReadMore && (
+      {(hasOverflow || expanded) && (
         <button
           type="button"
-          onClick={() => setIsReadMore((current) => !current)}
-          className="mt-2 inline-flex items-center gap-1 text-sm font-bold text-[#8f1f48] hover:underline"
+          onClick={() => setExpanded((current) => !current)}
+          className="mt-2 inline-flex items-center gap-1 text-base font-bold text-[#8f1f48] hover:underline"
         >
-          {isReadMore ? "Read less" : "Read more"}
-          {isReadMore ? (
-            <ChevronUp size={15} />
+          {expanded ? "Read less" : "Read more"}
+          {expanded ? (
+            <ChevronUp size={16} />
           ) : (
-            <ChevronDown size={15} />
+            <ChevronDown size={16} />
           )}
         </button>
       )}
@@ -1401,44 +1455,28 @@ function ExpandableHairDescription({ description }: { description: string }) {
   );
 }
 
+
 function NestedSubserviceList({
   items,
   isHairService = false,
-  defaultExpandFirst = false,
+  isFirstLevel = true,
 }: {
   items: SubService[];
   isHairService?: boolean;
-  defaultExpandFirst?: boolean;
+  isFirstLevel?: boolean;
 }) {
-  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>(
-    {}
-  );
-
   const visibleItems = isHairService
-    ? items.filter((item) => {
-        const name = normalizeDisplayName(item);
-        return name !== "process" && !name.endsWith(" process");
-      })
-    : items;
+  ? items.filter((item) => {
+      const name = normalizeDisplayName(item);
+      return name !== "process" && !name.endsWith(" process");
+    })
+  : items;
 
-  const firstItemKey = visibleItems[0]
-    ? `${getName(visibleItems[0])}-0`
-    : "";
+  const [expandedItems, setExpandedItems] = useState<Record<number, boolean>>({
+    0: true,
+  });
 
-  useEffect(() => {
-    if (!defaultExpandFirst || !firstItemKey) return;
-
-    setExpandedItems((current) => {
-      if (current[firstItemKey] !== undefined) return current;
-
-      return {
-        ...current,
-        [firstItemKey]: true,
-      };
-    });
-  }, [defaultExpandFirst, firstItemKey]);
-
-  if (visibleItems.length === 0) return null;
+  if (!visibleItems.length) return null;
 
   return (
     <ul className="mt-3 space-y-4">
@@ -1446,11 +1484,11 @@ function NestedSubserviceList({
         const rawNestedItems = getNestedItems(item);
 
         const processRecord = isHairService
-          ? rawNestedItems.find((nestedItem) => {
-              const name = normalizeDisplayName(nestedItem);
-              return name === "process" || name.endsWith(" process");
-            })
-          : undefined;
+  ? rawNestedItems.find((nestedItem) => {
+      const name = normalizeDisplayName(nestedItem);
+      return name === "process" || name.endsWith(" process");
+    })
+  : undefined;
 
         const nestedItems = isHairService
           ? rawNestedItems.filter(
@@ -1469,58 +1507,29 @@ function NestedSubserviceList({
           ? getNestedItems(processRecord)
           : [];
 
-        const itemKey = `${getName(item)}-${index}`;
-        const isExpanded = expandedItems[itemKey] ?? false;
+        const isExpanded = expandedItems[index] ?? false;
 
-        const hasExpandableHairDescription =
-          isHairService && Boolean(itemDescription);
-
-        const isFirstHairCard = isHairService && index === 0;
+        const isFirstCard =
+          isHairService && isFirstLevel && index === 0;
 
         return (
           <li
-            key={itemKey}
+            key={`${getName(item)}-${index}`}
             className="overflow-hidden rounded-xl border border-[#f3eeee] bg-white p-4 text-base leading-7 text-[#66585d] shadow-[0_1px_6px_rgba(65,20,40,0.04)] transition-colors hover:border-[#ead5db]"
           >
-            {hasExpandableHairDescription ? (
-              <button
-                type="button"
-                aria-expanded={isExpanded}
-                onClick={() =>
-                  setExpandedItems((current) => ({
-                    ...current,
-                    [itemKey]: !isExpanded,
-                  }))
-                }
-                className="flex w-full items-center justify-between gap-3 text-left"
-              >
-                <span className="flex min-w-0 items-start gap-2">
-                  <CircleDot
-                    size={16}
-                    className="mt-1 shrink-0 text-[#b34a68]"
-                  />
-
-                  <span className="font-bold text-black">
-                    {getName(item)}
-                  </span>
-                </span>
-
-                <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
-                    isExpanded
-                      ? "border-[#b34a68] text-[#b34a68]"
-                      : "border-[#cbb8be] text-[#b9a3aa]"
-                  }`}
-                >
-                  {isExpanded ? (
-                    <ChevronUp size={16} />
-                  ) : (
-                    <ChevronDown size={16} />
-                  )}
-                </span>
-              </button>
-            ) : (
-              <span className="flex items-start gap-2">
+            {/* Dropdown heading */}
+            <button
+              type="button"
+              aria-expanded={isExpanded}
+              onClick={() =>
+                setExpandedItems((current) => ({
+                  ...current,
+                  [index]: !isExpanded,
+                }))
+              }
+              className="flex w-full items-center justify-between gap-3 text-left"
+            >
+              <span className="flex min-w-0 items-start gap-2">
                 <CircleDot
                   size={16}
                   className="mt-1 shrink-0 text-[#b34a68]"
@@ -1530,71 +1539,73 @@ function NestedSubserviceList({
                   {getName(item)}
                 </span>
               </span>
-            )}
 
-            {hasExpandableHairDescription && isExpanded && (
-              <div className="pt-1">
-                {isFirstHairCard ? (
-                  <ExpandableHairDescription
-                    description={itemDescription}
-                  />
-                ) : (
-                  <div className="mt-2 text-black">
-                    <DescriptionParagraphs
-                      description={itemDescription}
-                    />
-                  </div>
-                )}
-              </div>
-            )}
-
-            {!hasExpandableHairDescription && itemDescription && (
-              <div className="mt-2 text-black">
-                {isHairService ? (
-                  <DescriptionParagraphs
-                    description={itemDescription}
-                  />
-                ) : (
-                  <p>{itemDescription}</p>
-                )}
-              </div>
-            )}
-
-            {isHairService && processSteps.length > 0 && (
-              <ol
-                hidden={hasExpandableHairDescription && !isExpanded}
-                className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black"
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${
+                  isExpanded
+                    ? "border-[#b34a68] text-[#b34a68]"
+                    : "border-[#cbb8be] text-[#b9a3aa]"
+                }`}
               >
-                {processSteps.map((step, stepIndex) => (
-                  <li key={`${getName(step)}-${stepIndex}`}>
-                    {getName(step) && getName(step) !== "Treatment" ? (
-                      <>
-                        <span className="font-semibold">
-                          {getName(step)}:
-                        </span>{" "}
-                        {getDescription(step)}
-                      </>
-                    ) : (
-                      getDescription(step)
-                    )}
-                  </li>
-                ))}
-              </ol>
-            )}
+                {isExpanded ? (
+                  <ChevronUp size={16} />
+                ) : (
+                  <ChevronDown size={16} />
+                )}
+              </span>
+            </button>
 
-            <div hidden={hasExpandableHairDescription && !isExpanded}>
-              <NestedSubserviceList
-                items={nestedItems}
-                isHairService={isHairService}
-              />
-            </div>
+            {/* Dropdown content */}
+            {isExpanded && (
+              <div className="pt-1">
+                {itemDescription && (
+                  <>
+                    {isFirstCard ? (
+                      <ExpandableHairDescription
+                        description={itemDescription}
+                      />
+                    ) : (
+                      <div className="mt-2 text-black">
+                        <DescriptionParagraphs
+                          description={itemDescription}
+                        />
+                      </div>
+                    )}
+                  </>
+                )}
+
+                {/* Process steps */}
+                {isHairService && processSteps.length > 0 && (
+                  <ol className="mt-3 list-decimal space-y-2 pl-6 text-base leading-7 text-black">
+                    {processSteps.map((step, stepIndex) => (
+                      <li key={`${getName(step)}-${stepIndex}`}>
+                        {getName(step) ? (
+  <>
+    <span className="font-semibold">{getName(step)}:</span>{" "}
+    {getDescription(step)}
+  </>
+) : (
+  getDescription(step)
+)}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+
+                {/* Nested subservices */}
+                <NestedSubserviceList
+                  items={nestedItems}
+                  isHairService={isHairService}
+                  isFirstLevel={false}
+                />
+              </div>
+            )}
           </li>
         );
       })}
     </ul>
   );
 }
-
 /* ------------------------------------------------------------------ */
 /* Mobile scroll helper                                                */
 /* ------------------------------------------------------------------ */
@@ -2024,7 +2035,6 @@ function ServicePanel({
                     <NestedSubserviceList
   items={detailItems}
   isHairService
-  defaultExpandFirst
 />
                   </div>
                 )}
