@@ -1534,7 +1534,7 @@ function NestedSubserviceList({
   {index + 1}.
 </span>
 
-                <span className="font-bold text-[#b34a68]">
+                <span className="font-bold text-[#8f1f48]">
   {getName(item)}
 </span>
               </span>
