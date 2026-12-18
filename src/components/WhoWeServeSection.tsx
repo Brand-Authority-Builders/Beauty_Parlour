@@ -182,24 +182,37 @@ export default function WhoWeServeSection() {
 
           
 
+
 <div className="mt-6 w-full overflow-hidden rounded-xl border border-[#eee3e7] shadow-sm">
-  <div className="relative h-[300px] w-full sm:h-[350px] md:h-[350px]">
+
+  {/* Desktop map - existing map */}
+  <div className="hidden w-full md:block">
     <iframe
       src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8171067.051473955!2d72.99144123155787!3d26.87723342836546!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28ddc2f6373d43%3A0x4df1d98c044b48c6!2sRitas%20Beauty%20World!5e1!3m2!1sen!2sin!4v1797589282731!5m2!1sen!2sin"
-      className="absolute inset-0 block h-full w-full"
-      style={{
-        border: 0,
-        width: "100%",
-        height: "100%",
-        display: "block",
-      }}
+      className="block h-[350px] w-full"
+      style={{ border: 0 }}
       allowFullScreen
       loading="lazy"
       referrerPolicy="strict-origin-when-cross-origin"
-      title="Ritas Beauty World Google Maps Location"
+      title="Ritas Beauty World Desktop Map"
     />
   </div>
+
+  {/* Mobile map - new zoomed-in map */}
+  <div className="flex w-full justify-center md:hidden">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3718.4962819419065!2d81.672294!3d21.2518142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a28ddc2f6373d43%3A0x4df1d98c044b48c6!2sRitas%20Beauty%20World!5e0!3m2!1sen!2sin!4v1797598169963!5m2!1sen!2sin"
+      className="block h-[300px] w-full"
+      style={{ border: 0 }}
+      allowFullScreen
+      loading="lazy"
+      referrerPolicy="strict-origin-when-cross-origin"
+      title="Ritas Beauty World Mobile Map"
+    />
+  </div>
+
 </div>
+
 
 
 
